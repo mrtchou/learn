@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12925f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kish-mish">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Kish-mish Learn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, playful for 5-20 year olds: a game board, not a school form
+   IDEA a board game path: each subject is a coloured world, lessons are stepping stones with stars
+   PICTURE three big subject tiles on arrival; a winding path of lesson stones per subject
+   COLOUR white ground; arabe green #12925f, noxchi orange #e8590c, maths violet #6741d9; gold #f5b400 for stars and coins
+   TYPE Nunito (latin + cyrillic, rounded) + Noto Naskh Arabic
+   LAYOUT single phone column up to 560px, centred on wider screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#1b1f24,#eef1f4);--soft:light-dark(#66707a,#a3adb7);--line:light-dark(#e6e9ee,#262c33);--card:light-dark(#f5f7fa,#181d22);--gold:#f5b400;--goldink:light-dark(#9a6a00,#ffd257);--goldbg:light-dark(#fff5d1,#3a2f08);--ok:light-dark(#15965f,#3fd394);--okbg:light-dark(#e2f7ee,#0f3324);--bad:light-dark(#d63b2f,#ff7f73);--badbg:light-dark(#fdeceb,#3b1714);--grey:light-dark(#cfd5dc,#3a424b);--c:#12925f;--cd:#0a6b44}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.s-ar{--c:#12925f;--cd:#0a6b44}.s-ce{--c:#e8590c;--cd:#b04305}.s-ma{--c:#6741d9;--cd:#4a2ba8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ar{font-family:"Noto Naskh Arabic",serif;direction:rtl}
+#app{max-width:560px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;align-items:center;gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:10px}
+.bar .grow{flex:1}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em}
+.logo i{font-style:normal;color:var(--gold)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:6px 12px;font-weight:800;white-space:nowrap}
+.coin{width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:inset 0 -3px 0 #c98f00;display:inline-block;flex:none}
+.langs{display:flex;gap:4px;background:var(--card);border-radius:99px;padding:4px}
+.langs button{border:0;background:none;border-radius:99px;padding:6px 11px;font-weight:800;font-size:14px;color:var(--soft)}
+.langs button.sel{background:var(--ink);color:var(--bg)}
+.iconbtn{border:0;background:var(--card);border-radius:14px;width:44px;height:44px;font-size:22px;flex:none}
+h1{font-size:32px;line-height:1.08;letter-spacing:-.02em;margin:14px 0 16px;font-weight:900}
+.subjects{display:flex;flex-direction:column;gap:16px;padding-bottom:24px}
+.subj{position:relative;display:flex;align-items:center;gap:16px;border:0;border-radius:26px;padding:18px;background:var(--c);color:#fff;text-align:left;box-shadow:0 6px 0 var(--cd);overflow:hidden;min-height:132px}
+.subj:active{transform:translateY(4px);box-shadow:0 2px 0 var(--cd)}
+.subj .g{flex:none;width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:44px;font-weight:900;line-height:1}
+.subj .g.ar{font-size:70px}
+.subj .n{font-size:26px;font-weight:900;line-height:1.1}
+.subj .d{font-size:15px;opacity:.92;margin-top:2px}
+.subj .mini{height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:10px;overflow:hidden}
+.subj .mini b{display:block;height:100%;background:#fff;border-radius:9px}
+.subj::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08)}
+.foot{font-size:13px;color:var(--soft);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));margin-top:auto}
+.maphead{background:var(--c);color:#fff;border-radius:0 0 28px 28px;padding-bottom:18px}
+.maphead .iconbtn{background:rgba(255,255,255,.18);color:#fff}
+.maphead .pill{background:rgba(255,255,255,.18);color:#fff}
+.maphead h1{margin:6px 0 2px;font-size:28px}
+.maphead p{margin:0;opacity:.92;font-size:15px}
+.path{padding-top:40px;padding-bottom:30px}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;width:150px;border:0;background:none;padding:0;margin-bottom:44px}
+.node:nth-child(4n+1){margin-left:calc(50% - 75px)}.node:nth-child(4n+2){margin-left:calc(50% - 10px)}.node:nth-child(4n+3){margin-left:calc(50% - 75px)}.node:nth-child(4n+4){margin-left:calc(50% - 140px)}
+.stone{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;background:var(--grey);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--grey),#000 18%)}
+.node.ip .stone,.node.next .stone{background:var(--c);box-shadow:0 7px 0 var(--cd)}
+.node.done .stone{background:var(--gold);box-shadow:0 7px 0 #c98f00}
+.node:disabled{cursor:default}
+.node:not(:disabled):active .stone{transform:translateY(5px);box-shadow:0 2px 0 var(--cd)}
+.ringsvg{position:absolute;inset:-9px;width:110px;height:110px;pointer-events:none}
+.node .lab{margin-top:14px;font-weight:800;font-size:15px;line-height:1.2;text-align:center}
+.chip{display:inline-block;margin-top:5px;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--soft);white-space:nowrap}
+.chip.ip{background:var(--goldbg);color:var(--goldink)}
+.stars{display:flex;gap:2px;justify-content:center;margin-top:4px}
+.star{width:22px;height:22px}
+.bounce{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.start{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--c);border:2px solid var(--line);border-radius:12px;padding:2px 10px;font-weight:900;font-size:13px;white-space:nowrap;z-index:1}
+.ob{flex:1;display:flex;flex-direction:column;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+label{display:block;font-weight:800;margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:20px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+input:focus{outline:none;border-color:var(--c)}
+.pin{letter-spacing:.5em;font-weight:900}
+.avatars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.avatars button{aspect-ratio:1;border:3px solid var(--line);background:var(--card);border-radius:16px;font-size:28px;padding:0}
+.avatars button.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.hint{font-size:14px;color:var(--soft);margin-top:6px}
+.err{color:var(--bad);font-weight:700;min-height:24px;margin-top:10px}
+.cta{display:block;width:100%;border:0;border-radius:18px;background:var(--c);color:#fff;font-weight:900;font-size:19px;padding:16px;margin-top:14px;box-shadow:0 5px 0 var(--cd)}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cd)}
+.cta.ok{background:var(--ok);box-shadow:0 5px 0 color-mix(in srgb,var(--ok),#000 25%)}
+.cta.ko{background:var(--bad);box-shadow:0 5px 0 color-mix(in srgb,var(--bad),#000 25%)}
+.link{background:none;border:0;color:var(--c);font-weight:800;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+.spacer{flex:1}
+.track{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
+.track b{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .35s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.x{background:none;border:0;font-size:30px;line-height:1;width:44px;height:44px;color:var(--soft);flex:none}
+.stage{flex:1;display:flex;flex-direction:column;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.tag{font-size:14px;font-weight:900;color:var(--c);margin-top:6px}
+.big{margin:12px 0;background:var(--c);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px;position:relative;overflow:hidden;color:#fff;padding:16px 16px 60px}
+.big .gl{font-size:96px;line-height:1.15;font-weight:900;text-align:center}
+.big .gl.ar{font-family:"Noto Naskh Arabic",serif;font-size:150px;font-weight:700}
+.big .gl.cy{font-size:60px}
+.big .sub{font-size:34px;letter-spacing:4px;text-align:center}
+.say{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:14px;height:46px;padding:0 14px;font-weight:800}
+.lname{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:2px 0 0}
+.snd{align-self:flex-start;background:var(--goldbg);color:var(--goldink);font-weight:900;border-radius:10px;padding:3px 12px;margin:8px 0}
+.tip{font-size:18px;margin:6px 0 0}
+.q{font-size:24px;font-weight:900;line-height:1.2;margin:14px 0 12px}
+.qbig{text-align:center;font-weight:900;color:var(--c);margin:4px 0 14px;line-height:1.25}
+.qbig.ar{font-family:"Noto Naskh Arabic",serif;font-size:110px}.qbig.cy{font-size:48px}.qbig.num{font-size:64px}.qbig.emo{font-size:44px;letter-spacing:6px}.qbig.eq{font-size:56px;color:var(--ink)}
+.qbig small{display:block;font-size:26px;letter-spacing:3px;color:var(--c)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 8px;font-size:21px;font-weight:900;box-shadow:0 5px 0 var(--line);min-height:76px;line-height:1.2}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.opt.ar{font-family:"Noto Naskh Arabic",serif;font-size:48px;line-height:1.1;padding:6px}
+.opt.cy{font-size:24px}.opt.num{font-size:34px}.opt.emo{font-size:22px;letter-spacing:1px}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);box-shadow:0 5px 0 var(--ok);animation:pop .35s}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad);box-shadow:0 5px 0 var(--bad);animation:shake .4s}
+.opt.gone{opacity:.3;box-shadow:none}
+.opt.picked{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg));box-shadow:0 5px 0 var(--c)}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.match .col{display:flex;flex-direction:column;gap:12px}
+.match .opt{min-height:70px}
+@keyframes pop{40%{transform:scale(1.08)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.fbbar{margin:16px calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-18px - env(safe-area-inset-bottom,0px));padding:16px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;font-weight:700}
+.fbbar.ok{background:var(--okbg);color:var(--ok)}
+.fbbar.ko{background:var(--badbg);color:var(--bad)}
+.fbbar b{font-size:22px;display:flex;align-items:center}
+.plus{display:inline-flex;align-items:center;gap:5px;font-weight:900;color:var(--goldink);margin-left:10px;font-size:18px;animation:rise .8s}
+@keyframes rise{from{transform:translateY(10px);opacity:0}}
+.res{text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 30px)}
+.bigstars{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:8px 0}
+.bigstars svg{width:78px;height:78px;animation:pop .5s backwards}
+.bigstars svg:nth-child(2){animation-delay:.25s;width:96px;height:96px}.bigstars svg:nth-child(3){animation-delay:.5s}
+.score{font-size:22px;font-weight:900;margin:8px 0 2px}
+.won{display:inline-flex;gap:8px;align-items:center;align-self:center;background:var(--goldbg);color:var(--goldink);font-weight:900;border-radius:99px;padding:6px 16px;margin:8px auto}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px 4px;font-weight:800}
+.seg button.sel{border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+{
+const KEY='kmlearn_v1';
+const T={
+fr:{what:"Qu'est-ce que tu veux apprendre ?",hello:"Salam, {n} !",s_ar:"Arabe",s_ce:"Tchétchène",s_ma:"Maths",d_ar:"L'alphabet, pour lire le Coran",d_ce:"Noxchi mott : lettres et mots",d_ma:"Compter, additionner, soustraire",create:"Crée ton profil",yourName:"Ton prénom",animal:"Choisis ton animal",pin:"Code secret (4 chiffres)",pinHint:"Il garde ta progression. Note-le quelque part.",go:"C'est parti !",have:"J'ai déjà un profil",newAcc:"Créer un nouveau profil",login:"Me connecter",badPin:"Code incorrect.",noUser:"Aucun profil avec ce prénom sur cet appareil.",needName:"Écris ton prénom.",needPin:"Le code doit avoir 4 chiffres.",taken:"Ce prénom existe déjà ici : connecte-toi.",lesson:"Leçon {n}",notStarted:"À faire",inProgress:"{p} %",start:"COMMENCER",challenge:"Grand défi",chLocked:"Termine les leçons",soon:"Bientôt",newItem:"Nouveau",listen:"Écouter",cont:"Continuer",right:"Bravo !",wrong:"Presque ! La bonne réponse :",finished:"Leçon terminée !",chFinished:"Défi terminé !",score:"{s} bonnes réponses sur {t}",won:"+{c} pièces",great:"Super, tu es un champion !",good:"Bien joué ! Rejoue pour gagner 3 étoiles.",low:"Pas grave, rejoue pour t'entraîner.",redo:"Rejouer",back:"Continuer l'aventure",prefs:"Réglages",uiLang:"Langue de l'application",explLang:"Langue que tu comprends",switchAcc:"Changer de profil",subjects:"Matières",proto:"Prototype : la progression est gardée sur cet appareil, dans ce navigateur.",
+q_s2l:"Quelle lettre fait le son « {x} » ?",q_l2n:"Comment s'appelle cette lettre ?",q_l2s:"Quel son fait cette lettre ?",q_say:"Comment dit-on « {x} » ?",q_mean:"Que veut dire ce mot ?",q_count:"Combien y a-t-il de pommes ?",q_calc:"Combien ça fait ?",q_match:"Relie les paires",rtl:"L'arabe se lit de droite à gauche ←"},
+ru:{what:"Что ты хочешь изучать?",hello:"Салам, {n}!",s_ar:"Арабский",s_ce:"Чеченский",s_ma:"Математика",d_ar:"Алфавит, чтобы читать Коран",d_ce:"Нохчийн мотт: буквы и слова",d_ma:"Считать, складывать, вычитать",create:"Создай профиль",yourName:"Твоё имя",animal:"Выбери животное",pin:"Секретный код (4 цифры)",pinHint:"Он сохраняет твой прогресс. Запиши его.",go:"Поехали!",have:"У меня уже есть профиль",newAcc:"Создать новый профиль",login:"Войти",badPin:"Неверный код.",noUser:"На этом устройстве нет профиля с таким именем.",needName:"Напиши своё имя.",needPin:"Код должен быть из 4 цифр.",taken:"Это имя уже есть здесь: войди.",lesson:"Урок {n}",notStarted:"Не начат",inProgress:"{p}%",start:"НАЧАТЬ",challenge:"Большой вызов",chLocked:"Пройди уроки",soon:"Скоро",newItem:"Новое",listen:"Слушать",cont:"Далее",right:"Молодец!",wrong:"Почти! Правильный ответ:",finished:"Урок пройден!",chFinished:"Вызов пройден!",score:"{s} правильных из {t}",won:"+{c} монет",great:"Супер, ты чемпион!",good:"Хорошо! Сыграй ещё, чтобы получить 3 звезды.",low:"Ничего страшного, попробуй ещё раз.",redo:"Ещё раз",back:"Дальше",prefs:"Настройки",uiLang:"Язык приложения",explLang:"Язык, который ты понимаешь",switchAcc:"Сменить профиль",subjects:"Предметы",proto:"Прототип: прогресс хранится на этом устройстве, в этом браузере.",
+q_s2l:"Какая буква даёт звук «{x}»?",q_l2n:"Как называется эта буква?",q_l2s:"Какой звук у этой буквы?",q_say:"Как сказать «{x}»?",q_mean:"Что значит это слово?",q_count:"Сколько здесь яблок?",q_calc:"Сколько будет?",q_match:"Соедини пары",rtl:"Арабский читают справа налево ←"},
+ce:{what:"Хьуна хӀун Ӏамо лаьа?",hello:"Салам, {n}!",s_ar:"Ӏаьрбийн мотт",s_ce:"Нохчийн мотт",s_ma:"Математика",d_ar:"Абат, Къуръан деша",d_ce:"Элпаш а, дешнаш а",d_ma:"Лара, тӀетоха, тӀерадаккха",create:"Профиль кхолла",yourName:"Хьан цӀе",animal:"Дийнат харжа",pin:"Къайлах код (4 терахь)",pinHint:"Хьан болх Ӏалашбо. Иза язде.",go:"ДӀадолийла!",have:"Сан профиль ю",newAcc:"Керла профиль кхолла",login:"Чу гӀо",badPin:"Код нийса бац.",noUser:"Кхузахь иштта цӀе йолу профиль яц.",needName:"Хьан цӀе язъе.",needPin:"Кодехь 4 терахь хила деза.",taken:"И цӀе кхузахь ю: чу гӀо.",lesson:"Урок {n}",notStarted:"Доладелла дац",inProgress:"{p}%",start:"ДӀАДОЛО",challenge:"Доккха тест",chLocked:"Урокаш чекхъяха",soon:"Сиха",newItem:"Керла",listen:"ЛадогӀа",cont:"Кхин дӀа",right:"Дика ду!",wrong:"Герга! Нийса жоп:",finished:"Урок чекхбаьлла!",chFinished:"Тест чекхбаьлла!",score:"{t}-х {s} нийса жоп",won:"+{c} ахча",great:"Дика ду, хьо чемпион ву!",good:"Дика ду! Юха а ловза 3 седа эца.",low:"Хало дац, юха а хьажа.",redo:"Юха",back:"Кхин дӀа",prefs:"Нисдарш",uiLang:"Программин мотт",explLang:"Хьуна кхета мотт",switchAcc:"Профиль хийца",subjects:"Предметаш",proto:"Прототип: хьан болх хӀокху гӀирсехь Ӏалашбо.",
+q_s2l:"«{x}» аз муьлха элпо ло?",q_l2n:"ХӀокху элпан цӀе хӀун ю?",q_l2s:"ХӀокху элпо муьлха аз ло?",q_say:"«{x}» муха олу?",q_mean:"ХӀокху дашо хӀун маьӀна ду?",q_count:"Мел ю кхузахь Ӏежаш?",q_calc:"Мел хуьлу?",q_match:"Шишша вовшахтоха",rtl:"Ӏаьрбийн йоза аьтту агӀор доьшу ←"}};
+const LANGS=[['fr','FR','Français'],['ru','RU','Русский'],['ce','CE','Нохчийн']];
+const AVATARS=['🦁','🐼','🦊','🐢','🦅','🐬'];
+const tr=(fr,ru,ce)=>({fr,ru,ce:ce||ru});
+const it=(id,g,gc,name,snd,tip,extra)=>Object.assign({id,g,gc,name,snd,tip},extra||{});
+// ================= CONTENUS (à remplacer par le programme complet) =================
+const AR=[
+[it('alif','ا','ar',tr('Alif','Алиф'),tr('a','а'),tr("Un simple trait vertical. Son « â » long, comme dans « papa ».","Простая вертикальная черта. Долгий звук «а».","Нийса сиз. Деха «а» аз."),{say:'ألف'}),
+ it('ba','ب','ar',tr('Ba','Ба'),tr('b','б'),tr("Une barque avec un point en dessous. Son « b ».","Лодочка с точкой снизу. Звук «б».","Кема санна, лахахь цхьа тӀадам. «Б» аз."),{say:'باء'}),
+ it('ta','ت','ar',tr('Ta','Та'),tr('t','т'),tr("La même barque, deux points au-dessus. Son « t ».","Та же лодочка, две точки сверху. Звук «т».","Иза кема, лакхахь ши тӀадам. «Т» аз."),{say:'تاء'}),
+ it('tha','ث','ar',tr('Tha','Са'),tr('th (think)','th (межзубное с)','th'),tr("Trois points au-dessus. Son « th » de l'anglais « think » : la langue entre les dents.","Три точки сверху. Как английское th в «think»: язык между зубами.","Лакхахь кхо тӀадам. Мотт цергашна юккъе а боллуш «с» ала."),{say:'ثاء'})],
+[it('jim','ج','ar',tr('Jim','Джим'),tr('dj','дж'),tr("Un crochet avec un point au milieu. Son « dj » comme dans « djinn ».","Крючок с точкой внутри. Звук «дж».","Юккъехь тӀадам болу кӀег. «Дж» аз."),{say:'جيم'}),
+ it('ha','ح','ar',tr('Ḥa','Ха','Хьа'),tr('h (gorge)','х (горловое)','хь'),tr("La même forme, sans point. Un « h » soufflé fort du fond de la gorge.","Та же форма без точки. Сильное «х» из глубины горла.","ТӀадам боцуш. Нохчийн «хь» санна!"),{say:'حاء'}),
+ it('kha','خ','ar',tr('Kha','Хо','Ха'),tr('kh','х'),tr("Un point au-dessus. Son « kh » raclé, comme le « х » russe.","Точка сверху. Звук как русское «х».","Лакхахь тӀадам. Нохчийн «х» санна."),{say:'خاء'})],
+[it('dal','د','ar',tr('Dal','Даль'),tr('d','д'),tr("Un petit angle. Son « d ».","Маленький уголок. Звук «д».","Жима маьӀиг. «Д» аз."),{say:'دال'}),
+ it('dhal','ذ','ar',tr('Dhal','Заль'),tr('dh (this)','dh (межзубное з)','dh'),tr("Le même angle avec un point. Son « th » de l'anglais « this ».","Тот же уголок с точкой. Как английское th в «this».","Иза маьӀиг, лакхахь тӀадам."),{say:'ذال'}),
+ it('ra','ر','ar',tr('Ra','Ра'),tr('r','р'),tr("Une petite virgule qui descend. Un « r » roulé.","Запятая, уходящая вниз. Раскатистое «р».","Лахадоьду жима сиз. «Р» аз."),{say:'راء'}),
+ it('zay','ز','ar',tr('Zay','Зайн'),tr('z','з'),tr("La même virgule avec un point. Son « z ».","Та же запятая с точкой. Звук «з».","Иза сиз, лакхахь тӀадам. «З» аз."),{say:'زاي'})]];
+const CE=[
+[it('palochka','Ӏ','num',tr('Palochka','Палочка'),tr('gorge serrée (ع)','сжатое горло (ع)','ع санна'),tr("Un simple bâton. On serre le fond de la gorge, comme le ع arabe.","Просто палочка. Гортанный звук, как арабская ع.","Ӏаьрбийн ع санна.")),
+ it('hh','хь','cy',tr('Khh','Хь'),tr('h fort (ح)','сильное х (ح)','ح санна'),tr("Un « h » fort soufflé de la gorge, comme le ح arabe.","Сильное «х» из горла, как арабская ح.","Ӏаьрбийн ح санна.")),
+ it('kkh','кх','cy',tr('Kkh','Кх'),tr('k profond (ق)','глубокое к (ق)','ق санна'),tr("Un « k » prononcé tout au fond de la gorge, comme le ق arabe.","Глубокое «к» в горле, как арабская ق.","Ӏаьрбийн ق санна.")),
+ it('gh','гӀ','cy',tr('Gh','ГӀ'),tr('r de gorge (غ)','горловое р (غ)','غ санна'),tr("Comme le « r » français, ou le غ arabe.","Как французское «r» или арабская غ.","Ӏаьрбийн غ санна."))],
+[it('n1','цхьаъ','cy',tr('1','1'),null,tr("« un »","«один»","1"),{sub:'🍎'}),
+ it('n2','шиъ','cy',tr('2','2'),null,tr("« deux »","«два»","2"),{sub:'🍎🍎'}),
+ it('n3','кхоъ','cy',tr('3','3'),null,tr("« trois »","«три»","3"),{sub:'🍎🍎🍎'}),
+ it('n4','диъ','cy',tr('4','4'),null,tr("« quatre »","«четыре»","4"),{sub:'🍎🍎🍎🍎'}),
+ it('n5','пхиъ','cy',tr('5','5'),null,tr("« cinq »","«пять»","5"),{sub:'🍎🍎🍎🍎🍎'})],
+[it('nana','нана','cy',tr('maman','мама','нана'),null,tr("Нана veut dire « maman ».","Нана значит «мама».","Нана"),{sub:'👩'}),
+ it('da','да','cy',tr('papa','папа','да'),null,tr("Да veut dire « papa ».","Да значит «папа».","Да"),{sub:'👨'}),
+ it('vasha','ваша','cy',tr('frère','брат','ваша'),null,tr("Ваша veut dire « frère ».","Ваша значит «брат».","Ваша"),{sub:'👦'}),
+ it('yisha','йиша','cy',tr('sœur','сестра','йиша'),null,tr("Йиша veut dire « sœur ».","Йиша значит «сестра».","Йиша"),{sub:'👧'})]];
+const NUMW={fr:['zéro','un','deux','trois','quatre','cinq'],ru:['ноль','один','два','три','четыре','пять'],ce:['ноль','цхьаъ','шиъ','кхоъ','диъ','пхиъ']};
+const cnt=n=>'1 2 3 4 5'.slice(0,2*n-1);
+const MA=[
+[1,2,3,4,5].map(n=>it('m'+n,String(n),'num',tr(NUMW.fr[n],NUMW.ru[n],NUMW.ce[n]),null,tr("Compte avec ton doigt : "+cnt(n),"Считай пальцем: "+cnt(n),"ПӀелгаца лара: "+cnt(n)),{sub:'🍎'.repeat(n)})),
+[it('add1','2 + 1 = 3','num',tr('Plus','Плюс','ТӀетоха'),null,tr("Additionner, c'est mettre ensemble. 2 pommes et encore 1 pomme, ça fait 3 pommes.","Складывать — значит соединять. 2 яблока и ещё 1 — будет 3.","2 Ӏежа а, кхин 1 Ӏежа а — 3 хуьлу."),{sub:'🍎🍎 + 🍎'}),
+ it('add2','3 + 2 = 5','num',tr('Plus','Плюс','ТӀетоха'),null,tr("3 et encore 2, ça fait 5. Tu peux compter sur tes doigts !","3 и ещё 2 — будет 5. Можно считать на пальцах!","3 а, кхин 2 а — 5 хуьлу."),{sub:'🍎🍎🍎 + 🍎🍎'})],
+[it('sub1','3 − 1 = 2','num',tr('Moins','Минус','ТӀерадаккха'),null,tr("Soustraire, c'est enlever. 3 pommes, j'en mange 1, il en reste 2.","Вычитать — значит убирать. Было 3 яблока, съели 1, осталось 2.","3 Ӏежа, 1 диъна — 2 диси."),{sub:'🍎🍎🍎 − 🍎'}),
+ it('sub2','5 − 2 = 3','num',tr('Moins','Минус','ТӀерадаккха'),null,tr("5 moins 2, il en reste 3.","5 минус 2 — останется 3.","5 − 2 — 3 диси."),{sub:'🍎🍎🍎🍎🍎 − 🍎🍎'})]];
+// ================= MOTEUR DE QUIZ =================
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=(k,x)=>({fr:T.fr[k].replace('{x}',x?x.fr:''),ru:T.ru[k].replace('{x}',x?x.ru:''),ce:T.ce[k].replace('{x}',x?x.ce:'')});
+const nums=(ans,lo,hi)=>{const s=new Set([ans]);let g=0;while(s.size<4&&g++<200)s.add(Math.max(lo,Math.min(hi,ans+rnd(-3,3))));return shuf([...s]).map(v=>({id:String(v),t:String(v),c:'num'}))};
+function itemQuiz(items,pool,mode){
+ const qs=[];
+ items.forEach(a=>{
+  const opts=shuf([a,...shuf(pool.filter(x=>x.id!==a.id)).slice(0,3)]);
+  if(mode==='letter'){
+   qs.push({p:P('q_s2l',a.snd),opts:opts.map(o=>({id:o.id,t:o.g,c:o.gc})),ans:a.id,fb:a});
+   qs.push({p:P(a.gc==='ar'?'q_l2n':'q_l2s'),big:{t:a.g,c:a.gc==='ar'?'ar':'num'},opts:opts.map(o=>({id:o.id,t:a.gc==='ar'?o.name:o.snd})),ans:a.id,fb:a});
+  }else{
+   qs.push({p:P('q_say',a.name),opts:opts.map(o=>({id:o.id,t:o.g,c:'cy'})),ans:a.id,fb:a});
+   qs.push({p:P('q_mean'),big:{t:a.g,c:'cy'},opts:opts.map(o=>({id:o.id,t:o.name})),ans:a.id,fb:a});
+  }
+ });
+ return shuf(qs);
+}
+const matchQ=(items,right)=>({type:'match',p:P('q_match'),pairs:shuf(items).slice(0,4).map(a=>({id:a.id,a:{t:a.g,c:a.gc},b:right(a)}))});
+const countQ=()=>{const n=rnd(1,5);return{p:P('q_count'),big:{t:'🍎'.repeat(n),c:'emo'},opts:nums(n,1,6),ans:String(n)}};
+const addQ=()=>{const a=rnd(1,5),b=rnd(1,5);return{p:P('q_calc'),big:{t:`${a} + ${b}`,c:'eq',s:'●'.repeat(a)+' + '+'●'.repeat(b)},opts:nums(a+b,0,10),ans:String(a+b)}};
+const subQ=()=>{const a=rnd(2,9),b=rnd(1,a-1);return{p:P('q_calc'),big:{t:`${a} − ${b}`,c:'eq',s:'●'.repeat(a-b)+'○'.repeat(b)},opts:nums(a-b,0,10),ans:String(a-b)}};
+const rep=(f,n)=>Array.from({length:n},f);
+const opMatch=(list,op)=>({type:'match',p:P('q_match'),pairs:list.map(([a,b])=>({id:a+op+b,a:{t:`${a} ${op} ${b}`,c:'num'},b:{t:String(op==='+'?a+b:a-b),c:'num'}}))});
+const SUBJ=[
+{id:'ar',g:'ا',gc:'ar',tts:'ar-SA',lessons:[
+ {title:tr("Les premières lettres","Первые буквы","Хьалхара элпаш"),items:AR[0]},
+ {title:tr("Jim, Ḥa, Kha","Джим, Ха, Хо","Джим, Хьа, Ха"),items:AR[1]},
+ {title:tr("Dal, Dhal, Ra, Zay","Даль, Заль, Ра, Зайн"),items:AR[2]},
+ {title:tr("Sin, Shin, Sad, Dad","Син, Шин, Сад, Дад"),soon:1}],
+ quiz:(i,L)=>[...itemQuiz(L.items,AR.slice(0,i+1).flat(),'letter'),matchQ(L.items,a=>({t:a.name}))]},
+{id:'ce',g:'Хь',gc:'',lessons:[
+ {title:tr("Les lettres spéciales","Особые буквы","Леррина элпаш"),items:CE[0]},
+ {title:tr("Compter de 1 à 5","Счёт от 1 до 5","1-нера 5-ге кхаччалц"),items:CE[1]},
+ {title:tr("La famille","Семья","Доьзал"),items:CE[2]},
+ {title:tr("Les couleurs","Цвета","Басарш"),soon:1}],
+ quiz:(i,L)=>[...itemQuiz(L.items,L.items,i===0?'letter':'word'),matchQ(L.items,a=>i===0?{t:a.snd}:{t:a.sub,c:'emo'})]},
+{id:'ma',g:'1+2',gc:'',lessons:[
+ {title:tr("Compter jusqu'à 5","Считаем до 5","5-ге кхаччалц лара"),items:MA[0]},
+ {title:tr("Les additions","Сложение","ТӀетохар"),items:MA[1]},
+ {title:tr("Les soustractions","Вычитание","ТӀерадаккхар"),items:MA[2]},
+ {title:tr("Jusqu'à 20","До 20","20-ге кхаччалц"),soon:1}],
+ quiz:i=>i===0?[...rep(countQ,6),matchQ(MA[0],a=>({t:a.sub,c:'emo'}))]:i===1?[...rep(addQ,7),opMatch([[1,1],[2,2],[1,3],[3,2]],'+')]:[...rep(subQ,7),opMatch([[3,1],[5,1],[4,3],[6,3]],'−')]}];
+const subjById=id=>SUBJ.find(s=>s.id===id);
+// ================= ÉTAT =================
+let db={users:{},current:null};
+try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const nav=(navigator.language||'fr').slice(0,2);
+let st={view:'home',ui:nav==='ru'?'ru':nav==='ce'?'ce':'fr',err:'',av:AVATARS[0]};
+const U=()=>db.current&&db.users[db.current];
+const ui=()=>U()?U().ui:st.ui;
+const ex=()=>U()?U().expl:st.ui;
+const t=(k,v={})=>(T[ui()][k]||T.fr[k]).replace(/\{(\w)\}/g,(_,x)=>v[x]);
+const L=o=>o==null?'':typeof o==='string'?o:(o[ex()]||o.fr);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+// ================= SONS =================
+// Pour ajouter un son : mettre un fichier sons/<matière>/<id>.mp3 (ex. sons/ar/alif.mp3, sons/ce/nana.mp3).
+// S'il n'existe pas, l'appli utilise la voix du téléphone (arabe seulement).
+let actx;
+function tone(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.type='triangle';o.frequency.setValueAtTime(ok?660:220,n);if(ok)o.frequency.setValueAtTime(880,n+.09);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+.3);o.connect(g).connect(actx.destination);o.start(n);o.stop(n+.3)}catch(e){}}
+function speak(text,lang){try{if(!lang||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function play(sid,item){const S=subjById(sid),fb=()=>speak(item.say||item.g,S.tts);try{const a=new Audio('sons/'+sid+'/'+item.id+'.mp3');a.onerror=fb;a.play().catch(fb)}catch(e){fb()}}
+// ================= PROGRESSION =================
+const pkey=(s,i)=>s+'-'+i;
+function status(k){const p=U()&&U().progress[k];if(!p)return{k:'ns'};if(p.done)return{k:'done',stars:p.stars||0};const pct=Math.round(p.step/p.total*100);return pct?{k:'ip',p:pct}:{k:'ns'}}
+const starsOf=r=>r>=.9?3:r>=.7?2:r>=.4?1:0;
+const starSvg=on=>`<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="${on?'var(--gold)':'var(--grey)'}" stroke="${on?'#c98f00':'none'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const starRow=n=>`<div class="stars">${[1,2,3].map(k=>starSvg(k<=n)).join('')}</div>`;
+function subjPct(s){const ls=s.lessons.filter(l=>!l.soon);return Math.round(ls.reduce((a,_,i)=>{const x=status(pkey(s.id,i));return a+(x.k==='done'?100:x.k==='ip'?x.p:0)},0)/ls.length)}
+// ================= ÉCRANS =================
+const V={};
+const langSwitch=()=>`<div class="langs">${LANGS.map(([k,s])=>`<button class="${ui()===k?'sel':''}" data-ui="${k}">${s}</button>`).join('')}</div>`;
+const coins=()=>U()?`<span class="pill"><i class="coin"></i>${U().coins||0}</span>`:'';
+V.home=()=>{const u=U();return `<div class="bar pad"><div class="logo">kish<i>·</i>mish</div><div class="grow"></div>${u?coins()+`<button class="iconbtn" data-go="prefs" aria-label="${t('prefs')}">${u.av}</button>`:langSwitch()}</div>
+ <div class="pad"><h1>${u?t('hello',{n:esc(u.name)})+'<br>':''}${t('what')}</h1>
+ <div class="subjects">${SUBJ.map(s=>`<button class="subj s-${s.id}" data-subj="${s.id}"><span class="g ${s.gc}">${s.g}</span><span><div class="n">${t('s_'+s.id)}</div><div class="d">${t('d_'+s.id)}</div>${u?`<div class="mini"><b style="width:${subjPct(s)}%"></b></div>`:''}</span></button>`).join('')}</div></div>
+ <div class="foot pad">${t('proto')}</div>`};
+V.account=()=>{const login=st.login,s=subjById(st.subj);return `<div class="s-${s.id} ob pad"><div class="bar"><button class="x" data-go="home" aria-label="back">←</button><div class="grow"></div>${langSwitch()}</div>
+ <h1 style="font-size:28px">${login?t('have'):t('create')}</h1>
+ <form id="acc" autocomplete="off">
+ <label for="nm">${t('yourName')}</label><input id="nm" maxlength="24" value="${esc(st.nm||'')}">
+ ${login?'':`<label>${t('animal')}</label><div class="avatars">${AVATARS.map(a=>`<button type="button" class="${st.av===a?'sel':''}" data-av="${a}">${a}</button>`).join('')}</div>`}
+ <label for="pin">${t('pin')}</label><input id="pin" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" type="password">
+ ${login?'':`<div class="hint">${t('pinHint')}</div>`}
+ <div class="err">${esc(st.err)}</div>
+ <button class="cta" type="submit">${login?t('login'):t('go')}</button></form>
+ <button class="link" data-act="toggleLogin">${login?t('newAcc'):t('have')}</button></div>`};
+V.map=()=>{const s=subjById(st.subj);let nextFound=false;
+ const nodes=s.lessons.map((l,i)=>{
+  if(l.soon)return `<button class="node ns" disabled><span class="stone" style="opacity:.5">🔒</span><span class="lab">${t('lesson',{n:i+1})}<br>${esc(L(l.title))}</span><span class="chip">${t('soon')}</span></button>`;
+  const x=status(pkey(s.id,i));let cls=x.k,extra='';
+  if(x.k!=='done'&&!nextFound){nextFound=true;cls+=' next';extra=`<span class="start">${t('start')}</span>`}
+  const r=50,c=2*Math.PI*r;
+  const ring=x.k==='ip'?`<svg class="ringsvg" viewBox="0 0 110 110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*x.p/100} ${c}" transform="rotate(-90 55 55)"/></svg>`:'';
+  const inner=x.k==='done'?'✓':i+1;
+  const chip=x.k==='done'?starRow(x.stars):x.k==='ip'?`<span class="chip ip">${t('inProgress',{p:x.p})}</span>`:`<span class="chip">${t('notStarted')}</span>`;
+  return `<button class="node ${cls}" data-les="${i}">${extra}<span class="stone ${cls.includes('next')?'bounce':''}">${ring}${inner}</span><span class="lab">${t('lesson',{n:i+1})}<br>${esc(L(l.title))}</span>${chip}</button>`});
+ const allDone=s.lessons.every((l,i)=>l.soon||status(pkey(s.id,i)).k==='done');
+ const cx=status(pkey(s.id,'ch'));
+ nodes.push(`<button class="node ${allDone?cx.k:'ns'}" data-les="ch" ${allDone?'':'disabled'}><span class="stone" style="${allDone?'':'opacity:.5'}">🏆</span><span class="lab">${t('challenge')}</span>${!allDone?`<span class="chip">${t('chLocked')}</span>`:cx.k==='done'?starRow(cx.stars):''}</button>`);
+ return `<div class="s-${s.id}" style="display:contents"><div class="maphead pad"><div class="bar"><button class="iconbtn" data-go="home" aria-label="${t('subjects')}">←</button><div class="grow"></div>${coins()}<button class="iconbtn" data-go="prefs" aria-label="${t('prefs')}">${U().av}</button></div>
+ <h1>${t('s_'+s.id)}</h1><p>${t('d_'+s.id)}</p></div>
+ <div class="path pad">${nodes.join('')}</div></div>`};
+function curLesson(){const s=subjById(st.subj);return st.les==='ch'?{items:[],ch:1}:s.lessons[st.les]}
+V.lesson=()=>{
+ const s=subjById(st.subj),les=curLesson(),p=U().progress[pkey(s.id,st.les)],nI=les.items.length;
+ const pct=Math.round(p.step/p.total*100);let body;
+ if(p.step<nI){
+  const I=les.items[p.step];
+  body=`<div class="tag">${t('newItem')} · ${p.step+1}/${nI}</div>
+  <div class="big"><span class="gl ${I.gc}">${esc(I.g)}</span>${I.sub?`<span class="sub">${I.sub}</span>`:''}${s.id!=='ma'?`<button class="say" data-say="${p.step}">🔊 ${t('listen')}</button>`:''}</div>
+  <div class="lname">${esc(L(I.name))}${I.say?` <span class="ar" style="font-size:26px;color:var(--soft)">${I.say}</span>`:''}</div>
+  ${I.snd?`<div class="snd">« ${esc(L(I.snd))} »</div>`:''}
+  <p class="tip">${esc(L(I.tip))}</p>
+  ${s.id==='ar'&&p.step===0&&st.les===0?`<p class="tip" style="color:var(--soft);font-size:15px">${t('rtl')}</p>`:''}
+  <div class="spacer"></div><button class="cta" data-act="next">${t('cont')}</button>`;
+ }else{
+  const qi=p.step-nI,q=p.quiz[qi];
+  const head=`<div class="tag">${les.ch?t('challenge'):t('lesson',{n:st.les+1})} · ${qi+1}/${p.quiz.length}</div><div class="q">${esc(L(q.p))}</div>`;
+  const plus=`<span class="plus"><i class="coin"></i>+10</span>`;
+  if(q.type==='match'){
+   const m=st.m||(st.m={left:shuf(q.pairs.map(x=>x.id)),right:shuf(q.pairs.map(x=>x.id)),done:[],sel:null,miss:0,bad:null});
+   const byId=id=>q.pairs.find(x=>x.id===id);
+   const cell=(side,id)=>{const o=side==='l'?byId(id).a:byId(id).b;let c='opt '+(o.c||'');if(m.done.includes(id))c+=' gone';else if(m.sel&&m.sel[0]===side&&m.sel[1]===id)c+=' picked';else if(m.bad&&m.bad[side]===id)c+=' wrong';return `<button class="${c}" data-m="${side}:${esc(id)}" ${m.done.includes(id)?'disabled':''}>${esc(L(o.t))}</button>`};
+   const fin=m.done.length===q.pairs.length,good=m.miss<=1;
+   body=head+`<div class="match"><div class="col">${m.left.map(id=>cell('l',id)).join('')}</div><div class="col">${m.right.map(id=>cell('r',id)).join('')}</div></div>
+   <div class="spacer"></div>${fin?`<div class="fbbar ${good?'ok':'ko'}"><b>${good?t('right')+plus:'👍'}</b><button class="cta ${good?'ok':'ko'}" data-act="next">${t('cont')}</button></div>`:''}`;
+  }else{
+   const ans=st.ans,ok=ans===q.ans;
+   const opts=q.opts.map(o=>{let c='opt '+(o.c||'');if(ans){if(o.id===q.ans)c+=' right';else if(o.id===ans)c+=' wrong';else c+=' gone'}return `<button class="${c}" data-opt="${esc(o.id)}" ${ans?'disabled':''}>${esc(L(o.t))}</button>`}).join('');
+   const right=q.opts.find(o=>o.id===q.ans);
+   const fbTxt=q.fb?`${esc(q.fb.g)} = ${esc(L(q.fb.name))}${q.fb.snd?' « '+esc(L(q.fb.snd))+' »':''}`:esc(L(right.t));
+   const fb=ans?`<div class="fbbar ${ok?'ok':'ko'}"><b>${ok?t('right')+plus:t('wrong')}</b>${ok?'':fbTxt}<button class="cta ${ok?'ok':'ko'}" data-act="next">${t('cont')}</button></div>`:'';
+   body=head+(q.big?`<div class="qbig ${q.big.c}">${esc(q.big.t)}${q.big.s?`<small>${q.big.s}</small>`:''}</div>`:'')+`<div class="opts">${opts}</div><div class="spacer"></div>${fb}`;
+  }
+ }
+ return `<div class="s-${s.id}" style="display:contents"><div class="bar pad"><button class="x" data-go="map" aria-label="close">×</button><div class="track"><b style="width:${pct}%"></b></div>${coins()}</div>
+ <div class="stage pad">${body}</div></div>`};
+V.result=()=>{
+ const s=subjById(st.subj),les=curLesson(),p=U().progress[pkey(s.id,st.les)];
+ const n=p.quiz.length,sc=p.last,stars=starsOf(sc/n);
+ const msg=stars===3?t('great'):stars>=1?t('good'):t('low');
+ const conf=stars?`<div class="confetti">${Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#f5b400','#12925f','#e8590c','#6741d9','#e64980'][i%5]};animation-delay:${(i%10)*.12}s"></i>`).join('')}</div>`:'';
+ return `<div class="s-${s.id} res pad stage">${conf}
+ <h1>${les.ch?t('chFinished'):t('finished')}</h1>
+ <div class="bigstars">${[1,2,3].map(k=>starSvg(k<=stars)).join('')}</div>
+ <div class="score">${t('score',{s:sc,t:n})}</div>
+ <div class="won"><i class="coin"></i>${t('won',{c:sc*10})}</div>
+ <p style="color:var(--soft)">${msg}</p>
+ <div class="spacer"></div>
+ <button class="cta" data-go="map">${t('back')}</button>
+ <button class="link" data-les="${st.les}" data-redo="1">${t('redo')}</button></div>`};
+V.prefs=()=>{const u=U();return `<div class="bar pad"><button class="x" data-go="${st.back||'home'}" aria-label="back">←</button><b style="font-size:22px">${t('prefs')}</b></div>
+ <div class="stage pad">
+ <label>${t('uiLang')}</label><div class="seg">${LANGS.map(([k,,n])=>`<button class="${u.ui===k?'sel':''}" data-pui="${k}">${n}</button>`).join('')}</div>
+ <label>${t('explLang')}</label><div class="seg">${LANGS.map(([k,,n])=>`<button class="${u.expl===k?'sel':''}" data-pex="${k}">${n}</button>`).join('')}</div>
+ <label>${t('animal')}</label><div class="avatars">${AVATARS.map(a=>`<button class="${u.av===a?'sel':''}" data-pav="${a}">${a}</button>`).join('')}</div>
+ <div class="spacer"></div>
+ <button class="cta" data-go="${st.back||'home'}">OK</button>
+ <button class="link" style="color:var(--ink)" data-act="logout">${t('switchAcc')} (${esc(u.name)})</button></div>`};
+function render(){document.documentElement.lang=ui();app.innerHTML=V[st.view]();if(!st.keep)window.scrollTo(0,0);st.keep=false}
+function startLesson(li,redo){
+ const s=subjById(st.subj),u=U(),k=pkey(s.id,li);let p=u.progress[k];
+ const les=li==='ch'?null:s.lessons[li];
+ if(!p||redo||p.step>=p.total){
+  const quiz=li==='ch'?shuf(s.lessons.flatMap((l,i)=>l.soon?[]:s.quiz(i,l).filter(q=>q.type!=='match'))).slice(0,10):s.quiz(li,les);
+  p=Object.assign(p||{},{step:0,quiz,total:(les?les.items.length:0)+quiz.length,correct:0});
+  u.progress[k]=p;save();
+ }
+ st.les=li;st.ans=null;st.m=null;st.view='lesson';render();
+}
+const curQ=()=>{const p=U().progress[pkey(st.subj,st.les)];return [p,p.quiz[p.step-curLesson().items.length]]};
+function award(p){p.correct++;U().coins=(U().coins||0)+10}
+function next(){
+ const p=U().progress[pkey(st.subj,st.les)];
+ p.step++;st.ans=null;st.m=null;
+ if(p.step>=p.total){p.done=true;p.last=p.correct;p.stars=Math.max(p.stars||0,starsOf(p.correct/p.quiz.length));st.view='result'}
+ save();render();
+}
+app.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.ui){if(U()){U().ui=d.ui;U().expl=d.ui;save()}else st.ui=d.ui;st.nm=$('#nm')?$('#nm').value:st.nm;return render()}
+ if(d.subj){st.subj=d.subj;st.err='';st.view=U()?'map':'account';return render()}
+ if(d.go){if(d.go==='prefs')st.back=st.view;st.err='';st.view=d.go;return render()}
+ if(d.les!==undefined)return startLesson(d.les==='ch'?'ch':+d.les,!!d.redo);
+ if(d.say!==undefined)return play(st.subj,curLesson().items[+d.say]);
+ if(d.av){st.av=d.av;st.nm=$('#nm').value;return render()}
+ if(d.opt&&!st.ans){const [p,q]=curQ();st.ans=d.opt;const ok=d.opt===q.ans;if(ok)award(p);tone(ok);save();st.keep=true;return render()}
+ if(d.m){
+  const [p,q]=curQ(),m=st.m,i=d.m.indexOf(':'),side=d.m.slice(0,i),id=d.m.slice(i+1);m.bad=null;
+  if(!m.sel||m.sel[0]===side)m.sel=[side,id];
+  else{if(m.sel[1]===id){m.done.push(id);tone(true)}else{m.miss++;m.bad=side==='l'?{l:id,r:m.sel[1]}:{l:m.sel[1],r:id};tone(false)}m.sel=null;
+   if(m.done.length===q.pairs.length&&m.miss<=1){award(p);save()}}
+  st.keep=true;return render();
+ }
+ if(d.act==='next')return next();
+ if(d.act==='toggleLogin'){st.login=!st.login;st.err='';return render()}
+ if(d.act==='logout'){st.ui=U().ui;db.current=null;save();st.view='home';return render()}
+ if(d.pui){U().ui=d.pui;save();return render()}
+ if(d.pex){U().expl=d.pex;save();return render()}
+ if(d.pav){U().av=d.pav;save();return render()}
+});
+app.addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const name=$('#nm').value.trim(),pin=$('#pin').value.trim(),k=name.toLowerCase();st.nm=name;
+ if(!name){st.err=t('needName');return render()}
+ if(!/^\d{4}$/.test(pin)){st.err=t('needPin');return render()}
+ const ex_=db.users[k];
+ if(st.login){if(!ex_){st.err=t('noUser');return render()}if(ex_.pin!==pin){st.err=t('badPin');return render()}}
+ else{if(ex_){st.err=t('taken');st.login=true;return render()}db.users[k]={name,pin,av:st.av,ui:st.ui,expl:st.ui,coins:0,progress:{},created:Date.now()}}
+ db.current=k;save();st.err='';st.view=st.subj?'map':'home';render();
+});
+render();
+}
+</script>
+
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>

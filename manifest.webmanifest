@@ -1,0 +1,9 @@
+{
+  "name": "Kish-mish Learn",
+  "short_name": "Kish-mish",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#12925f",
+  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}
