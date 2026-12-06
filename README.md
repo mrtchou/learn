@@ -13,9 +13,10 @@ Public : 5 à 20 ans, débutants complets.
 - **Mot de passe oublié** : l'élève écrit son nom ou son e-mail, reçoit un lien par e-mail (valable 1 heure) et choisit un nouveau mot de passe. Sans e-mail, l'admin peut redonner un mot de passe.
 - **Arabe et Noxchi** : Leçon 1 = l'alphabet dans l'ordre, puis mélangé. Leçon 2 = lire 2 lettres, puis 3, puis des mots.
 - **Maths** : l'élève choisit son niveau (13 niveaux, de 5 à 14 ans) : nombres jusqu'à 10, additions, soustractions, nombres jusqu'à 100, tables, divisions, fractions, nombres à virgule, nombres négatifs, priorités, équations, puissances. Les questions sont fabriquées par l'appli, elles changent à chaque fois.
-- **La course** (mini-jeu) : l'animal de l'élève court, un obstacle arrive, il faut toucher la bonne réponse pour sauter. 3 cœurs. Les questions viennent des leçons déjà commencées.
+- Dans chaque matière, deux onglets simples : **📚 Leçons** et **🎮 Jeux**.
+- **La course** (mini-jeu) : l'animal de l'élève court, un obstacle arrive puis s'arrête ; la question s'affiche en gros dans une bulle au-dessus de l'obstacle, et la course attend la réponse (pas de chrono). Bonne réponse = saut, erreur = un cœur en moins (3 cœurs). Les questions viennent des leçons déjà commencées.
 - Pièces d'or : +10 par bonne réponse, −5 par erreur (jamais en dessous de 0).
-- **Noxchi sur demande** : formulaire (téléphone ou e-mail), l'admin envoie un code. Tant que le code n'est pas validé, Noxchi n'apparaît pas dans « Ma progression ».
+- **Noxchi gratuit, sur demande** : sur l'accueil, la carte Noxchi a un gros cadenas transparent et l'étiquette « 🎁 Gratuit · demande l'accès ». L'écran de demande explique en 3 étapes : envoie ta demande, on t'envoie un code, tape le code. Tant que le code n'est pas validé, Noxchi n'apparaît pas dans « Ma progression ».
 
 ## Ajouter des sons
 Mettre des fichiers MP3 dans `sons/ar/`, `sons/ce/` ou `sons/ma/` (ou les envoyer depuis l'espace admin).
