@@ -274,6 +274,44 @@ button.tap,button:active:not(:disabled){transform:scale(.95);filter:brightness(.
 .avatars.big12 button{font-size:44px;border-radius:16px;aspect-ratio:1.1}
 .avatars.big12 button small{font-size:13px}
 .lbl-ico{font-size:20px;margin-right:4px}
+/* ---------- matière à demander : gros cadenas transparent + « gratuit » ---------- */
+.subj.locked .g,.subj.locked .n,.subj.locked .d{opacity:.45}
+.lockov{position:absolute;left:54px;top:50%;transform:translate(-50%,-50%);font-size:52px;opacity:.6;pointer-events:none;z-index:1}
+.subj .tagp.free{background:var(--okbg);color:var(--ok);font-size:14px;padding:3px 10px;opacity:1}
+.lkhero{text-align:center;margin:6px 0 14px}
+.lkhero .lkicon{font-size:56px;line-height:1}
+.lkhero h1{margin:8px 0 6px}
+.lkhero p{margin:0 0 10px;color:var(--soft)}
+.lksteps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lksteps li{background:var(--card);border-radius:12px;padding:10px 6px;font-size:14px;font-weight:600;box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.25}
+.lksteps b,.lkcard .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-size:16px;flex:none}
+.lkcard h3{display:flex;align-items:center;gap:10px;font-size:18px}
+/* ---------- onglets Leçons / Jeux ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--line);border-radius:12px;padding:4px;margin-top:4px}
+.tabs button{border:0;background:none;border-radius:9px;padding:11px 6px;font-weight:700;font-size:16px;color:var(--soft)}
+.tabs button.sel{background:var(--card);color:var(--ct);box-shadow:var(--sh)}
+.gcard{display:block;width:100%;text-align:left;border:0;border-radius:16px;background:var(--card);box-shadow:var(--sh);padding:0;overflow:hidden}
+.gscene{position:relative;display:block;height:120px;background:linear-gradient(var(--tint),var(--card));border-bottom:3px solid var(--bd)}
+.gs-run{position:absolute;left:18%;bottom:6px;font-size:52px;transform:scaleX(-1)}
+.gs-ob{position:absolute;left:62%;bottom:8px;font-size:40px}
+.gcbody{display:block;padding:14px 16px 16px}
+.gcbody b{display:block;font-size:20px}
+.gcbody small{display:block;color:var(--soft);font-size:15px;margin-top:4px}
+.gcbody .cta{text-align:center}
+/* ---------- jeu : la question dans l'image, la course attend ---------- */
+.gtrack{height:260px!important}
+.gbub{position:absolute;left:50%;top:12px;transform:translate(-50%,-8px) scale(.9);opacity:0;transition:opacity .2s,transform .2s;background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.18);padding:8px 16px 10px;text-align:center;width:max-content;max-width:88%;z-index:3;display:flex;flex-direction:column;align-items:center}
+.gbub.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.gbub::after{content:"";position:absolute;bottom:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-bottom:0;border-top-color:var(--card)}
+.gbub .gbq{font-size:clamp(18px,5vw,22px);font-weight:700;line-height:1.2}
+.gbub .qbig.gbig{margin:0}
+.gbub .qbig.gbig.ar{font-size:64px;line-height:1.05}
+.obst.knock{transition:transform .5s,opacity .5s;transform:translate(60px,-80px) rotate(80deg);opacity:0}
+.gopts{gap:10px}
+.gopts .opt{min-height:84px;font-size:22px}
+.gopts .opt.ar{font-size:46px}.gopts .opt.num{font-size:28px}
+.gopts .opt.ghost{display:block;background:var(--line);box-shadow:none;border-color:transparent;opacity:.5}
+.gq{display:none}
 </style>
  
 </head>
@@ -288,56 +326,56 @@ const DONATE_URL='https://kish-mish.fr/contact/'; // page pour soutenir le proje
 // ===============================================================
 const KEY='kmlearn_v1',TKEY='kmlearn_theme';
 const T={
-fr:{locked:"Sur demande",lkTitle:"Le tchétchène est sur demande",lkText:"Envoie-nous ta demande avec ton téléphone ou ton e-mail. Tu recevras un code pour commencer.",lkAsk:"Envoyer ma demande",lkHave:"J'ai reçu un code",lkCode:"Ton code",lkGo:"Débloquer",lkBad:"Code incorrect.",lkSent:"Demande envoyée ! Tu recevras ton code bientôt.",lkNeed:"Écris ton téléphone ou ton e-mail.",lkMsg:"Je voudrais apprendre le tchétchène.",orMail:"ou par e-mail :",what:"Qu'est-ce que tu veux apprendre ?",hello:"Bonjour {n} !",hi:"Bonjour !",keep:"Crée un compte pour garder ta progression.",s_ar:"Arabe",s_ce:"Tchétchène",s_ma:"Maths",d_ar:"L'alphabet, pour lire le Coran",d_ce:"Noxchi mott : lettres et mots",d_ma:"Compter, additionner, soustraire",
+fr:{locked:"Sur demande",lkAsk:"Envoyer ma demande",lkCode:"Ton code",lkGo:"Débloquer",lkBad:"Code incorrect.",lkSent:"Demande envoyée ! Tu recevras ton code bientôt.",lkNeed:"Écris ton téléphone ou ton e-mail.",lkMsg:"Je voudrais apprendre le tchétchène.",orMail:"ou par e-mail :",what:"Qu'est-ce que tu veux apprendre ?",hello:"Bonjour {n} !",hi:"Bonjour !",keep:"Crée un compte pour garder ta progression.",s_ar:"Arabe",s_ce:"Tchétchène",s_ma:"Maths",d_ar:"L'alphabet, pour lire le Coran",d_ce:"Noxchi mott : lettres et mots",d_ma:"Compter, additionner, soustraire",
 login:"Se connecter",logout:"Se déconnecter",create:"Crée ton compte",name:"Nom",password:"Mot de passe",pwHint:"Au moins 4 caractères. Note-le quelque part.",animal:"À quel animal tu t'identifies ?",go:"C'est parti !",have:"J'ai déjà un compte",newAcc:"Créer un nouveau compte",forgot:"Mot de passe oublié ?",badPw:"Nom ou mot de passe incorrect.",noUser:"Aucun compte avec ce nom sur cet appareil.",needName:"Écris ton nom.",needPw:"Le mot de passe doit avoir au moins 4 caractères.",taken:"Ce nom est déjà pris. Ajoute une lettre ou un chiffre.",show:"Afficher",
 recTitle:"Ton code de secours",recText:"Si tu oublies ton mot de passe, ce code te permet d'en choisir un nouveau. Écris-le ou prends-le en photo.",recOk:"J'ai noté mon code",recNew:"Nouveau code de secours",recNone:"Ton code de secours a été montré à l'inscription. Tu peux en créer un nouveau (l'ancien ne marchera plus).",
 fgTitle:"Nouveau mot de passe",fgText:"Écris ton nom, ton code de secours, et choisis un nouveau mot de passe.",recCode:"Code de secours",newPw:"Nouveau mot de passe",oldPw:"Mot de passe actuel",doReset:"Valider",noCode:"Je n'ai plus mon code de secours",badCode:"Nom ou code de secours incorrect.",
-profile:"Mon profil",myInfo:"Mes informations",save:"Enregistrer",saved:"Enregistré ✓",langs:"Langues",uiLang:"Langue de l'application",explLang:"Langue que tu comprends",changePw:"Changer le mot de passe",dark:"Mode sombre",light:"Mode clair",progress:"Ma progression",support:"Écrire à l'assistance",donate:"Faire un don",supText:"Une question, un problème, une idée ? Écris-nous, on te répond.",contact:"E-mail ou téléphone (pour te répondre)",message:"Ton message",send:"Envoyer",sent:"Message envoyé, merci !",supMail:"Écris-nous à : {x}",needMsg:"Écris ton message.",
+profile:"Mon profil",myInfo:"Mes informations",save:"Enregistrer",saved:"Enregistré ✓",langs:"Langues",uiLang:"Langue de l'application",explLang:"Langue que tu comprends",changePw:"Changer le mot de passe",dark:"Mode sombre",light:"Mode clair",progress:"Ma progression",support:"Écrire à l'assistance",donate:"Faire un don",supText:"Une question, un problème, une idée ? Écris-nous, on te répond.",message:"Ton message",send:"Envoyer",sent:"Message envoyé, merci !",supMail:"Écris-nous à : {x}",needMsg:"Écris ton message.",
 coinsT:"Tes pièces d'or",coinsHow:"Comment les gagner ?",coinsR1:"+{w} pour chaque bonne réponse",coinsR2:"+{w} quand tu réussis le jeu des paires (au plus 1 erreur)",coinsR3:"−{l} pour chaque erreur (jamais en dessous de 0)",coinsWhy:"Réfléchis bien avant de répondre !",coinsWhat:"Elles montrent tous tes efforts : plus tu t'entraînes, plus tu en gagnes.",coinsBy:"Gagnées par matière",close:"Fermer",
 lessonsDone:"Leçons terminées",starsT:"Étoiles gagnées",timeT:"Temps d'entraînement",coinsS:"Pièces d'or",tries:"{n} essai(s)",best:"meilleur score {p} %",mins:"{n} min",noProg:"Pas encore commencé.",
 paused:"En pause",testT:"Test",lesson:"Leçon {n}",notStarted:"À faire",inProgress:"{p} %",start:"COMMENCER",challenge:"Grand défi",chLocked:"Termine les leçons",newItem:"Nouveau",listen:"Écouter",cont:"Continuer",right:"Bravo !",wrong:"Presque ! La bonne réponse :",finished:"Leçon terminée !",chFinished:"Test terminé !",score:"{s} bonnes réponses sur {t}",won:"+{c} pièces",lostc:"{c} pièces",great:"Super, tu es un champion !",good:"Bien joué ! Rejoue pour gagner 3 étoiles.",low:"Pas grave, rejoue pour t'entraîner.",redo:"Rejouer",back:"Continuer l'aventure",subjects:"Matières",
 proto:"Sans connexion au serveur : la progression est gardée sur cet appareil.",net:"Pas de connexion internet. Réessaie.",expired:"Reconnecte-toi pour continuer.",notPassed:"Il faut {p} % de bonnes réponses pour valider la leçon. Rejoue !",loading:"Chargement…",
-q_s2l:"Quelle lettre fait le son « {x} » ?",q_l2n:"Comment s'appelle cette lettre ?",q_l2s:"Quel son fait cette lettre ?",q_say:"Comment dit-on « {x} » ?",q_mean:"Que veut dire ce mot ?",q_count:"Combien y a-t-il de pommes ?",q_calc:"Combien ça fait ?",q_match:"Relie les paires",q_next:"Quelle lettre vient après {x} ?",q_read:"Comment ça se lit ?",q_find:"Trouve « {x} »",q_build:"Assemble les lettres pour écrire « {x} »",erase:"Effacer",rtl:"L'arabe se lit de droite à gauche ←",suStep:"Étape {n} sur 4",suName:"Comment tu t'appelles ?",suNameHint:"Ton prénom ou un surnom.",suPw:"Invente un mot de passe",suPwHint:"Au moins 4 lettres ou chiffres. Garde-le secret 🤫",suEmail:"L'e-mail d'un parent",optional:"✋ Pas obligatoire",suEmailHint:"Il sert seulement si tu oublies ton mot de passe. Tu peux passer cette étape.",skip:"Je n'en ai pas → Passer",nextB:"Suivant →",reads:"se lit",s_ce:"Noxchi",lkTitle:"Noxchi est sur demande",lkMsg:"Je voudrais apprendre le noxchi.",d_ma:"Choisis ton niveau, de 5 à 14 ans",
+q_s2l:"Quelle lettre fait le son « {x} » ?",q_l2n:"Comment s'appelle cette lettre ?",q_l2s:"Quel son fait cette lettre ?",q_say:"Comment dit-on « {x} » ?",q_mean:"Que veut dire ce mot ?",q_count:"Combien y a-t-il de pommes ?",q_calc:"Combien ça fait ?",q_match:"Relie les paires",q_next:"Quelle lettre vient après {x} ?",q_read:"Comment ça se lit ?",q_find:"Trouve « {x} »",q_build:"Assemble les lettres pour écrire « {x} »",erase:"Effacer",rtl:"L'arabe se lit de droite à gauche ←",lkFree:"Gratuit · demande l'accès",lkText:"Il faut juste demander l'accès. C'est simple :",lkS1:"Envoie ta demande",lkS2:"On t'envoie un code",lkS3:"Tape le code ici",lkHave:"J'ai reçu mon code",contact:"Ton e-mail ou ton téléphone",tabLessons:"Leçons",tabGames:"Jeux",play:"Jouer",suStep:"Étape {n} sur 4",suName:"Comment tu t'appelles ?",suNameHint:"Ton prénom ou un surnom.",suPw:"Invente un mot de passe",suPwHint:"Au moins 4 lettres ou chiffres. Garde-le secret 🤫",suEmail:"L'e-mail d'un parent",optional:"✋ Pas obligatoire",suEmailHint:"Il sert seulement si tu oublies ton mot de passe. Tu peux passer cette étape.",skip:"Je n'en ai pas → Passer",nextB:"Suivant →",reads:"se lit",s_ce:"Noxchi",lkTitle:"Noxchi est gratuit 🎁",lkMsg:"Je voudrais apprendre le noxchi.",d_ma:"Choisis ton niveau, de 5 à 14 ans",
 part:"Je participe au projet",
 email:"E-mail (conseillé)",emailHint:"Pour recevoir un lien si tu oublies ton mot de passe. L'e-mail d'un parent marche aussi.",badEmail:"Cet e-mail n'a pas l'air correct.",
 fgTitle:"Mot de passe oublié",fgText:"Écris ton nom ou ton e-mail. On t'envoie un lien pour choisir un nouveau mot de passe.",fgWho:"Nom ou e-mail",fgSend:"Recevoir le lien",fgSent:"C'est envoyé ! Si ce compte a un e-mail, tu vas recevoir un lien dans quelques minutes. Regarde aussi dans les courriers indésirables.",fgNoMail:"Pas d'e-mail sur ton compte ? Écris à l'assistance, on t'aidera.",fgLocal:"Sans serveur, on ne peut pas envoyer d'e-mail. Écris à l'assistance.",needWho:"Écris ton nom ou ton e-mail.",
 rsTitle:"Choisis un nouveau mot de passe",rsBad:"Ce lien ne marche plus (il est valable 1 heure). Redemande un lien.",rsGo:"Enregistrer",
 level:"Niveau {n}",age:"≈ {n} ans",pickLevel:"Choisis ton niveau : commence où tu veux !",
-gameT:"La course",gameHelp:"Un obstacle arrive : touche la bonne réponse pour sauter par-dessus !",gameGo:"C'est parti !",gameOver:"Fin de la course !",gameScore:"{n} obstacle(s) sauté(s)",gameBest:"Ton record : {n}",gameNew:"Nouveau record !",gameAgain:"Rejouer",
+gameT:"La course",gameHelp:"Ton animal court. Un obstacle arrive : touche la bonne réponse pour sauter !",gameGo:"C'est parti !",gameOver:"Fin de la course !",gameScore:"{n} obstacle(s) sauté(s)",gameBest:"Ton record : {n}",gameNew:"Nouveau record !",gameAgain:"Rejouer",
 q_bigger:"Quel est le plus grand nombre ?",q_after:"Quel nombre vient après {x} ?",q_x:"Trouve x",q_fracOf:"Combien font {x} ?"},
-ru:{locked:"По запросу",lkTitle:"Чеченский — по запросу",lkText:"Отправь запрос с телефоном или e-mail. Ты получишь код, чтобы начать.",lkAsk:"Отправить запрос",lkHave:"Я получил код",lkCode:"Твой код",lkGo:"Открыть",lkBad:"Неверный код.",lkSent:"Запрос отправлен! Скоро ты получишь код.",lkNeed:"Напиши телефон или e-mail.",lkMsg:"Я хочу изучать чеченский.",orMail:"или по e-mail:",what:"Что ты хочешь изучать?",hello:"Привет, {n}!",hi:"Привет!",keep:"Создай аккаунт, чтобы сохранить прогресс.",s_ar:"Арабский",s_ce:"Чеченский",s_ma:"Математика",d_ar:"Алфавит, чтобы читать Коран",d_ce:"Нохчийн мотт: буквы и слова",d_ma:"Считать, складывать, вычитать",
+ru:{locked:"По запросу",lkAsk:"Отправить запрос",lkCode:"Твой код",lkGo:"Открыть",lkBad:"Неверный код.",lkSent:"Запрос отправлен! Скоро ты получишь код.",lkNeed:"Напиши телефон или e-mail.",lkMsg:"Я хочу изучать чеченский.",orMail:"или по e-mail:",what:"Что ты хочешь изучать?",hello:"Привет, {n}!",hi:"Привет!",keep:"Создай аккаунт, чтобы сохранить прогресс.",s_ar:"Арабский",s_ce:"Чеченский",s_ma:"Математика",d_ar:"Алфавит, чтобы читать Коран",d_ce:"Нохчийн мотт: буквы и слова",d_ma:"Считать, складывать, вычитать",
 login:"Войти",logout:"Выйти",create:"Создай аккаунт",name:"Имя",password:"Пароль",pwHint:"Минимум 4 символа. Запиши его.",animal:"С каким животным ты себя сравниваешь?",go:"Поехали!",have:"У меня уже есть аккаунт",newAcc:"Создать новый аккаунт",forgot:"Забыл пароль?",badPw:"Неверное имя или пароль.",noUser:"На этом устройстве нет аккаунта с таким именем.",needName:"Напиши своё имя.",needPw:"Пароль должен быть не короче 4 символов.",taken:"Это имя уже занято. Добавь букву или цифру.",show:"Показать",
 recTitle:"Твой код восстановления",recText:"Если забудешь пароль, этот код поможет выбрать новый. Запиши его или сфотографируй.",recOk:"Я записал код",recNew:"Новый код восстановления",recNone:"Код восстановления показывался при регистрации. Можно создать новый (старый перестанет работать).",
 fgTitle:"Новый пароль",fgText:"Напиши имя, код восстановления и выбери новый пароль.",recCode:"Код восстановления",newPw:"Новый пароль",oldPw:"Текущий пароль",doReset:"Подтвердить",noCode:"У меня нет кода восстановления",badCode:"Неверное имя или код.",
-profile:"Мой профиль",myInfo:"Мои данные",save:"Сохранить",saved:"Сохранено ✓",langs:"Языки",uiLang:"Язык приложения",explLang:"Язык, который ты понимаешь",changePw:"Сменить пароль",dark:"Тёмная тема",light:"Светлая тема",progress:"Мой прогресс",support:"Написать в поддержку",donate:"Поддержать проект",supText:"Вопрос, проблема, идея? Напиши нам, мы ответим.",contact:"E-mail или телефон (для ответа)",message:"Твоё сообщение",send:"Отправить",sent:"Сообщение отправлено, спасибо!",supMail:"Пиши нам: {x}",needMsg:"Напиши сообщение.",
+profile:"Мой профиль",myInfo:"Мои данные",save:"Сохранить",saved:"Сохранено ✓",langs:"Языки",uiLang:"Язык приложения",explLang:"Язык, который ты понимаешь",changePw:"Сменить пароль",dark:"Тёмная тема",light:"Светлая тема",progress:"Мой прогресс",support:"Написать в поддержку",donate:"Поддержать проект",supText:"Вопрос, проблема, идея? Напиши нам, мы ответим.",message:"Твоё сообщение",send:"Отправить",sent:"Сообщение отправлено, спасибо!",supMail:"Пиши нам: {x}",needMsg:"Напиши сообщение.",
 coinsT:"Твои золотые монеты",coinsHow:"Как их получить?",coinsR1:"+{w} за каждый правильный ответ",coinsR2:"+{w} за игру «пары» (не больше 1 ошибки)",coinsR3:"−{l} за каждую ошибку (но не меньше 0)",coinsWhy:"Подумай хорошо, прежде чем ответить!",coinsWhat:"Они показывают все твои старания: чем больше занимаешься, тем больше монет.",coinsBy:"Получено по предметам",close:"Закрыть",
 lessonsDone:"Пройдено уроков",starsT:"Звёзд",timeT:"Время занятий",coinsS:"Монеты",tries:"попыток: {n}",best:"лучший результат {p}%",mins:"{n} мин",noProg:"Ещё не начат.",
 paused:"На паузе",testT:"Тест",lesson:"Урок {n}",notStarted:"Не начат",inProgress:"{p}%",start:"НАЧАТЬ",challenge:"Большой вызов",chLocked:"Пройди уроки",newItem:"Новое",listen:"Слушать",cont:"Далее",right:"Молодец!",wrong:"Почти! Правильный ответ:",finished:"Урок пройден!",chFinished:"Тест пройден!",score:"{s} правильных из {t}",won:"+{c} монет",lostc:"{c} монет",great:"Супер, ты чемпион!",good:"Хорошо! Сыграй ещё, чтобы получить 3 звезды.",low:"Ничего страшного, попробуй ещё раз.",redo:"Ещё раз",back:"Дальше",subjects:"Предметы",
 proto:"Нет связи с сервером: прогресс хранится на этом устройстве.",net:"Нет интернета. Попробуй ещё раз.",expired:"Войди снова, чтобы продолжить.",notPassed:"Нужно {p}% правильных ответов, чтобы пройти урок. Попробуй ещё!",loading:"Загрузка…",
-q_s2l:"Какая буква даёт звук «{x}»?",q_l2n:"Как называется эта буква?",q_l2s:"Какой звук у этой буквы?",q_say:"Как сказать «{x}»?",q_mean:"Что значит это слово?",q_count:"Сколько здесь яблок?",q_calc:"Сколько будет?",q_match:"Соедини пары",q_next:"Какая буква идёт после {x}?",q_read:"Как это читается?",q_find:"Найди «{x}»",q_build:"Собери буквы, чтобы написать «{x}»",erase:"Стереть",rtl:"Арабский читают справа налево ←",suStep:"Шаг {n} из 4",suName:"Как тебя зовут?",suNameHint:"Имя или прозвище.",suPw:"Придумай пароль",suPwHint:"Минимум 4 буквы или цифры. Никому не говори 🤫",suEmail:"E-mail родителей",optional:"✋ Не обязательно",suEmailHint:"Нужен, только если забудешь пароль. Этот шаг можно пропустить.",skip:"У меня нет → Пропустить",nextB:"Дальше →",reads:"читается",s_ce:"Нохчийн",lkTitle:"Нохчийн мотт — по запросу",lkMsg:"Я хочу изучать нохчийн мотт.",d_ma:"Выбери свой уровень, от 5 до 14 лет",
+q_s2l:"Какая буква даёт звук «{x}»?",q_l2n:"Как называется эта буква?",q_l2s:"Какой звук у этой буквы?",q_say:"Как сказать «{x}»?",q_mean:"Что значит это слово?",q_count:"Сколько здесь яблок?",q_calc:"Сколько будет?",q_match:"Соедини пары",q_next:"Какая буква идёт после {x}?",q_read:"Как это читается?",q_find:"Найди «{x}»",q_build:"Собери буквы, чтобы написать «{x}»",erase:"Стереть",rtl:"Арабский читают справа налево ←",lkFree:"Бесплатно · попроси доступ",lkText:"Нужно только попросить доступ. Это просто:",lkS1:"Отправь запрос",lkS2:"Мы пришлём код",lkS3:"Введи код здесь",lkHave:"Я получил код",contact:"Твой e-mail или телефон",tabLessons:"Уроки",tabGames:"Игры",play:"Играть",suStep:"Шаг {n} из 4",suName:"Как тебя зовут?",suNameHint:"Имя или прозвище.",suPw:"Придумай пароль",suPwHint:"Минимум 4 буквы или цифры. Никому не говори 🤫",suEmail:"E-mail родителей",optional:"✋ Не обязательно",suEmailHint:"Нужен, только если забудешь пароль. Этот шаг можно пропустить.",skip:"У меня нет → Пропустить",nextB:"Дальше →",reads:"читается",s_ce:"Нохчийн",lkTitle:"Нохчийн мотт — бесплатно 🎁",lkMsg:"Я хочу изучать нохчийн мотт.",d_ma:"Выбери свой уровень, от 5 до 14 лет",
 part:"Я участвую в проекте",
 email:"E-mail (желательно)",emailHint:"Чтобы получить ссылку, если забудешь пароль. Можно e-mail родителей.",badEmail:"Похоже, e-mail написан неправильно.",
 fgTitle:"Забыл пароль",fgText:"Напиши имя или e-mail. Мы пришлём ссылку, чтобы выбрать новый пароль.",fgWho:"Имя или e-mail",fgSend:"Получить ссылку",fgSent:"Готово! Если у аккаунта есть e-mail, через несколько минут придёт ссылка. Проверь и папку «Спам».",fgNoMail:"В аккаунте нет e-mail? Напиши в поддержку, мы поможем.",fgLocal:"Без сервера нельзя отправить e-mail. Напиши в поддержку.",needWho:"Напиши имя или e-mail.",
 rsTitle:"Выбери новый пароль",rsBad:"Ссылка больше не работает (она действует 1 час). Запроси новую.",rsGo:"Сохранить",
 level:"Уровень {n}",age:"≈ {n} лет",pickLevel:"Выбери уровень: начни, где хочешь!",
-gameT:"Забег",gameHelp:"Впереди препятствие: нажми правильный ответ, чтобы перепрыгнуть!",gameGo:"Поехали!",gameOver:"Забег окончен!",gameScore:"Перепрыгнуто: {n}",gameBest:"Твой рекорд: {n}",gameNew:"Новый рекорд!",gameAgain:"Ещё раз",
+gameT:"Забег",gameHelp:"Твоё животное бежит. Впереди препятствие: нажми правильный ответ, чтобы прыгнуть!",gameGo:"Поехали!",gameOver:"Забег окончен!",gameScore:"Перепрыгнуто: {n}",gameBest:"Твой рекорд: {n}",gameNew:"Новый рекорд!",gameAgain:"Ещё раз",
 q_bigger:"Какое число самое большое?",q_after:"Какое число идёт после {x}?",q_x:"Найди x",q_fracOf:"Сколько будет {x}?"},
-ce:{locked:"Дехарца",lkTitle:"Нохчийн мотт дехарца бу",lkText:"Хьайн телефон я e-mail язъе. Хьуна код схьагур ю.",lkAsk:"Дехар дӀахьажо",lkHave:"Суна код еана",lkCode:"Хьан код",lkGo:"Схьаделла",lkBad:"Код нийса яц.",lkSent:"Дехар дӀахьажийна! Код сиха схьагур ю.",lkNeed:"Телефон я e-mail язъе.",lkMsg:"Суна нохчийн мотт Ӏамо лаьа.",orMail:"я e-mail:",what:"Хьуна хӀун Ӏамо лаьа?",hello:"Маршалла, {n}!",hi:"Маршалла!",keep:"Аккаунт кхолла, хьайн болх Ӏалашбан.",s_ar:"Ӏаьрбийн мотт",s_ce:"Нохчийн мотт",s_ma:"Математика",d_ar:"Абат, Къуръан деша",d_ce:"Элпаш а, дешнаш а",d_ma:"Лара, тӀетоха, тӀерадаккха",
+ce:{locked:"Дехарца",lkAsk:"Дехар дӀахьажо",lkCode:"Хьан код",lkGo:"Схьаделла",lkBad:"Код нийса яц.",lkSent:"Дехар дӀахьажийна! Код сиха схьагур ю.",lkNeed:"Телефон я e-mail язъе.",lkMsg:"Суна нохчийн мотт Ӏамо лаьа.",orMail:"я e-mail:",what:"Хьуна хӀун Ӏамо лаьа?",hello:"Маршалла, {n}!",hi:"Маршалла!",keep:"Аккаунт кхолла, хьайн болх Ӏалашбан.",s_ar:"Ӏаьрбийн мотт",s_ce:"Нохчийн мотт",s_ma:"Математика",d_ar:"Абат, Къуръан деша",d_ce:"Элпаш а, дешнаш а",d_ma:"Лара, тӀетоха, тӀерадаккха",
 login:"Чу гӀо",logout:"Арадала",create:"Аккаунт кхолла",name:"ЦӀе",password:"Пароль",pwHint:"Лаххара а 4 символ. Иза язде.",animal:"Хьо муьлха дийнатах тера ву?",go:"ДӀадолийла!",have:"Сан аккаунт ю",newAcc:"Керла аккаунт кхолла",forgot:"Пароль дицделла?",badPw:"ЦӀе я пароль нийса бац.",noUser:"Кхузахь иштта цӀе йолу аккаунт яц.",needName:"Хьан цӀе язъе.",needPw:"Парольехь лаххара а 4 символ хила деза.",taken:"И цӀе дӀалаьцна ю. Элп я терахь тӀетоха.",show:"Гайта",
 recTitle:"Хьан меттахӀоттаран код",recText:"Пароль дицлахь, вовшахтоха и код оьшур ю. Иза язде я сурт даккха.",recOk:"Аса код язйина",recNew:"Керла код",recNone:"Код дӀаяздеш гайтина яра. Керланиг кхолла мегар ду (хьалхарниг болх бийр бац).",
 fgTitle:"Керла пароль",fgText:"Хьан цӀе, код язъе, керла пароль харжа.",recCode:"МеттахӀоттаран код",newPw:"Керла пароль",oldPw:"ХӀинцалера пароль",doReset:"ТӀечӀагӀде",noCode:"Сан код яц",badCode:"ЦӀе я код нийса яц.",
-profile:"Сан профиль",myInfo:"Сан хаамаш",save:"Ӏалашде",saved:"Ӏалашйина ✓",langs:"Меттанаш",uiLang:"Программин мотт",explLang:"Хьуна кхета мотт",changePw:"Пароль хийца",dark:"Бода хаттар",light:"Серло хаттар",progress:"Сан болх",support:"ГӀо деха",donate:"ГӀо дан",supText:"Хаттар, халахетар, ойла? Язде тхуна.",contact:"E-mail я телефон",message:"Хьан хаам",send:"ДӀахьажо",sent:"Хаам дӀахьажийна, баркалла!",supMail:"Язде тхуна: {x}",needMsg:"Хаам язбе.",
+profile:"Сан профиль",myInfo:"Сан хаамаш",save:"Ӏалашде",saved:"Ӏалашйина ✓",langs:"Меттанаш",uiLang:"Программин мотт",explLang:"Хьуна кхета мотт",changePw:"Пароль хийца",dark:"Бода хаттар",light:"Серло хаттар",progress:"Сан болх",support:"ГӀо деха",donate:"ГӀо дан",supText:"Хаттар, халахетар, ойла? Язде тхуна.",message:"Хьан хаам",send:"ДӀахьажо",sent:"Хаам дӀахьажийна, баркалла!",supMail:"Язде тхуна: {x}",needMsg:"Хаам язбе.",
 coinsT:"Хьан деши ахча",coinsHow:"Муха даккха?",coinsR1:"+{w} хӀора нийса жоьпана",coinsR2:"+{w} шишша вовшахтохарна (1 гӀалат бен доцуш)",coinsR3:"−{l} хӀора гӀалатна (0-л кӀел ца йоьду)",coinsWhy:"Жоп дала хьалха дика ойла е!",coinsWhat:"Уьш хьан къахьегам гойту: дукха Ӏамийча, дукха хуьлу.",coinsBy:"Предметашца",close:"ДӀакъовла",
 lessonsDone:"Чекхъяьхна урокаш",starsT:"Седарчий",timeT:"Ӏамаран хан",coinsS:"Ахча",tries:"{n} хьажар",best:"уггар дика {p}%",mins:"{n} мин",noProg:"Доладелла дац.",
 paused:"Сецна",testT:"Тест",lesson:"Урок {n}",notStarted:"Доладелла дац",inProgress:"{p}%",start:"ДӀАДОЛО",challenge:"Доккха тест",chLocked:"Урокаш чекхъяха",newItem:"Керла",listen:"ЛадогӀа",cont:"Кхин дӀа",right:"Дика ду!",wrong:"Герга! Нийса жоп:",finished:"Урок чекхбаьлла!",chFinished:"Тест чекхбаьлла!",score:"{t}-х {s} нийса жоп",won:"+{c} ахча",lostc:"{c} ахча",great:"Дика ду, хьо чемпион ву!",good:"Дика ду! Юха а ловза 3 седа эца.",low:"Хало дац, юха а хьажа.",redo:"Юха",back:"Кхин дӀа",subjects:"Предметаш",
 proto:"Сервер яц: хьан болх хӀокху гӀирсехь Ӏалашбо.",net:"Интернет яц. Юха а хьажа.",expired:"Юха чу гӀо.",notPassed:"Урок чекхбаккха {p}% нийса жоп оьшу. Юха а ловза!",loading:"Схьайоьллу…",
-q_s2l:"«{x}» аз муьлха элпо ло?",q_l2n:"ХӀокху элпан цӀе хӀун ю?",q_l2s:"ХӀокху элпо муьлха аз ло?",q_say:"«{x}» муха олу?",q_mean:"ХӀокху дашо хӀун маьӀна ду?",q_count:"Мел ю кхузахь Ӏежаш?",q_calc:"Мел хуьлу?",q_match:"Шишша вовшахтоха",q_next:"{x} тӀаьхьа муьлха элп ду?",q_read:"Иза муха доьшу?",q_find:"«{x}» лаха",q_build:"Элпаш вовшахтоха «{x}» яздан",erase:"ДӀадаккха",rtl:"Ӏаьрбийн йоза аьтту агӀор доьшу ←",suStep:"{n}-гӀа гӀулч 4-х",suName:"Хьан цӀе хӀун ю?",suNameHint:"Хьан цӀе я цӀе тиллар.",suPw:"Пароль кхолла",suPwHint:"Лаххара а 4 элп я терахь. Цхьаьнгге а ма ала 🤫",suEmail:"Да-нанин e-mail",optional:"✋ Ца оьшу",suEmailHint:"Пароль дицлахь бен ца оьшу. ХӀара гӀулч дита мегар ду.",skip:"Сан яц → Дита",nextB:"Кхин дӀа →",reads:"доьшу",s_ce:"Нохчийн",lkTitle:"Нохчийн мотт дехарца бу",lkMsg:"Суна нохчийн мотт Ӏамо лаьа.",d_ma:"Хьайн тӀегӀа харжа, 5-ра 14 шо кхаччалц",
+q_s2l:"«{x}» аз муьлха элпо ло?",q_l2n:"ХӀокху элпан цӀе хӀун ю?",q_l2s:"ХӀокху элпо муьлха аз ло?",q_say:"«{x}» муха олу?",q_mean:"ХӀокху дашо хӀун маьӀна ду?",q_count:"Мел ю кхузахь Ӏежаш?",q_calc:"Мел хуьлу?",q_match:"Шишша вовшахтоха",q_next:"{x} тӀаьхьа муьлха элп ду?",q_read:"Иза муха доьшу?",q_find:"«{x}» лаха",q_build:"Элпаш вовшахтоха «{x}» яздан",erase:"ДӀадаккха",rtl:"Ӏаьрбийн йоза аьтту агӀор доьшу ←",lkFree:"Мах боцуш · деха",lkText:"Дехар бен ца оьшу. Атта ду:",lkS1:"Дехар дӀахьажо",lkS2:"Тхо хьуна код дӀахьажор ю",lkS3:"Код кхузахь язъе",lkHave:"Суна код еана",contact:"Хьан e-mail я телефон",tabLessons:"Урокаш",tabGames:"Ловзарш",play:"Ловза",suStep:"{n}-гӀа гӀулч 4-х",suName:"Хьан цӀе хӀун ю?",suNameHint:"Хьан цӀе я цӀе тиллар.",suPw:"Пароль кхолла",suPwHint:"Лаххара а 4 элп я терахь. Цхьаьнгге а ма ала 🤫",suEmail:"Да-нанин e-mail",optional:"✋ Ца оьшу",suEmailHint:"Пароль дицлахь бен ца оьшу. ХӀара гӀулч дита мегар ду.",skip:"Сан яц → Дита",nextB:"Кхин дӀа →",reads:"доьшу",s_ce:"Нохчийн",lkTitle:"Нохчийн мотт мах боцуш бу 🎁",lkMsg:"Суна нохчийн мотт Ӏамо лаьа.",d_ma:"Хьайн тӀегӀа харжа, 5-ра 14 шо кхаччалц",
 part:"Проектехь дакъа лоцу",
 email:"E-mail (дика ду)",emailHint:"Пароль дицлахь, хьажорг схьаэца. Да-нанин e-mail а мегар ду.",badEmail:"E-mail нийса яздина ца хета.",
 fgTitle:"Пароль дицделла",fgText:"Хьан цӀе я e-mail язъе. Керла пароль харжа хьажорг дӀахьажор ю.",fgWho:"ЦӀе я e-mail",fgSend:"Хьажорг схьаэца",fgSent:"ДӀахьажийна! Аккаунтехь e-mail елахь, хьажорг схьайогӀур ю. «Спам» чу а хьажа.",fgNoMail:"Аккаунтехь e-mail яц? ГӀо деха, тхо гӀо дийр ду.",fgLocal:"Сервер йоцуш e-mail дӀахьажо йиш яц. ГӀо деха.",needWho:"ЦӀе я e-mail язъе.",
 rsTitle:"Керла пароль харжа",rsBad:"Хьажорг болх беш яц (1 сахьт бен ца хуьлу). Керланиг деха.",rsGo:"Ӏалашде",
 level:"{n}-гӀа тӀегӀа",age:"≈ {n} шо",pickLevel:"Хьайн тӀегӀа харжа!",
-gameT:"Хахкар",gameHelp:"Новкъарло еана: тӀехтекхархьама нийса жоп таӀа!",gameGo:"ДӀадолийла!",gameOver:"Хахкар чекхдели!",gameScore:"{n} новкъарло тӀехтекхна",gameBest:"Хьан рекорд: {n}",gameNew:"Керла рекорд!",gameAgain:"Юха",
+gameT:"Хахкар",gameHelp:"Хьан дийнат хьодуш ду. Новкъарло еана: нийса жоп таӀа!",gameGo:"ДӀадолийла!",gameOver:"Хахкар чекхдели!",gameScore:"{n} новкъарло тӀехтекхна",gameBest:"Хьан рекорд: {n}",gameNew:"Керла рекорд!",gameAgain:"Юха",
 q_bigger:"Муьлха терахь ду уггар доккха?",q_after:"{x} тӀаьхьа муьлха терахь ду?",q_x:"x каро",q_fracOf:"Мел хуьлу {x}?"}};
 const LANGS=[['fr','FR','Français'],['ru','RU','Русский'],['ce','NOX','Нохчийн']];
 const ANIMALS=[['🐱',"Chat","Кошка","Цициг"],['🐯',"Tigre","Тигр","ЦӀоькъалом"],['🐺',"Loup","Волк","Борз"],['🦁',"Lion","Лев","Лом"],['🦊',"Renard","Лиса","ЦхьогӀал"],['🐰',"Lapin","Кролик","Пхьагал"],['🦅',"Aigle","Орёл","Аьрзу"],['🦥',"Paresseux","Ленивец","Ленивец"],['🐮',"Vache","Корова","Етт"],['🐐',"Chèvre","Коза","Газа"],['🐑',"Mouton","Овца","УьстагӀ"],['🐓',"Coq","Петух","БоргӀал"]];
@@ -527,7 +565,7 @@ V.home=()=>{const u=U();return `<div class="bar pad"><div class="logo">kish<i>·
  <div class="row2 pad">${langSwitch()}</div>
  <div class="pad"><h1>${u?t('hello',{n:esc(u.name)}):t('hi')}<br>${t('what')}</h1>
  ${SETTINGS.welcome&&L(SETTINGS.welcome)?`<p class="welcome">${esc(L(SETTINGS.welcome))}</p>`:u?'':`<p class="welcome">${t('keep')}</p>`}
- <div class="subjects">${SUBJ.filter(s=>lessonsOf(s).length).map(s=>{const lk_=look(s),pz=s.status==='paused';return `<button class="subj s-${esc(s.id)} ${pz?'paused':''}" data-subj="${esc(s.id)}" ${pz?'disabled':''}><span class="g ${lk_.gc}">${esc(lk_.g)}</span><span><div class="n">${esc(sName(s))}</div><div class="d">${esc(sDesc(s))}</div>${pz?`<span class="tagp">⏸ ${t('paused')}</span>`:isLocked(s)?`<span class="tagp">🔒 ${t('locked')}</span>`:u?`<div class="mini"><b style="width:${subjPct(s)}%"></b></div>`:''}</span></button>`}).join('')}</div>
+ <div class="subjects">${SUBJ.filter(s=>lessonsOf(s).length).map(s=>{const lk_=look(s),pz=s.status==='paused';return `<button class="subj s-${esc(s.id)} ${pz?'paused':''} ${!pz&&isLocked(s)?'locked':''}" data-subj="${esc(s.id)}" ${pz?'disabled':''}>${!pz&&isLocked(s)?'<span class="lockov" aria-hidden="true">🔒</span>':''}<span class="g ${lk_.gc}">${esc(lk_.g)}</span><span><div class="n">${esc(sName(s))}</div><div class="d">${esc(sDesc(s))}</div>${pz?`<span class="tagp">⏸ ${t('paused')}</span>`:isLocked(s)?`<span class="tagp free">🎁 ${t('lkFree')}</span>`:u?`<div class="mini"><b style="width:${subjPct(s)}%"></b></div>`:''}</span></button>`}).join('')}</div>
  </div>
  ${footLinks()}`};
 const pwField=(id,label,ac)=>`<label for="${id}">${label}</label><div class="pw"><input id="${id}" type="password" maxlength="64" autocomplete="${ac}"><button type="button" class="eye" data-eye="${id}" aria-label="${t('show')}">👁</button></div>`;
@@ -571,8 +609,8 @@ V.map=()=>{const s=subjById(st.subj),isMa=s.id==='ma',lk_=look(s);let nextFound=
   out.push(`<button class="lcard ch ${allDone?cx.k:'ns'}" data-les="ch" ${allDone?'':'disabled'}><span class="lnum">🏆</span><span class="linfo"><small>${t('testT')}</small><b>${t('challenge')}</b><span class="lrow">${!allDone?`<span class="chip">${t('chLocked')}</span>`:cx.k==='done'?starRow(cx.stars):`<span class="chip go">${t('start')} →</span>`}</span></span></button>`)}
  return `<div class="s-${esc(s.id)}" style="display:contents"><header class="maphead pad"><div class="bar"><button class="iconbtn" data-go="home" aria-label="${t('subjects')}">←</button><div class="grow"></div>${coins()}<button class="iconbtn" data-go="profile" aria-label="${t('profile')}">${U().av}</button></div>
  <div class="mh"><span class="mglyph ${lk_.gc}">${esc(lk_.g)}</span><div><h1>${esc(sName(s))}</h1><p>${esc(isMa?t('pickLevel'):sDesc(s))}</p></div></div>
- <button class="gamebtn" data-act="game"><span class="gico">🏃</span><span><b>${t('gameT')}</b><small>${t('gameHelp')}</small></span></button></header>
- <div class="lessons pad">${out.join('')}</div></div>`};
+ <div class="tabs" role="tablist"><button role="tab" class="${st.tab!=='game'?'sel':''}" data-tab="les">📚 ${t('tabLessons')}</button><button role="tab" class="${st.tab==='game'?'sel':''}" data-tab="game">🎮 ${t('tabGames')}</button></div></header>
+ ${st.tab==='game'?`<div class="lessons pad"><button class="gcard" data-act="game"><span class="gscene"><span class="gs-run">${U().av}</span><span class="gs-ob">🪨</span></span><span class="gcbody"><b>🏃 ${t('gameT')}</b><small>${t('gameHelp')}</small><span class="cta">${t('play')} ▶</span></span></button></div>`:`<div class="lessons pad">${out.join('')}</div>`}</div>`};
 function curLesson(){const s=subjById(st.subj);if(st.les==='ch')return{items:[],intro:[],ch:1};const l=s.lessons[st.les];return Object.assign({},l,{intro:introOf(s,st.les)})}
 V.lesson=()=>{
  const s=subjById(st.subj),les=curLesson(),p=U().progress[pkey(s.id,st.les)],nI=les.intro.length;
@@ -651,10 +689,12 @@ V.progress=()=>{const u=U();let done=0,stars=0,time=0;
  return backBar(t('progress'),st.back||'home')+`<div class="stage pad"><div class="stats">
  <div class="stat"><b>${done}</b><span>${t('lessonsDone')}</span></div><div class="stat"><b>${stars} ★</b><span>${t('starsT')}</span></div>
  <div class="stat"><b>${u.coins||0}</b><span>${t('coinsS')}</span></div><div class="stat"><b>${t('mins',{n:Math.round(time/60)})}</b><span>${t('timeT')}</span></div></div>${blocks}</div>`};
-V.unlock=()=>{const u=U(),s=subjById(st.subj);return backBar('🔒 '+esc(sName(s)),'home')+`<div class="stage pad s-${esc(s.id)}"><h1 style="font-size:26px;margin-top:4px">${t('lkTitle')}</h1><p>${t('lkText')}</p>
- <div class="card"><form id="lkr"><label for="lct" style="margin-top:0">${t('contact')}</label><input id="lct" maxlength="120" inputmode="email"><div class="err">${st.lkrErr?esc(st.lkrErr):''}</div><div class="ok-msg">${st.lkrOk?t('lkSent'):''}</div><button class="cta" type="submit">${t('lkAsk')}</button></form>
+V.unlock=()=>{const s=subjById(st.subj);return backBar(esc(sName(s)),'home')+`<div class="stage pad s-${esc(s.id)}">
+ <div class="lkhero"><span class="lkicon">🔓</span><h1>${t('lkTitle')}</h1><p>${t('lkText')}</p>
+ <ol class="lksteps"><li><b>1</b>${t('lkS1')}</li><li><b>2</b>${t('lkS2')}</li><li><b>3</b>${t('lkS3')}</li></ol></div>
+ <div class="card lkcard"><h3><b class="num">1</b>${t('lkS1')}</h3><form id="lkr"><label for="lct" style="margin-top:0">${t('contact')}</label><input id="lct" class="big-in" maxlength="120" inputmode="email"><div class="err">${st.lkrErr?esc(st.lkrErr):''}</div><div class="ok-msg">${st.lkrOk?t('lkSent'):''}</div><button class="cta" type="submit">${t('lkAsk')}</button></form>
  ${SUPPORT_EMAIL?`<p class="hint">${t('orMail')} <a href="mailto:${esc(SUPPORT_EMAIL)}">${esc(SUPPORT_EMAIL)}</a></p>`:''}</div>
- <div class="card"><h3>${t('lkHave')}</h3><form id="lkc"><label for="lcode" style="margin-top:0">${t('lkCode')}</label><input id="lcode" maxlength="40" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.08em"><div class="err">${st.lkcErr?esc(st.lkcErr):''}</div><button class="cta" type="submit">${t('lkGo')}</button></form></div></div>`};
+ <div class="card lkcard"><h3><b class="num">3</b>${t('lkHave')}</h3><form id="lkc"><label for="lcode" style="margin-top:0">${t('lkCode')}</label><input id="lcode" class="big-in" maxlength="40" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.08em"><div class="err">${st.lkcErr?esc(st.lkcErr):''}</div><button class="cta" type="submit">${t('lkGo')}</button></form></div></div>`};
 V.support=()=>{const u=U();return backBar(t('support'),st.back||'home')+`<div class="stage pad"><p style="margin-top:4px">${t('supText')}</p>
  ${online?`<form id="sp"><label for="snm">${t('name')}</label><input id="snm" maxlength="30" value="${esc(u?u.name:(st.nm||''))}"><label for="sct">${t('contact')}</label><input id="sct" maxlength="120"><label for="smsg">${t('message')}</label><textarea id="smsg" maxlength="2000"></textarea><div class="err">${st.spErr?esc(st.spErr):''}</div><div class="ok-msg">${st.spOk?t('sent'):''}</div><button class="cta" type="submit">${t('send')}</button></form>`
  :''}${SUPPORT_EMAIL?`<p class="card">${t('supMail',{x:`<a href="mailto:${esc(SUPPORT_EMAIL)}">${esc(SUPPORT_EMAIL)}</a>`})}</p>`:''}</div>`};
@@ -674,37 +714,40 @@ function gameQ(s){for(let k=0;k<6;k++){const idx=G.pool[rnd(0,G.pool.length-1)],
   return Object.assign({},q,{opts:shuf([right,...shuf(q.opts.filter(o=>o.id!==q.ans)).slice(0,2)])})}return null}
 const bestOf=sid=>{try{return (JSON.parse(localStorage.getItem(BKEY))||{})[sid]||0}catch(e){return 0}};
 function setBest(sid,v){try{const b=JSON.parse(localStorage.getItem(BKEY))||{};b[sid]=v;localStorage.setItem(BKEY,JSON.stringify(b))}catch(e){}}
-function gameStart(go){const s=subjById(st.subj);G={pool:gamePool(s),hearts:3,score:0,speed:.19,ob:null,last:0,t:0,over:false,pause:!go};
+function gameStart(go){const s=subjById(st.subj);st.tab='game';G={pool:gamePool(s),hearts:3,score:0,speed:.38,ob:null,last:0,t:0,over:false,pause:!go};
  if(!G.pool.length){st.view='map';return render()}gameNewOb();st.view='game';render();requestAnimationFrame(gameLoop)}
-function gameNewOb(){G.ob={x:1.1,q:gameQ(subjById(st.subj)),ans:null,ok:false,done:false,kind:['🪨','🪵','📦','🧺'][rnd(0,3)]};gameDraw()}
-const RX=.14;
+// l'obstacle arrive puis S'ARRÊTE devant l'animal : la course attend la réponse (pas de chrono)
+const RX=.14,STOP=.56;
+function gameNewOb(){G.ob={x:1.1,ph:'come',q:gameQ(subjById(st.subj)),ans:null,ok:false,jumped:false,kind:['🪨','🪵','📦','🧺'][rnd(0,3)]};const ob=$('#gobst');if(ob)ob.classList.remove('knock');gameDraw()}
 function gameLoop(ts){if(!G||st.view!=='game')return;
  const dt=G.last?Math.min(.05,(ts-G.last)/1000):0;G.last=ts;
- if(!G.over&&!G.pause){const o=G.ob;o.x-=G.speed*dt;G.t+=G.speed*dt;
-  if(!o.done&&o.x<=RX+.13){o.done=true;
-   if(o.ok){gameFx('jump');G.score++;G.speed=Math.min(.42,G.speed*1.07);tone(true)}
-   else{G.hearts--;gameFx('hurt');tone(false);gameDraw()}}
-  if(o.x<-.12){if(G.hearts<=0)return gameEnd();gameNewOb()}
+ if(!G.over&&!G.pause){const o=G.ob;
+  if(o.ph==='come'){o.x-=G.speed*dt;G.t+=G.speed*dt;if(o.x<=STOP){o.x=STOP;o.ph='ask';gameDraw()}}
+  else if(o.ph==='go'){o.x-=.55*dt;G.t+=.55*dt;if(!o.jumped&&o.x<=RX+.16){o.jumped=true;gameFx('jump')}if(o.x<-.12){if(G.hearts<=0)return gameEnd();gameNewOb()}}
   const ob=$('#gobst');if(ob)ob.style.left=(o.x*100)+'%';
   const gr=$('#gground');if(gr)gr.style.backgroundPosition=(-G.t*600)+'px 0';
  }
  requestAnimationFrame(gameLoop)}
 function gameFx(c){const r=$('#grun');if(!r)return;r.classList.remove('jump','hurt');void r.offsetWidth;r.classList.add(c)}
-function gameAnswer(id){const o=G&&G.ob;if(!o||o.ans||o.done||G.pause||G.over)return;o.ans=id;o.ok=id===o.q.ans;if(!o.ok)tone(false);gameDraw()}
+function gameAnswer(id){const o=G&&G.ob;if(!o||o.ph!=='ask'||G.pause||G.over)return;o.ans=id;o.ok=id===o.q.ans;o.ph='wait';
+ if(o.ok){G.score++;G.speed=Math.min(.6,G.speed*1.05);tone(true);gameDraw();setTimeout(()=>{if(G&&G.ob===o)o.ph='go'},350)}
+ else{G.hearts--;tone(false);gameFx('hurt');gameDraw();setTimeout(()=>{if(!G||G.ob!==o)return;const ob=$('#gobst');if(ob)ob.classList.add('knock');setTimeout(()=>{if(!G||G.ob!==o)return;if(G.hearts<=0)return gameEnd();gameNewOb()},500)},1300)}}
 function gameEnd(){G.over=true;const b=bestOf(st.subj);G.rec=G.score>b;if(G.rec)setBest(st.subj,G.score);G.best=Math.max(b,G.score);
  send('event',{type:'game_done',subject:st.subj,score:G.score});gameDraw()}
 function gameDraw(){if(!G||st.view!=='game')return;const o=G.ob,q=o&&o.q;
  const h=$('#ghearts');if(h)h.textContent='❤️'.repeat(Math.max(0,G.hearts))+'🤍'.repeat(3-Math.max(0,G.hearts));
  const sc=$('#gscore');if(sc)sc.textContent=G.score;
  const ob=$('#gobst');if(ob&&o){ob.textContent=o.kind;ob.style.left=(o.x*100)+'%'}
- const box=$('#gq');if(!box)return;
- if(G.pause){box.innerHTML=`<div class="card ghelp"><b>🏃 ${t('gameT')}</b><p>${t('gameHelp')}</p><button class="cta" data-act="gGo">${t('gameGo')}</button></div>`;return}
+ const bub=$('#gbub'),box=$('#gq');if(!box)return;
+ const asking=o&&q&&!G.pause&&!G.over&&(o.ph==='ask'||o.ph==='wait');
+ if(bub){bub.classList.toggle('on',!!asking);bub.innerHTML=asking?`${q.big?`<span class="qbig gbig ${q.big.c}">${esc(q.big.t)}</span>`:''}<span class="gbq">${esc(L(q.p))}</span>`:''}
+ if(G.pause){box.innerHTML=`<div class="card ghelp"><b>🏃 ${t('gameT')}</b><p>${t('gameHelp')}</p><button class="cta" data-act="gGo">${t('gameGo')} ▶</button></div>`;return}
  if(G.over){box.innerHTML=`<div class="card gend"><h2>${t('gameOver')}</h2><p class="gbig2">${t('gameScore',{n:G.score})}</p><p>${G.rec&&G.score?'🏅 '+t('gameNew'):t('gameBest',{n:G.best})}</p><button class="cta" data-act="gAgain">${t('gameAgain')}</button><button class="link" data-go="map">${t('back')}</button></div>`;return}
- if(!q){box.innerHTML='';return}
- const reveal=o.ans||o.done;
- box.innerHTML=`<div class="gq">${esc(L(q.p))}</div>${q.big?`<div class="qbig gbig ${q.big.c}">${esc(q.big.t)}</div>`:''}<div class="gopts">${q.opts.map(x=>{let c='opt '+(x.c||'');if(reveal){if(x.id===q.ans)c+=' right';else if(x.id===o.ans)c+=' wrong';else c+=' gone'}return `<button class="${c}" data-gopt="${esc(x.id)}" ${reveal?'disabled':''}>${esc(L(x.t))}</button>`}).join('')}</div>`}
+ if(!asking){box.innerHTML=`<div class="gopts waiting">${[0,1,2].map(()=>'<span class="opt ghost"></span>').join('')}</div>`;return}
+ const reveal=o.ph==='wait';
+ box.innerHTML=`<div class="gopts">${q.opts.map(x=>{let c='opt '+(x.c||'');if(reveal){if(x.id===q.ans)c+=' right';else if(x.id===o.ans)c+=' wrong';else c+=' gone'}return `<button class="${c}" data-gopt="${esc(x.id)}" ${reveal?'disabled':''}>${esc(L(x.t))}</button>`}).join('')}</div>`}
 V.game=()=>{const s=subjById(st.subj);return `<div class="s-${esc(s.id)}" style="display:contents"><div class="bar pad"><button class="x" data-go="map" aria-label="close">×</button><b class="gtitle">${t('gameT')}</b><div class="grow"></div><span class="hearts" id="ghearts"></span><span class="pill"><span aria-hidden="true">🏁</span><b id="gscore">0</b></span></div>
- <div class="stage pad"><div class="gtrack"><span class="gsun"></span><span class="ghill h1"></span><span class="ghill h2"></span><div class="gground" id="gground"></div><div class="runner" id="grun"><span>${U().av}</span></div><div class="obst" id="gobst"></div></div><div id="gq"></div></div></div>`};
+ <div class="stage pad"><div class="gtrack"><span class="gsun"></span><span class="ghill h1"></span><span class="ghill h2"></span><div class="gground" id="gground"></div><div class="runner" id="grun"><span>${U().av}</span></div><div class="obst" id="gobst"></div><div class="gbub" id="gbub"></div></div><div id="gq"></div></div></div>`};
 // ================= DÉROULEMENT D'UNE LEÇON =================
 const passOf=les=>les&&les.quiz&&les.quiz.pass!=null?+les.quiz.pass:(les&&!les.ch&&SETTINGS.pass)||0;
 function startLesson(li,redo){
@@ -825,7 +868,7 @@ app.addEventListener('click',async ev=>{
  if(d.act==='closeSheet'){st.sheet=null;st.keep=true;return render()}
  if(d.act==='theme'){theme=isDark()?'light':'dark';try{localStorage.setItem(TKEY,theme)}catch(e){}applyTheme();st.keep=true;return render()}
  if(d.act==='openLogin'){st.su=null;st.login=true;st.err='';st.view='account';return render()}
- if(d.subj){st.subj=d.subj;st.err='';if(!U()){st.login=false;st.su=null;st.view='account'}else st.view=isLocked(subjById(d.subj))?'unlock':'map';return render()}
+ if(d.subj){st.tab='les';st.subj=d.subj;st.err='';if(!U()){st.login=false;st.su=null;st.view='account'}else st.view=isLocked(subjById(d.subj))?'unlock':'map';return render()}
  if(d.go){if(['profile','progress','support'].includes(d.go)&&!['profile','progress','support'].includes(st.view))st.back=st.view==='lesson'||st.view==='result'?'map':st.view;
   if(d.go==='forgot')st.nm=$('#nm')?$('#nm').value:st.nm;
   st.err='';st.pfOk=st.cpOk=st.spOk=st.lkrOk=st.fgOk=st.rsBad=false;st.pfErr=st.cpErr=st.spErr=st.lkrErr=st.lkcErr='';st.sheet=null;st.view=d.go;return render()}
@@ -844,6 +887,7 @@ app.addEventListener('click',async ev=>{
    if(m.done.length===q.pairs.length&&m.miss<=1){award(p);save()}}
   st.keep=true;return render();
  }
+ if(d.tab){st.tab=d.tab;st.keep=true;return render()}
  if(d.act==='next')return next();
  if(d.act==='game'||d.act==='gAgain')return gameStart(d.act==='gAgain');
  if(d.act==='gGo'){if(G){G.pause=false;G.last=0}return gameDraw()}
