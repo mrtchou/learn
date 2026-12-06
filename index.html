@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12925f">
+<meta name="theme-color" content="#f0f2f5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kish-mish">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,315 +12,584 @@
 <title>Kish-mish Learn</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, playful for 5-20 year olds: a game board, not a school form
-   IDEA a board game path: each subject is a coloured world, lessons are stepping stones with stars
-   PICTURE three big subject tiles on arrival; a winding path of lesson stones per subject
-   COLOUR white ground; arabe green #12925f, noxchi orange #e8590c, maths violet #6741d9; gold #f5b400 for stars and coins
-   TYPE Nunito (latin + cyrillic, rounded) + Noto Naskh Arabic
-   LAYOUT single phone column up to 560px, centred on wider screens */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#1b1f24,#eef1f4);--soft:light-dark(#66707a,#a3adb7);--line:light-dark(#e6e9ee,#262c33);--card:light-dark(#f5f7fa,#181d22);--gold:#f5b400;--goldink:light-dark(#9a6a00,#ffd257);--goldbg:light-dark(#fff5d1,#3a2f08);--ok:light-dark(#15965f,#3fd394);--okbg:light-dark(#e2f7ee,#0f3324);--bad:light-dark(#d63b2f,#ff7f73);--badbg:light-dark(#fdeceb,#3b1714);--grey:light-dark(#cfd5dc,#3a424b);--c:#12925f;--cd:#0a6b44}
+/* VOICE  simple et clair pour des enfants de 5 à 20 ans : peu de texte, gros boutons
+   IDEA   une appli « réseau social » familière : fond gris clair, cartes blanches, un seul bleu pour agir
+   COLOUR règle 60-30-10 : 60 % gris clair #f0f2f5 (fond), 30 % blanc (cartes), 10 % bleu #1877f2 (boutons d'action) ; vert/rouge seulement pour juste/faux ; jaune seulement pour les pièces
+   TYPE   police du système (Segoe UI, Roboto, Helvetica) + Noto Naskh Arabic
+   LAYOUT une colonne de téléphone (560px max), centrée sur grand écran */
+:root{color-scheme:light dark;
+--bg:light-dark(#f0f2f5,#18191a);--card:light-dark(#ffffff,#242526);--ink:light-dark(#050505,#e4e6eb);--soft:light-dark(#65676b,#b0b3b8);
+--line:light-dark(#e4e6eb,#3a3b3c);--bd:light-dark(#dadde1,#3e4042);--shc:transparent;--sh:0 1px 2px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.06);
+--tint:light-dark(#e7f3ff,#263951);--gold:#f7b928;--goldink:light-dark(#8a6100,#f7c95a);--goldbg:light-dark(#fff4d6,#3a3015);
+--ok:light-dark(#2f8f1f,#62cf4c);--okbg:light-dark(#e7f6e3,#1c3318);--bad:light-dark(#e41e3f,#ff6b81);--badbg:light-dark(#fde8eb,#3b1a20);
+--grey:light-dark(#dadde1,#3e4042);--c:#1877f2;--cd:#166fe5;--ct:light-dark(#1877f2,#4599ff);--r:12px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-.s-ar{--c:#12925f;--cd:#0a6b44}.s-ce{--c:#e8590c;--cd:#b04305}.s-ma{--c:#6741d9;--cd:#4a2ba8}
+ 
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",Roboto,Helvetica,Arial,system-ui,sans-serif;overflow-x:clip}
+button{font:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
 .ar{font-family:"Noto Naskh Arabic",serif;direction:rtl}
 #app{max-width:560px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column}
 .pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.bar{display:flex;align-items:center;gap:10px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:10px}
+.bar{display:flex;align-items:center;gap:8px;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:10px}
 .bar .grow{flex:1}
-.logo{font-weight:900;font-size:22px;letter-spacing:-.02em}
+h1,h2,.logo,.n,.lnum,.gtitle,.score,.bigcoin,.stat b{font-family:inherit}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.01em}
 .logo i{font-style:normal;color:var(--gold)}
-.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:99px;padding:6px 12px;font-weight:800;white-space:nowrap}
-.coin{width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:inset 0 -3px 0 #c98f00;display:inline-block;flex:none}
-.langs{display:flex;gap:4px;background:var(--card);border-radius:99px;padding:4px}
-.langs button{border:0;background:none;border-radius:99px;padding:6px 11px;font-weight:800;font-size:14px;color:var(--soft)}
+h1{font-size:27px;line-height:1.15;letter-spacing:-.01em;margin:14px 0 14px;font-weight:700}
+/* petits boutons du haut */
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px 10px;font-weight:700;white-space:nowrap;height:40px}
+.coin{width:18px;height:18px;border-radius:50%;background:var(--gold);border:2px solid var(--shc);display:inline-block;flex:none}
+.tbtn,.iconbtn{border:1px solid var(--bd);background:var(--card);border-radius:12px;min-width:40px;height:40px;font-size:19px;flex:none;display:grid;place-items:center;color:var(--ink);padding:0 6px}
+.loginbtn{border:1px solid var(--bd);background:var(--ink);color:var(--bg);border-radius:12px;height:40px;padding:0 14px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:var(--sh)}
+.loginbtn:active{transform:scale(.96);filter:brightness(.92)}
+.langs{display:inline-flex;gap:2px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:3px}
+.langs button{border:0;background:none;border-radius:8px;padding:5px 11px;font-weight:700;font-size:13px;color:var(--soft);letter-spacing:.04em}
 .langs button.sel{background:var(--ink);color:var(--bg)}
-.iconbtn{border:0;background:var(--card);border-radius:14px;width:44px;height:44px;font-size:22px;flex:none}
-h1{font-size:32px;line-height:1.08;letter-spacing:-.02em;margin:14px 0 16px;font-weight:900}
-.subjects{display:flex;flex-direction:column;gap:16px;padding-bottom:24px}
-.subj{position:relative;display:flex;align-items:center;gap:16px;border:0;border-radius:26px;padding:18px;background:var(--c);color:#fff;text-align:left;box-shadow:0 6px 0 var(--cd);overflow:hidden;min-height:132px}
-.subj:active{transform:translateY(4px);box-shadow:0 2px 0 var(--cd)}
-.subj .g{flex:none;width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:44px;font-weight:900;line-height:1}
-.subj .g.ar{font-size:70px}
-.subj .n{font-size:26px;font-weight:900;line-height:1.1}
-.subj .d{font-size:15px;opacity:.92;margin-top:2px}
-.subj .mini{height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:10px;overflow:hidden}
-.subj .mini b{display:block;height:100%;background:#fff;border-radius:9px}
-.subj::after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.08)}
-.foot{font-size:13px;color:var(--soft);padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));margin-top:auto}
-.maphead{background:var(--c);color:#fff;border-radius:0 0 28px 28px;padding-bottom:18px}
-.maphead .iconbtn{background:rgba(255,255,255,.18);color:#fff}
-.maphead .pill{background:rgba(255,255,255,.18);color:#fff}
-.maphead h1{margin:6px 0 2px;font-size:28px}
-.maphead p{margin:0;opacity:.92;font-size:15px}
-.path{padding-top:40px;padding-bottom:30px}
-.node{position:relative;display:flex;flex-direction:column;align-items:center;width:150px;border:0;background:none;padding:0;margin-bottom:44px}
-.node:nth-child(4n+1){margin-left:calc(50% - 75px)}.node:nth-child(4n+2){margin-left:calc(50% - 10px)}.node:nth-child(4n+3){margin-left:calc(50% - 75px)}.node:nth-child(4n+4){margin-left:calc(50% - 140px)}
-.stone{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:900;background:var(--grey);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--grey),#000 18%)}
-.node.ip .stone,.node.next .stone{background:var(--c);box-shadow:0 7px 0 var(--cd)}
-.node.done .stone{background:var(--gold);box-shadow:0 7px 0 #c98f00}
-.node:disabled{cursor:default}
-.node:not(:disabled):active .stone{transform:translateY(5px);box-shadow:0 2px 0 var(--cd)}
-.ringsvg{position:absolute;inset:-9px;width:110px;height:110px;pointer-events:none}
-.node .lab{margin-top:14px;font-weight:800;font-size:15px;line-height:1.2;text-align:center}
-.chip{display:inline-block;margin-top:5px;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--soft);white-space:nowrap}
+.row2{display:flex;align-items:center;gap:10px;padding-bottom:2px}
+.welcome{color:var(--soft);font-size:16px;margin:-6px 0 16px}
+/* matières */
+.subjects{display:flex;flex-direction:column;gap:14px;padding-bottom:22px}
+.subj{border-color:transparent!important;position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;border:1px solid var(--bd);border-radius:16px;padding:12px;background:var(--card);color:var(--ink);text-align:left;box-shadow:var(--sh);overflow:hidden;transition:transform .08s}
+.subj:active{transform:scale(.97);filter:brightness(.95)}
+.subj .g{width:84px;height:84px;border-radius:14px;background:var(--tint);color:var(--ct);display:grid;place-items:center;font-size:36px;font-weight:700;line-height:1;font-family:inherit;border:2px solid var(--shc)}
+.subj .g.ar{font-family:"Noto Naskh Arabic",serif;font-size:60px}
+.subj .n{font-size:22px;font-weight:700;line-height:1.15;color:var(--ink)}
+.subj .d{font-size:15px;color:var(--soft);margin-top:2px}
+.subj .mini{height:8px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}
+.subj .mini b{display:block;height:100%;background:var(--c);border-radius:9px}
+.subj .tagp{display:inline-block;background:var(--goldbg);color:var(--goldink);border-radius:8px;padding:1px 9px;font-size:13px;font-weight:700;margin-top:6px}
+.subj.paused{filter:grayscale(1);opacity:.55;cursor:default}
+/* pied de page : tous les liens en bas */
+.foot{margin-top:auto;padding-top:14px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));border-top:2px dashed var(--line)}
+.footlinks{display:flex;flex-wrap:wrap;gap:8px}
+.footlinks a,.footlinks button{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none}
+.footlinks a{background:var(--tint);color:var(--ct);border-color:transparent}
+.offline{font-size:13px;color:var(--soft);margin:10px 0 0}
+/* carte d'une matière : en-tête + liste de leçons */
+.maphead{padding-bottom:6px}
+.mh{display:flex;align-items:center;gap:14px;margin:4px 0 12px}
+.mglyph{flex:none;width:64px;height:64px;border-radius:14px;background:var(--tint);color:var(--ct);border:2px solid var(--shc);display:grid;place-items:center;font:800 26px/1 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:var(--sh)}
+.mglyph.ar{font:700 44px/1 "Noto Naskh Arabic",serif}
+.mh h1{margin:0;font-size:25px;color:var(--ink)}
+.mh p{margin:2px 0 0;color:var(--soft);font-size:15px;line-height:1.35}
+.gamebtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);color:var(--ink);padding:10px 12px;box-shadow:var(--sh)}
+.gamebtn:active{transform:scale(.96);filter:brightness(.92)}
+.gamebtn .gico{font-size:30px}
+.gamebtn b{display:block;font-family:inherit;font-size:16px}
+.gamebtn small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.lessons{display:flex;flex-direction:column;gap:12px;padding-top:12px;padding-bottom:28px}
+.stagehead{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ct);margin:14px 0 0;display:flex;align-items:center;gap:10px}
+.stagehead::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 6px 12px);opacity:.5}
+.lcard{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);padding:10px;box-shadow:var(--sh);transition:transform .08s}
+.lcard:not(:disabled):active{transform:scale(.96);filter:brightness(.92)}
+.lcard:disabled{cursor:default}
+.lnum{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:18px;font-weight:700;background:var(--line);color:var(--soft);border:2px solid transparent}
+.lcard.ip .lnum,.lcard.next .lnum{background:var(--c);color:#fff;border-color:var(--shc)}
+.lcard.done .lnum{background:var(--gold);color:#3a2700;border-color:var(--shc);font-size:24px}
+.lcard.next{box-shadow:0 0 0 2px var(--c),var(--sh)}
+.lcard.paused,.lcard.ch:disabled{opacity:.55;box-shadow:none}
+.linfo{display:flex;flex-direction:column;gap:2px}
+.linfo small{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.linfo b{font-size:17px;line-height:1.25}
+.lex{font:700 15px/1.3 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ct)}
+.lrow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.lbar{flex:1;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.lbar i{display:block;height:100%;background:var(--c)}
+.lcard.done .lbar i{background:var(--gold)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:8px;background:var(--line);color:var(--soft);white-space:nowrap}
 .chip.ip{background:var(--goldbg);color:var(--goldink)}
-.stars{display:flex;gap:2px;justify-content:center;margin-top:4px}
-.star{width:22px;height:22px}
-.bounce{animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px)}}
-.start{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--bg);color:var(--c);border:2px solid var(--line);border-radius:12px;padding:2px 10px;font-weight:900;font-size:13px;white-space:nowrap;z-index:1}
+.chip.go{background:var(--c);color:#fff}
+.stars{display:flex;gap:2px;justify-content:center}
+.star{width:20px;height:20px}
+/* formulaires */
 .ob{flex:1;display:flex;flex-direction:column;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-label{display:block;font-weight:800;margin:16px 0 6px}
-input{width:100%;font:inherit;font-size:20px;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-input:focus{outline:none;border-color:var(--c)}
-.pin{letter-spacing:.5em;font-weight:900}
+label{display:block;font-weight:700;margin:16px 0 6px}
+input,textarea{width:100%;font:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;padding:13px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--ink)}
+input:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:1px}
+textarea{min-height:130px;resize:vertical}
+.pw{position:relative}.pw input{padding-right:56px}
+.eye{position:absolute;right:6px;top:5px;width:44px;height:44px;border:0;background:none;font-size:20px}
 .avatars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.avatars button{aspect-ratio:1;border:3px solid var(--line);background:var(--card);border-radius:16px;font-size:28px;padding:0}
-.avatars button.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.avatars button{aspect-ratio:1;border:2px solid var(--line);background:var(--card);border-radius:14px;font-size:26px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.avatars button small{font-size:10px;font-weight:700;color:var(--soft);line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.avatars button.sel{border-color:var(--bd);background:color-mix(in srgb,var(--c) 16%,var(--card));box-shadow:0 0 0 2px var(--c)}
+@media(max-width:380px){.avatars.a12{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .hint{font-size:14px;color:var(--soft);margin-top:6px}
 .err{color:var(--bad);font-weight:700;min-height:24px;margin-top:10px}
-.cta{display:block;width:100%;border:0;border-radius:18px;background:var(--c);color:#fff;font-weight:900;font-size:19px;padding:16px;margin-top:14px;box-shadow:0 5px 0 var(--cd)}
-.cta:active{transform:translateY(4px);box-shadow:0 1px 0 var(--cd)}
-.cta.ok{background:var(--ok);box-shadow:0 5px 0 color-mix(in srgb,var(--ok),#000 25%)}
-.cta.ko{background:var(--bad);box-shadow:0 5px 0 color-mix(in srgb,var(--bad),#000 25%)}
-.link{background:none;border:0;color:var(--c);font-weight:800;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+.ok-msg{color:var(--ok);font-weight:700;min-height:22px;margin-top:8px}
+.cta{display:block;width:100%;border:2px solid var(--shc);border-radius:16px;background:var(--c);color:#fff;font-weight:700;font-size:18px;padding:14px;margin-top:14px;box-shadow:var(--sh);font-family:inherit;letter-spacing:.01em}
+.cta:active{transform:scale(.96);filter:brightness(.92)}
+.cta:disabled{opacity:.6}
+.cta.ok{background:var(--ok)}.cta.ko{background:var(--bad)}
+.btn2{display:block;width:100%;border:1px solid var(--bd);background:var(--card);color:var(--ink);border-radius:14px;font-weight:700;font-size:16px;padding:12px;margin-top:10px}
+.link{background:none;border:0;color:var(--ct);font-weight:700;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
 .spacer{flex:1}
-.track{flex:1;height:16px;border-radius:9px;background:var(--line);overflow:hidden}
-.track b{display:block;height:100%;background:var(--c);border-radius:9px;transition:width .35s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
-.x{background:none;border:0;font-size:30px;line-height:1;width:44px;height:44px;color:var(--soft);flex:none}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:17px;font-weight:700}
+.okcard{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 4px;font-weight:700}
+.seg button.sel{border-color:var(--bd);box-shadow:0 0 0 2px var(--c)}
+/* leçon */
+.track{flex:1;height:14px;border-radius:9px;background:var(--card);border:1px solid var(--bd);overflow:hidden}
+.track b{display:block;height:100%;background:var(--c);transition:width .35s}
+.x{background:none;border:0;font-size:28px;line-height:1;width:44px;height:44px;color:var(--soft);flex:none}
 .stage{flex:1;display:flex;flex-direction:column;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-.tag{font-size:14px;font-weight:900;color:var(--c);margin-top:6px}
-.big{margin:12px 0;background:var(--c);border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:230px;position:relative;overflow:hidden;color:#fff;padding:16px 16px 60px}
-.big .gl{font-size:96px;line-height:1.15;font-weight:900;text-align:center}
-.big .gl.ar{font-family:"Noto Naskh Arabic",serif;font-size:150px;font-weight:700}
-.big .gl.cy{font-size:60px}
-.big .sub{font-size:34px;letter-spacing:4px;text-align:center}
-.say{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:14px;height:46px;padding:0 14px;font-weight:800}
-.lname{font-size:30px;font-weight:900;letter-spacing:-.02em;margin:2px 0 0}
-.snd{align-self:flex-start;background:var(--goldbg);color:var(--goldink);font-weight:900;border-radius:10px;padding:3px 12px;margin:8px 0}
+.tag{font-size:13px;font-weight:700;color:var(--ct);margin-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.big{margin:10px 0;background:var(--card);box-shadow:var(--sh);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:220px;position:relative;overflow:hidden;color:var(--ct);padding:16px 16px 64px}
+.big .gl{font-size:90px;line-height:1.15;font-weight:700;text-align:center;font-family:inherit}
+.big .gl.ar{font-family:"Noto Naskh Arabic",serif;font-size:140px;font-weight:700}
+.big .gl.cy{font-size:56px}
+.big .gl.num{font-size:clamp(30px,10vw,54px)}
+.big .sub{font-size:30px;letter-spacing:3px;text-align:center}
+.say{position:absolute;right:12px;bottom:12px;background:var(--tint);color:var(--ct);border:0;border-radius:10px;height:44px;padding:0 14px;font-weight:700}
+.lname{font:700 26px/1.2 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;margin:4px 0 0}
+.snd{align-self:flex-start;background:var(--goldbg);color:var(--goldink);font-weight:700;border-radius:8px;padding:3px 12px;margin:8px 0}
 .tip{font-size:18px;margin:6px 0 0}
-.q{font-size:24px;font-weight:900;line-height:1.2;margin:14px 0 12px}
-.qbig{text-align:center;font-weight:900;color:var(--c);margin:4px 0 14px;line-height:1.25}
-.qbig.ar{font-family:"Noto Naskh Arabic",serif;font-size:110px}.qbig.cy{font-size:48px}.qbig.num{font-size:64px}.qbig.emo{font-size:44px;letter-spacing:6px}.qbig.eq{font-size:56px;color:var(--ink)}
-.qbig small{display:block;font-size:26px;letter-spacing:3px;color:var(--c)}
+.q{font-size:clamp(25px,7vw,30px);font-weight:700;line-height:1.2;margin:12px 0 14px}
+.qbig{text-align:center;font-weight:700;color:var(--ct);margin:4px 0 14px;line-height:1.25}
+.qbig.ar{font-family:"Noto Naskh Arabic",serif;font-size:104px}.qbig.cy{font-size:46px}.qbig.num{font:800 60px/1.2 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}.qbig.emo{font-size:38px;letter-spacing:4px}
+.qbig.eq{font:800 clamp(30px,10vw,50px)/1.2 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+.qbig small{display:block;font-size:24px;letter-spacing:3px;color:var(--ct);font-family:inherit}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.opt{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:12px 8px;font-size:21px;font-weight:900;box-shadow:0 5px 0 var(--line);min-height:76px;line-height:1.2}
-.opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
-.opt.ar{font-family:"Noto Naskh Arabic",serif;font-size:48px;line-height:1.1;padding:6px}
-.opt.cy{font-size:24px}.opt.num{font-size:34px}.opt.emo{font-size:22px;letter-spacing:1px}
-.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);box-shadow:0 5px 0 var(--ok);animation:pop .35s}
-.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad);box-shadow:0 5px 0 var(--bad);animation:shake .4s}
-.opt.gone{opacity:.3;box-shadow:none}
-.opt.picked{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg));box-shadow:0 5px 0 var(--c)}
+.opt{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 8px;font-size:20px;font-weight:700;box-shadow:var(--sh);min-height:72px;line-height:1.2;color:var(--ink)}
+.opt:active{transform:scale(.96);filter:brightness(.92)}
+.opt.ar{font-family:"Noto Naskh Arabic",serif;font-size:46px;line-height:1.1;padding:6px}
+.opt.cy{font-size:23px}.opt.num{font:800 28px/1.2 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}.opt.emo{font-size:22px}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok);animation:pop .35s}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad);animation:shake .4s}
+.opt.gone{opacity:.35;box-shadow:none}
+.opt.picked{background:color-mix(in srgb,var(--c) 16%,var(--card));border-color:var(--c)}
 .opt:disabled{cursor:default}
 .match{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .match .col{display:flex;flex-direction:column;gap:12px}
-.match .opt{min-height:70px}
-@keyframes pop{40%{transform:scale(1.08)}}
+.match .opt{min-height:66px}
+.match .opt.num{font-size:20px}
+@keyframes pop{40%{transform:scale(1.07)}}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-.fbbar{margin:16px calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-18px - env(safe-area-inset-bottom,0px));padding:16px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;font-weight:700}
+.slot{min-height:92px;display:flex;align-items:center;justify-content:center;border-bottom:3px dashed var(--bd);margin:4px 0 18px;font-size:58px;font-weight:700;color:var(--ct)}
+.slot.cy{font-size:42px;font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{min-width:68px;height:68px;padding:0 10px;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh);font-size:36px;font-weight:700}
+.tile.ar{font-family:"Noto Naskh Arabic",serif}.tile.cy{font-size:26px;font-weight:700}
+.tile:disabled{opacity:.25;box-shadow:none}
+.fbbar{margin:16px calc(-1*max(16px,env(safe-area-inset-left,0px))) calc(-18px - env(safe-area-inset-bottom,0px));padding:16px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--bd);font-weight:700}
 .fbbar.ok{background:var(--okbg);color:var(--ok)}
 .fbbar.ko{background:var(--badbg);color:var(--bad)}
-.fbbar b{font-size:22px;display:flex;align-items:center}
-.plus{display:inline-flex;align-items:center;gap:5px;font-weight:900;color:var(--goldink);margin-left:10px;font-size:18px;animation:rise .8s}
+.fbbar b{font:700 20px/1.3 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;display:flex;align-items:center;flex-wrap:wrap}
+.plus{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--goldink);margin-left:10px;font-size:17px;animation:rise .8s}
+.plus.minus{display:flex;width:max-content;margin:6px 0 0;color:var(--bad);animation:none}
 @keyframes rise{from{transform:translateY(10px);opacity:0}}
+/* résultat */
 .res{text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 30px)}
 .bigstars{display:flex;justify-content:center;align-items:flex-end;gap:8px;margin:8px 0}
-.bigstars svg{width:78px;height:78px;animation:pop .5s backwards}
-.bigstars svg:nth-child(2){animation-delay:.25s;width:96px;height:96px}.bigstars svg:nth-child(3){animation-delay:.5s}
-.score{font-size:22px;font-weight:900;margin:8px 0 2px}
-.won{display:inline-flex;gap:8px;align-items:center;align-self:center;background:var(--goldbg);color:var(--goldink);font-weight:900;border-radius:99px;padding:6px 16px;margin:8px auto}
+.bigstars svg{width:74px;height:74px;animation:pop .5s backwards}
+.bigstars svg:nth-child(2){animation-delay:.25s;width:92px;height:92px}.bigstars svg:nth-child(3){animation-delay:.5s}
+.score{font-size:20px;font-weight:700;margin:8px 0 2px}
+.won{display:inline-flex;gap:8px;align-items:center;align-self:center;background:var(--goldbg);color:var(--goldink);font-weight:700;border:2px solid var(--goldink);border-radius:12px;padding:5px 14px;margin:8px auto}
+.won.neg{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.4s linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg button{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:12px 4px;font-weight:800}
-.seg button.sel{border-color:var(--ink)}
+.confetti i{position:absolute;top:-20px;width:10px;height:10px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+/* feuille (pièces) */
+.ov{position:fixed;inset:0;background:rgba(10,12,16,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:560px;border:1px solid var(--bd);border-bottom:0;border-radius:16px 24px 0 0;padding:22px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));max-height:90svh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:22px;font-weight:700}
+.bigcoin{display:flex;align-items:center;gap:12px;font-size:40px;font-weight:700;margin:6px 0 12px}
+.bigcoin .coin{width:40px;height:40px;border-width:3px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.kv:first-of-type{border-top:0}
+.kv b{white-space:nowrap}
+/* progression */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:12px 14px}
+.stat b{display:block;font-size:24px;font-weight:700;line-height:1.15}
+.stat span{font-size:14px;color:var(--soft)}
+.psub{border-radius:var(--r);padding:14px;margin-bottom:14px;background:var(--card);border:1px solid var(--bd);border-left:8px solid var(--c)}
+.psub .row{display:flex;align-items:center;gap:10px}
+.psub h3{margin:0;font-size:19px;font-weight:700;color:var(--ink)}
+.pbar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.pbar b{display:block;height:100%;background:var(--c)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.prow .nm{font-weight:700}
+.prow .meta{grid-column:1/-1;color:var(--soft);font-size:13px}
+.prow .stars{justify-content:flex-end;margin:0}
+.prow .star{width:17px;height:17px}
+/* mini-jeu : la course */
+.gtitle{font-size:17px}
+.hearts{font-size:17px;letter-spacing:1px;white-space:nowrap}
+.gtrack{position:relative;height:220px;border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin:6px 0 14px;background:linear-gradient(var(--tint),var(--card));box-shadow:var(--sh)}
+.gsun{position:absolute;right:26px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--gold);border:2px solid var(--shc)}
+.ghill{position:absolute;bottom:30px;border-radius:50% 50% 0 0;background:color-mix(in srgb,var(--c) 30%,var(--card));border:2px solid color-mix(in srgb,var(--bd) 40%,transparent);border-bottom:0}
+.ghill.h1{left:-30px;width:200px;height:70px}.ghill.h2{left:150px;width:260px;height:52px}
+.gground{position:absolute;left:0;right:0;bottom:0;height:32px;border-top:2px solid var(--bd);background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ink) 22%,transparent) 0 16px,transparent 16px 40px) 0 6px/100% 4px no-repeat,var(--goldbg)}
+.runner{position:absolute;left:14%;bottom:28px;font-size:46px;line-height:1;z-index:2}
+.runner span{display:inline-block;transform:scaleX(-1)}
+.runner.jump{animation:jump .62s cubic-bezier(.3,.7,.4,1)}
+.runner.hurt{animation:hurt .5s}
+@keyframes jump{45%{transform:translateY(-96px) rotate(-12deg)}}
+@keyframes hurt{20%,60%{transform:translateX(-6px) rotate(-8deg);opacity:.5}40%,80%{transform:translateX(6px) rotate(8deg)}}
+.obst{position:absolute;bottom:28px;font-size:40px;line-height:1;left:110%;transform:translateX(-50%)}
+.gq{font-size:21px;font-weight:700;line-height:1.25;margin:0 0 8px;text-align:center}
+.qbig.gbig{margin:0 0 10px}.qbig.gbig.ar{font-size:70px;line-height:1.1}.qbig.gbig.cy{font-size:34px}.qbig.gbig.eq,.qbig.gbig.num{font-size:34px}.qbig.gbig.emo{font-size:24px}
+.gopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gopts .opt{min-height:64px;font-size:17px;padding:8px 4px}
+.gopts .opt.ar{font-size:38px}.gopts .opt.num{font-size:22px}
+.ghelp,.gend{text-align:center}
+.ghelp p{margin:6px 0 0}
+.gend h2{margin:4px 0;font-size:22px}
+.gbig2{font:800 20px/1.3 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ct);margin:6px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+ 
+/* ---------- appui bien visible + grosses zones pour les enfants ---------- */
+button{transition:transform .08s,filter .08s,background-color .15s}
+button.tap,button:active:not(:disabled){transform:scale(.95);filter:brightness(.88)}
+.cta.busy{position:relative;color:transparent!important}
+.cta.busy::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.opt.right::after{content:"✓";display:block;font:700 18px/1 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-family:system-ui;margin-top:4px}
+.opt.wrong::after{content:"✗";display:block;font:700 18px/1 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-family:system-ui;margin-top:4px}
+.opt.picked{background:var(--c)!important;color:#fff!important;border-color:var(--c)!important}
+.avatars button.sel{background:var(--c)!important;box-shadow:0 0 0 3px var(--c)}
+.avatars button.sel small{color:#fff}
+/* le son latin de la lettre, bien visible dans la grande carte */
+.sndbig{display:flex;align-items:baseline;gap:8px;background:var(--c);color:#fff;border-radius:999px;padding:4px 18px 6px;margin-top:4px}
+.sndbig small{font-size:15px;font-weight:600;opacity:.9}
+.sndbig b{font-size:34px;line-height:1.1}
+/* inscription en étapes */
+.steps{display:flex;gap:6px;margin:4px 0 6px}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--c)}
+.stepq{font-size:clamp(26px,7.5vw,32px);font-weight:700;line-height:1.15;margin:16px 0 6px}
+.stepemoji{font-size:64px;line-height:1;margin-top:10px}
+.big-in{font-size:24px!important;padding:16px!important;text-align:center;border-radius:14px!important}
+.optional{display:inline-block;background:var(--goldbg);color:var(--goldink);font-weight:700;font-size:15px;border-radius:8px;padding:4px 10px;margin:4px 0 2px}
+.skip{display:block;width:100%;border:0;background:var(--line);color:var(--ink);border-radius:14px;font-weight:700;font-size:18px;padding:15px;margin-top:12px}
+.avatars.big12{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.avatars.big12 button{font-size:44px;border-radius:16px;aspect-ratio:1.1}
+.avatars.big12 button small{font-size:13px}
+.lbl-ico{font-size:20px;margin-right:4px}
 </style>
-
+ 
 </head>
 <body>
 <div id="app"></div>
-
+ 
 <script>
 {
-const KEY='kmlearn_v1';
+// ================= RÉGLAGES FACILES À CHANGER =================
+const SUPPORT_EMAIL='dev.mrtchou@gmail.com';  // adresse de l'assistance
+const DONATE_URL='https://kish-mish.fr/contact/'; // page pour soutenir le projet
+// ===============================================================
+const KEY='kmlearn_v1',TKEY='kmlearn_theme';
 const T={
-fr:{what:"Qu'est-ce que tu veux apprendre ?",hello:"Salam, {n} !",s_ar:"Arabe",s_ce:"Tchétchène",s_ma:"Maths",d_ar:"L'alphabet, pour lire le Coran",d_ce:"Noxchi mott : lettres et mots",d_ma:"Compter, additionner, soustraire",create:"Crée ton profil",yourName:"Ton prénom",animal:"Choisis ton animal",pin:"Code secret (4 chiffres)",pinHint:"Il garde ta progression. Note-le quelque part.",go:"C'est parti !",have:"J'ai déjà un profil",newAcc:"Créer un nouveau profil",login:"Me connecter",badPin:"Code incorrect.",noUser:"Aucun profil avec ce prénom sur cet appareil.",needName:"Écris ton prénom.",needPin:"Le code doit avoir 4 chiffres.",taken:"Ce prénom existe déjà ici : connecte-toi.",lesson:"Leçon {n}",notStarted:"À faire",inProgress:"{p} %",start:"COMMENCER",challenge:"Grand défi",chLocked:"Termine les leçons",soon:"Bientôt",newItem:"Nouveau",listen:"Écouter",cont:"Continuer",right:"Bravo !",wrong:"Presque ! La bonne réponse :",finished:"Leçon terminée !",chFinished:"Défi terminé !",score:"{s} bonnes réponses sur {t}",won:"+{c} pièces",great:"Super, tu es un champion !",good:"Bien joué ! Rejoue pour gagner 3 étoiles.",low:"Pas grave, rejoue pour t'entraîner.",redo:"Rejouer",back:"Continuer l'aventure",prefs:"Réglages",uiLang:"Langue de l'application",explLang:"Langue que tu comprends",switchAcc:"Changer de profil",subjects:"Matières",proto:"Prototype : la progression est gardée sur cet appareil, dans ce navigateur.",
-q_s2l:"Quelle lettre fait le son « {x} » ?",q_l2n:"Comment s'appelle cette lettre ?",q_l2s:"Quel son fait cette lettre ?",q_say:"Comment dit-on « {x} » ?",q_mean:"Que veut dire ce mot ?",q_count:"Combien y a-t-il de pommes ?",q_calc:"Combien ça fait ?",q_match:"Relie les paires",rtl:"L'arabe se lit de droite à gauche ←"},
-ru:{what:"Что ты хочешь изучать?",hello:"Салам, {n}!",s_ar:"Арабский",s_ce:"Чеченский",s_ma:"Математика",d_ar:"Алфавит, чтобы читать Коран",d_ce:"Нохчийн мотт: буквы и слова",d_ma:"Считать, складывать, вычитать",create:"Создай профиль",yourName:"Твоё имя",animal:"Выбери животное",pin:"Секретный код (4 цифры)",pinHint:"Он сохраняет твой прогресс. Запиши его.",go:"Поехали!",have:"У меня уже есть профиль",newAcc:"Создать новый профиль",login:"Войти",badPin:"Неверный код.",noUser:"На этом устройстве нет профиля с таким именем.",needName:"Напиши своё имя.",needPin:"Код должен быть из 4 цифр.",taken:"Это имя уже есть здесь: войди.",lesson:"Урок {n}",notStarted:"Не начат",inProgress:"{p}%",start:"НАЧАТЬ",challenge:"Большой вызов",chLocked:"Пройди уроки",soon:"Скоро",newItem:"Новое",listen:"Слушать",cont:"Далее",right:"Молодец!",wrong:"Почти! Правильный ответ:",finished:"Урок пройден!",chFinished:"Вызов пройден!",score:"{s} правильных из {t}",won:"+{c} монет",great:"Супер, ты чемпион!",good:"Хорошо! Сыграй ещё, чтобы получить 3 звезды.",low:"Ничего страшного, попробуй ещё раз.",redo:"Ещё раз",back:"Дальше",prefs:"Настройки",uiLang:"Язык приложения",explLang:"Язык, который ты понимаешь",switchAcc:"Сменить профиль",subjects:"Предметы",proto:"Прототип: прогресс хранится на этом устройстве, в этом браузере.",
-q_s2l:"Какая буква даёт звук «{x}»?",q_l2n:"Как называется эта буква?",q_l2s:"Какой звук у этой буквы?",q_say:"Как сказать «{x}»?",q_mean:"Что значит это слово?",q_count:"Сколько здесь яблок?",q_calc:"Сколько будет?",q_match:"Соедини пары",rtl:"Арабский читают справа налево ←"},
-ce:{what:"Хьуна хӀун Ӏамо лаьа?",hello:"Салам, {n}!",s_ar:"Ӏаьрбийн мотт",s_ce:"Нохчийн мотт",s_ma:"Математика",d_ar:"Абат, Къуръан деша",d_ce:"Элпаш а, дешнаш а",d_ma:"Лара, тӀетоха, тӀерадаккха",create:"Профиль кхолла",yourName:"Хьан цӀе",animal:"Дийнат харжа",pin:"Къайлах код (4 терахь)",pinHint:"Хьан болх Ӏалашбо. Иза язде.",go:"ДӀадолийла!",have:"Сан профиль ю",newAcc:"Керла профиль кхолла",login:"Чу гӀо",badPin:"Код нийса бац.",noUser:"Кхузахь иштта цӀе йолу профиль яц.",needName:"Хьан цӀе язъе.",needPin:"Кодехь 4 терахь хила деза.",taken:"И цӀе кхузахь ю: чу гӀо.",lesson:"Урок {n}",notStarted:"Доладелла дац",inProgress:"{p}%",start:"ДӀАДОЛО",challenge:"Доккха тест",chLocked:"Урокаш чекхъяха",soon:"Сиха",newItem:"Керла",listen:"ЛадогӀа",cont:"Кхин дӀа",right:"Дика ду!",wrong:"Герга! Нийса жоп:",finished:"Урок чекхбаьлла!",chFinished:"Тест чекхбаьлла!",score:"{t}-х {s} нийса жоп",won:"+{c} ахча",great:"Дика ду, хьо чемпион ву!",good:"Дика ду! Юха а ловза 3 седа эца.",low:"Хало дац, юха а хьажа.",redo:"Юха",back:"Кхин дӀа",prefs:"Нисдарш",uiLang:"Программин мотт",explLang:"Хьуна кхета мотт",switchAcc:"Профиль хийца",subjects:"Предметаш",proto:"Прототип: хьан болх хӀокху гӀирсехь Ӏалашбо.",
-q_s2l:"«{x}» аз муьлха элпо ло?",q_l2n:"ХӀокху элпан цӀе хӀун ю?",q_l2s:"ХӀокху элпо муьлха аз ло?",q_say:"«{x}» муха олу?",q_mean:"ХӀокху дашо хӀун маьӀна ду?",q_count:"Мел ю кхузахь Ӏежаш?",q_calc:"Мел хуьлу?",q_match:"Шишша вовшахтоха",rtl:"Ӏаьрбийн йоза аьтту агӀор доьшу ←"}};
-const LANGS=[['fr','FR','Français'],['ru','RU','Русский'],['ce','CE','Нохчийн']];
-const AVATARS=['🦁','🐼','🦊','🐢','🦅','🐬'];
-const tr=(fr,ru,ce)=>({fr,ru,ce:ce||ru});
-const it=(id,g,gc,name,snd,tip,extra)=>Object.assign({id,g,gc,name,snd,tip},extra||{});
-// ================= CONTENUS (à remplacer par le programme complet) =================
-const AR=[
-[it('alif','ا','ar',tr('Alif','Алиф'),tr('a','а'),tr("Un simple trait vertical. Son « â » long, comme dans « papa ».","Простая вертикальная черта. Долгий звук «а».","Нийса сиз. Деха «а» аз."),{say:'ألف'}),
- it('ba','ب','ar',tr('Ba','Ба'),tr('b','б'),tr("Une barque avec un point en dessous. Son « b ».","Лодочка с точкой снизу. Звук «б».","Кема санна, лахахь цхьа тӀадам. «Б» аз."),{say:'باء'}),
- it('ta','ت','ar',tr('Ta','Та'),tr('t','т'),tr("La même barque, deux points au-dessus. Son « t ».","Та же лодочка, две точки сверху. Звук «т».","Иза кема, лакхахь ши тӀадам. «Т» аз."),{say:'تاء'}),
- it('tha','ث','ar',tr('Tha','Са'),tr('th (think)','th (межзубное с)','th'),tr("Trois points au-dessus. Son « th » de l'anglais « think » : la langue entre les dents.","Три точки сверху. Как английское th в «think»: язык между зубами.","Лакхахь кхо тӀадам. Мотт цергашна юккъе а боллуш «с» ала."),{say:'ثاء'})],
-[it('jim','ج','ar',tr('Jim','Джим'),tr('dj','дж'),tr("Un crochet avec un point au milieu. Son « dj » comme dans « djinn ».","Крючок с точкой внутри. Звук «дж».","Юккъехь тӀадам болу кӀег. «Дж» аз."),{say:'جيم'}),
- it('ha','ح','ar',tr('Ḥa','Ха','Хьа'),tr('h (gorge)','х (горловое)','хь'),tr("La même forme, sans point. Un « h » soufflé fort du fond de la gorge.","Та же форма без точки. Сильное «х» из глубины горла.","ТӀадам боцуш. Нохчийн «хь» санна!"),{say:'حاء'}),
- it('kha','خ','ar',tr('Kha','Хо','Ха'),tr('kh','х'),tr("Un point au-dessus. Son « kh » raclé, comme le « х » russe.","Точка сверху. Звук как русское «х».","Лакхахь тӀадам. Нохчийн «х» санна."),{say:'خاء'})],
-[it('dal','د','ar',tr('Dal','Даль'),tr('d','д'),tr("Un petit angle. Son « d ».","Маленький уголок. Звук «д».","Жима маьӀиг. «Д» аз."),{say:'دال'}),
- it('dhal','ذ','ar',tr('Dhal','Заль'),tr('dh (this)','dh (межзубное з)','dh'),tr("Le même angle avec un point. Son « th » de l'anglais « this ».","Тот же уголок с точкой. Как английское th в «this».","Иза маьӀиг, лакхахь тӀадам."),{say:'ذال'}),
- it('ra','ر','ar',tr('Ra','Ра'),tr('r','р'),tr("Une petite virgule qui descend. Un « r » roulé.","Запятая, уходящая вниз. Раскатистое «р».","Лахадоьду жима сиз. «Р» аз."),{say:'راء'}),
- it('zay','ز','ar',tr('Zay','Зайн'),tr('z','з'),tr("La même virgule avec un point. Son « z ».","Та же запятая с точкой. Звук «з».","Иза сиз, лакхахь тӀадам. «З» аз."),{say:'زاي'})]];
-const CE=[
-[it('palochka','Ӏ','num',tr('Palochka','Палочка'),tr('gorge serrée (ع)','сжатое горло (ع)','ع санна'),tr("Un simple bâton. On serre le fond de la gorge, comme le ع arabe.","Просто палочка. Гортанный звук, как арабская ع.","Ӏаьрбийн ع санна.")),
- it('hh','хь','cy',tr('Khh','Хь'),tr('h fort (ح)','сильное х (ح)','ح санна'),tr("Un « h » fort soufflé de la gorge, comme le ح arabe.","Сильное «х» из горла, как арабская ح.","Ӏаьрбийн ح санна.")),
- it('kkh','кх','cy',tr('Kkh','Кх'),tr('k profond (ق)','глубокое к (ق)','ق санна'),tr("Un « k » prononcé tout au fond de la gorge, comme le ق arabe.","Глубокое «к» в горле, как арабская ق.","Ӏаьрбийн ق санна.")),
- it('gh','гӀ','cy',tr('Gh','ГӀ'),tr('r de gorge (غ)','горловое р (غ)','غ санна'),tr("Comme le « r » français, ou le غ arabe.","Как французское «r» или арабская غ.","Ӏаьрбийн غ санна."))],
-[it('n1','цхьаъ','cy',tr('1','1'),null,tr("« un »","«один»","1"),{sub:'🍎'}),
- it('n2','шиъ','cy',tr('2','2'),null,tr("« deux »","«два»","2"),{sub:'🍎🍎'}),
- it('n3','кхоъ','cy',tr('3','3'),null,tr("« trois »","«три»","3"),{sub:'🍎🍎🍎'}),
- it('n4','диъ','cy',tr('4','4'),null,tr("« quatre »","«четыре»","4"),{sub:'🍎🍎🍎🍎'}),
- it('n5','пхиъ','cy',tr('5','5'),null,tr("« cinq »","«пять»","5"),{sub:'🍎🍎🍎🍎🍎'})],
-[it('nana','нана','cy',tr('maman','мама','нана'),null,tr("Нана veut dire « maman ».","Нана значит «мама».","Нана"),{sub:'👩'}),
- it('da','да','cy',tr('papa','папа','да'),null,tr("Да veut dire « papa ».","Да значит «папа».","Да"),{sub:'👨'}),
- it('vasha','ваша','cy',tr('frère','брат','ваша'),null,tr("Ваша veut dire « frère ».","Ваша значит «брат».","Ваша"),{sub:'👦'}),
- it('yisha','йиша','cy',tr('sœur','сестра','йиша'),null,tr("Йиша veut dire « sœur ».","Йиша значит «сестра».","Йиша"),{sub:'👧'})]];
-const NUMW={fr:['zéro','un','deux','trois','quatre','cinq'],ru:['ноль','один','два','три','четыре','пять'],ce:['ноль','цхьаъ','шиъ','кхоъ','диъ','пхиъ']};
-const cnt=n=>'1 2 3 4 5'.slice(0,2*n-1);
-const MA=[
-[1,2,3,4,5].map(n=>it('m'+n,String(n),'num',tr(NUMW.fr[n],NUMW.ru[n],NUMW.ce[n]),null,tr("Compte avec ton doigt : "+cnt(n),"Считай пальцем: "+cnt(n),"ПӀелгаца лара: "+cnt(n)),{sub:'🍎'.repeat(n)})),
-[it('add1','2 + 1 = 3','num',tr('Plus','Плюс','ТӀетоха'),null,tr("Additionner, c'est mettre ensemble. 2 pommes et encore 1 pomme, ça fait 3 pommes.","Складывать — значит соединять. 2 яблока и ещё 1 — будет 3.","2 Ӏежа а, кхин 1 Ӏежа а — 3 хуьлу."),{sub:'🍎🍎 + 🍎'}),
- it('add2','3 + 2 = 5','num',tr('Plus','Плюс','ТӀетоха'),null,tr("3 et encore 2, ça fait 5. Tu peux compter sur tes doigts !","3 и ещё 2 — будет 5. Можно считать на пальцах!","3 а, кхин 2 а — 5 хуьлу."),{sub:'🍎🍎🍎 + 🍎🍎'})],
-[it('sub1','3 − 1 = 2','num',tr('Moins','Минус','ТӀерадаккха'),null,tr("Soustraire, c'est enlever. 3 pommes, j'en mange 1, il en reste 2.","Вычитать — значит убирать. Было 3 яблока, съели 1, осталось 2.","3 Ӏежа, 1 диъна — 2 диси."),{sub:'🍎🍎🍎 − 🍎'}),
- it('sub2','5 − 2 = 3','num',tr('Moins','Минус','ТӀерадаккха'),null,tr("5 moins 2, il en reste 3.","5 минус 2 — останется 3.","5 − 2 — 3 диси."),{sub:'🍎🍎🍎🍎🍎 − 🍎🍎'})]];
+fr:{locked:"Sur demande",lkTitle:"Le tchétchène est sur demande",lkText:"Envoie-nous ta demande avec ton téléphone ou ton e-mail. Tu recevras un code pour commencer.",lkAsk:"Envoyer ma demande",lkHave:"J'ai reçu un code",lkCode:"Ton code",lkGo:"Débloquer",lkBad:"Code incorrect.",lkSent:"Demande envoyée ! Tu recevras ton code bientôt.",lkNeed:"Écris ton téléphone ou ton e-mail.",lkMsg:"Je voudrais apprendre le tchétchène.",orMail:"ou par e-mail :",what:"Qu'est-ce que tu veux apprendre ?",hello:"Bonjour {n} !",hi:"Bonjour !",keep:"Crée un compte pour garder ta progression.",s_ar:"Arabe",s_ce:"Tchétchène",s_ma:"Maths",d_ar:"L'alphabet, pour lire le Coran",d_ce:"Noxchi mott : lettres et mots",d_ma:"Compter, additionner, soustraire",
+login:"Se connecter",logout:"Se déconnecter",create:"Crée ton compte",name:"Nom",password:"Mot de passe",pwHint:"Au moins 4 caractères. Note-le quelque part.",animal:"À quel animal tu t'identifies ?",go:"C'est parti !",have:"J'ai déjà un compte",newAcc:"Créer un nouveau compte",forgot:"Mot de passe oublié ?",badPw:"Nom ou mot de passe incorrect.",noUser:"Aucun compte avec ce nom sur cet appareil.",needName:"Écris ton nom.",needPw:"Le mot de passe doit avoir au moins 4 caractères.",taken:"Ce nom est déjà pris. Ajoute une lettre ou un chiffre.",show:"Afficher",
+recTitle:"Ton code de secours",recText:"Si tu oublies ton mot de passe, ce code te permet d'en choisir un nouveau. Écris-le ou prends-le en photo.",recOk:"J'ai noté mon code",recNew:"Nouveau code de secours",recNone:"Ton code de secours a été montré à l'inscription. Tu peux en créer un nouveau (l'ancien ne marchera plus).",
+fgTitle:"Nouveau mot de passe",fgText:"Écris ton nom, ton code de secours, et choisis un nouveau mot de passe.",recCode:"Code de secours",newPw:"Nouveau mot de passe",oldPw:"Mot de passe actuel",doReset:"Valider",noCode:"Je n'ai plus mon code de secours",badCode:"Nom ou code de secours incorrect.",
+profile:"Mon profil",myInfo:"Mes informations",save:"Enregistrer",saved:"Enregistré ✓",langs:"Langues",uiLang:"Langue de l'application",explLang:"Langue que tu comprends",changePw:"Changer le mot de passe",dark:"Mode sombre",light:"Mode clair",progress:"Ma progression",support:"Écrire à l'assistance",donate:"Faire un don",supText:"Une question, un problème, une idée ? Écris-nous, on te répond.",contact:"E-mail ou téléphone (pour te répondre)",message:"Ton message",send:"Envoyer",sent:"Message envoyé, merci !",supMail:"Écris-nous à : {x}",needMsg:"Écris ton message.",
+coinsT:"Tes pièces d'or",coinsHow:"Comment les gagner ?",coinsR1:"+{w} pour chaque bonne réponse",coinsR2:"+{w} quand tu réussis le jeu des paires (au plus 1 erreur)",coinsR3:"−{l} pour chaque erreur (jamais en dessous de 0)",coinsWhy:"Réfléchis bien avant de répondre !",coinsWhat:"Elles montrent tous tes efforts : plus tu t'entraînes, plus tu en gagnes.",coinsBy:"Gagnées par matière",close:"Fermer",
+lessonsDone:"Leçons terminées",starsT:"Étoiles gagnées",timeT:"Temps d'entraînement",coinsS:"Pièces d'or",tries:"{n} essai(s)",best:"meilleur score {p} %",mins:"{n} min",noProg:"Pas encore commencé.",
+paused:"En pause",testT:"Test",lesson:"Leçon {n}",notStarted:"À faire",inProgress:"{p} %",start:"COMMENCER",challenge:"Grand défi",chLocked:"Termine les leçons",newItem:"Nouveau",listen:"Écouter",cont:"Continuer",right:"Bravo !",wrong:"Presque ! La bonne réponse :",finished:"Leçon terminée !",chFinished:"Test terminé !",score:"{s} bonnes réponses sur {t}",won:"+{c} pièces",lostc:"{c} pièces",great:"Super, tu es un champion !",good:"Bien joué ! Rejoue pour gagner 3 étoiles.",low:"Pas grave, rejoue pour t'entraîner.",redo:"Rejouer",back:"Continuer l'aventure",subjects:"Matières",
+proto:"Sans connexion au serveur : la progression est gardée sur cet appareil.",net:"Pas de connexion internet. Réessaie.",expired:"Reconnecte-toi pour continuer.",notPassed:"Il faut {p} % de bonnes réponses pour valider la leçon. Rejoue !",loading:"Chargement…",
+q_s2l:"Quelle lettre fait le son « {x} » ?",q_l2n:"Comment s'appelle cette lettre ?",q_l2s:"Quel son fait cette lettre ?",q_say:"Comment dit-on « {x} » ?",q_mean:"Que veut dire ce mot ?",q_count:"Combien y a-t-il de pommes ?",q_calc:"Combien ça fait ?",q_match:"Relie les paires",q_next:"Quelle lettre vient après {x} ?",q_read:"Comment ça se lit ?",q_find:"Trouve « {x} »",q_build:"Assemble les lettres pour écrire « {x} »",erase:"Effacer",rtl:"L'arabe se lit de droite à gauche ←",suStep:"Étape {n} sur 4",suName:"Comment tu t'appelles ?",suNameHint:"Ton prénom ou un surnom.",suPw:"Invente un mot de passe",suPwHint:"Au moins 4 lettres ou chiffres. Garde-le secret 🤫",suEmail:"L'e-mail d'un parent",optional:"✋ Pas obligatoire",suEmailHint:"Il sert seulement si tu oublies ton mot de passe. Tu peux passer cette étape.",skip:"Je n'en ai pas → Passer",nextB:"Suivant →",reads:"se lit",s_ce:"Noxchi",lkTitle:"Noxchi est sur demande",lkMsg:"Je voudrais apprendre le noxchi.",d_ma:"Choisis ton niveau, de 5 à 14 ans",
+part:"Je participe au projet",
+email:"E-mail (conseillé)",emailHint:"Pour recevoir un lien si tu oublies ton mot de passe. L'e-mail d'un parent marche aussi.",badEmail:"Cet e-mail n'a pas l'air correct.",
+fgTitle:"Mot de passe oublié",fgText:"Écris ton nom ou ton e-mail. On t'envoie un lien pour choisir un nouveau mot de passe.",fgWho:"Nom ou e-mail",fgSend:"Recevoir le lien",fgSent:"C'est envoyé ! Si ce compte a un e-mail, tu vas recevoir un lien dans quelques minutes. Regarde aussi dans les courriers indésirables.",fgNoMail:"Pas d'e-mail sur ton compte ? Écris à l'assistance, on t'aidera.",fgLocal:"Sans serveur, on ne peut pas envoyer d'e-mail. Écris à l'assistance.",needWho:"Écris ton nom ou ton e-mail.",
+rsTitle:"Choisis un nouveau mot de passe",rsBad:"Ce lien ne marche plus (il est valable 1 heure). Redemande un lien.",rsGo:"Enregistrer",
+level:"Niveau {n}",age:"≈ {n} ans",pickLevel:"Choisis ton niveau : commence où tu veux !",
+gameT:"La course",gameHelp:"Un obstacle arrive : touche la bonne réponse pour sauter par-dessus !",gameGo:"C'est parti !",gameOver:"Fin de la course !",gameScore:"{n} obstacle(s) sauté(s)",gameBest:"Ton record : {n}",gameNew:"Nouveau record !",gameAgain:"Rejouer",
+q_bigger:"Quel est le plus grand nombre ?",q_after:"Quel nombre vient après {x} ?",q_x:"Trouve x",q_fracOf:"Combien font {x} ?"},
+ru:{locked:"По запросу",lkTitle:"Чеченский — по запросу",lkText:"Отправь запрос с телефоном или e-mail. Ты получишь код, чтобы начать.",lkAsk:"Отправить запрос",lkHave:"Я получил код",lkCode:"Твой код",lkGo:"Открыть",lkBad:"Неверный код.",lkSent:"Запрос отправлен! Скоро ты получишь код.",lkNeed:"Напиши телефон или e-mail.",lkMsg:"Я хочу изучать чеченский.",orMail:"или по e-mail:",what:"Что ты хочешь изучать?",hello:"Привет, {n}!",hi:"Привет!",keep:"Создай аккаунт, чтобы сохранить прогресс.",s_ar:"Арабский",s_ce:"Чеченский",s_ma:"Математика",d_ar:"Алфавит, чтобы читать Коран",d_ce:"Нохчийн мотт: буквы и слова",d_ma:"Считать, складывать, вычитать",
+login:"Войти",logout:"Выйти",create:"Создай аккаунт",name:"Имя",password:"Пароль",pwHint:"Минимум 4 символа. Запиши его.",animal:"С каким животным ты себя сравниваешь?",go:"Поехали!",have:"У меня уже есть аккаунт",newAcc:"Создать новый аккаунт",forgot:"Забыл пароль?",badPw:"Неверное имя или пароль.",noUser:"На этом устройстве нет аккаунта с таким именем.",needName:"Напиши своё имя.",needPw:"Пароль должен быть не короче 4 символов.",taken:"Это имя уже занято. Добавь букву или цифру.",show:"Показать",
+recTitle:"Твой код восстановления",recText:"Если забудешь пароль, этот код поможет выбрать новый. Запиши его или сфотографируй.",recOk:"Я записал код",recNew:"Новый код восстановления",recNone:"Код восстановления показывался при регистрации. Можно создать новый (старый перестанет работать).",
+fgTitle:"Новый пароль",fgText:"Напиши имя, код восстановления и выбери новый пароль.",recCode:"Код восстановления",newPw:"Новый пароль",oldPw:"Текущий пароль",doReset:"Подтвердить",noCode:"У меня нет кода восстановления",badCode:"Неверное имя или код.",
+profile:"Мой профиль",myInfo:"Мои данные",save:"Сохранить",saved:"Сохранено ✓",langs:"Языки",uiLang:"Язык приложения",explLang:"Язык, который ты понимаешь",changePw:"Сменить пароль",dark:"Тёмная тема",light:"Светлая тема",progress:"Мой прогресс",support:"Написать в поддержку",donate:"Поддержать проект",supText:"Вопрос, проблема, идея? Напиши нам, мы ответим.",contact:"E-mail или телефон (для ответа)",message:"Твоё сообщение",send:"Отправить",sent:"Сообщение отправлено, спасибо!",supMail:"Пиши нам: {x}",needMsg:"Напиши сообщение.",
+coinsT:"Твои золотые монеты",coinsHow:"Как их получить?",coinsR1:"+{w} за каждый правильный ответ",coinsR2:"+{w} за игру «пары» (не больше 1 ошибки)",coinsR3:"−{l} за каждую ошибку (но не меньше 0)",coinsWhy:"Подумай хорошо, прежде чем ответить!",coinsWhat:"Они показывают все твои старания: чем больше занимаешься, тем больше монет.",coinsBy:"Получено по предметам",close:"Закрыть",
+lessonsDone:"Пройдено уроков",starsT:"Звёзд",timeT:"Время занятий",coinsS:"Монеты",tries:"попыток: {n}",best:"лучший результат {p}%",mins:"{n} мин",noProg:"Ещё не начат.",
+paused:"На паузе",testT:"Тест",lesson:"Урок {n}",notStarted:"Не начат",inProgress:"{p}%",start:"НАЧАТЬ",challenge:"Большой вызов",chLocked:"Пройди уроки",newItem:"Новое",listen:"Слушать",cont:"Далее",right:"Молодец!",wrong:"Почти! Правильный ответ:",finished:"Урок пройден!",chFinished:"Тест пройден!",score:"{s} правильных из {t}",won:"+{c} монет",lostc:"{c} монет",great:"Супер, ты чемпион!",good:"Хорошо! Сыграй ещё, чтобы получить 3 звезды.",low:"Ничего страшного, попробуй ещё раз.",redo:"Ещё раз",back:"Дальше",subjects:"Предметы",
+proto:"Нет связи с сервером: прогресс хранится на этом устройстве.",net:"Нет интернета. Попробуй ещё раз.",expired:"Войди снова, чтобы продолжить.",notPassed:"Нужно {p}% правильных ответов, чтобы пройти урок. Попробуй ещё!",loading:"Загрузка…",
+q_s2l:"Какая буква даёт звук «{x}»?",q_l2n:"Как называется эта буква?",q_l2s:"Какой звук у этой буквы?",q_say:"Как сказать «{x}»?",q_mean:"Что значит это слово?",q_count:"Сколько здесь яблок?",q_calc:"Сколько будет?",q_match:"Соедини пары",q_next:"Какая буква идёт после {x}?",q_read:"Как это читается?",q_find:"Найди «{x}»",q_build:"Собери буквы, чтобы написать «{x}»",erase:"Стереть",rtl:"Арабский читают справа налево ←",suStep:"Шаг {n} из 4",suName:"Как тебя зовут?",suNameHint:"Имя или прозвище.",suPw:"Придумай пароль",suPwHint:"Минимум 4 буквы или цифры. Никому не говори 🤫",suEmail:"E-mail родителей",optional:"✋ Не обязательно",suEmailHint:"Нужен, только если забудешь пароль. Этот шаг можно пропустить.",skip:"У меня нет → Пропустить",nextB:"Дальше →",reads:"читается",s_ce:"Нохчийн",lkTitle:"Нохчийн мотт — по запросу",lkMsg:"Я хочу изучать нохчийн мотт.",d_ma:"Выбери свой уровень, от 5 до 14 лет",
+part:"Я участвую в проекте",
+email:"E-mail (желательно)",emailHint:"Чтобы получить ссылку, если забудешь пароль. Можно e-mail родителей.",badEmail:"Похоже, e-mail написан неправильно.",
+fgTitle:"Забыл пароль",fgText:"Напиши имя или e-mail. Мы пришлём ссылку, чтобы выбрать новый пароль.",fgWho:"Имя или e-mail",fgSend:"Получить ссылку",fgSent:"Готово! Если у аккаунта есть e-mail, через несколько минут придёт ссылка. Проверь и папку «Спам».",fgNoMail:"В аккаунте нет e-mail? Напиши в поддержку, мы поможем.",fgLocal:"Без сервера нельзя отправить e-mail. Напиши в поддержку.",needWho:"Напиши имя или e-mail.",
+rsTitle:"Выбери новый пароль",rsBad:"Ссылка больше не работает (она действует 1 час). Запроси новую.",rsGo:"Сохранить",
+level:"Уровень {n}",age:"≈ {n} лет",pickLevel:"Выбери уровень: начни, где хочешь!",
+gameT:"Забег",gameHelp:"Впереди препятствие: нажми правильный ответ, чтобы перепрыгнуть!",gameGo:"Поехали!",gameOver:"Забег окончен!",gameScore:"Перепрыгнуто: {n}",gameBest:"Твой рекорд: {n}",gameNew:"Новый рекорд!",gameAgain:"Ещё раз",
+q_bigger:"Какое число самое большое?",q_after:"Какое число идёт после {x}?",q_x:"Найди x",q_fracOf:"Сколько будет {x}?"},
+ce:{locked:"Дехарца",lkTitle:"Нохчийн мотт дехарца бу",lkText:"Хьайн телефон я e-mail язъе. Хьуна код схьагур ю.",lkAsk:"Дехар дӀахьажо",lkHave:"Суна код еана",lkCode:"Хьан код",lkGo:"Схьаделла",lkBad:"Код нийса яц.",lkSent:"Дехар дӀахьажийна! Код сиха схьагур ю.",lkNeed:"Телефон я e-mail язъе.",lkMsg:"Суна нохчийн мотт Ӏамо лаьа.",orMail:"я e-mail:",what:"Хьуна хӀун Ӏамо лаьа?",hello:"Маршалла, {n}!",hi:"Маршалла!",keep:"Аккаунт кхолла, хьайн болх Ӏалашбан.",s_ar:"Ӏаьрбийн мотт",s_ce:"Нохчийн мотт",s_ma:"Математика",d_ar:"Абат, Къуръан деша",d_ce:"Элпаш а, дешнаш а",d_ma:"Лара, тӀетоха, тӀерадаккха",
+login:"Чу гӀо",logout:"Арадала",create:"Аккаунт кхолла",name:"ЦӀе",password:"Пароль",pwHint:"Лаххара а 4 символ. Иза язде.",animal:"Хьо муьлха дийнатах тера ву?",go:"ДӀадолийла!",have:"Сан аккаунт ю",newAcc:"Керла аккаунт кхолла",forgot:"Пароль дицделла?",badPw:"ЦӀе я пароль нийса бац.",noUser:"Кхузахь иштта цӀе йолу аккаунт яц.",needName:"Хьан цӀе язъе.",needPw:"Парольехь лаххара а 4 символ хила деза.",taken:"И цӀе дӀалаьцна ю. Элп я терахь тӀетоха.",show:"Гайта",
+recTitle:"Хьан меттахӀоттаран код",recText:"Пароль дицлахь, вовшахтоха и код оьшур ю. Иза язде я сурт даккха.",recOk:"Аса код язйина",recNew:"Керла код",recNone:"Код дӀаяздеш гайтина яра. Керланиг кхолла мегар ду (хьалхарниг болх бийр бац).",
+fgTitle:"Керла пароль",fgText:"Хьан цӀе, код язъе, керла пароль харжа.",recCode:"МеттахӀоттаран код",newPw:"Керла пароль",oldPw:"ХӀинцалера пароль",doReset:"ТӀечӀагӀде",noCode:"Сан код яц",badCode:"ЦӀе я код нийса яц.",
+profile:"Сан профиль",myInfo:"Сан хаамаш",save:"Ӏалашде",saved:"Ӏалашйина ✓",langs:"Меттанаш",uiLang:"Программин мотт",explLang:"Хьуна кхета мотт",changePw:"Пароль хийца",dark:"Бода хаттар",light:"Серло хаттар",progress:"Сан болх",support:"ГӀо деха",donate:"ГӀо дан",supText:"Хаттар, халахетар, ойла? Язде тхуна.",contact:"E-mail я телефон",message:"Хьан хаам",send:"ДӀахьажо",sent:"Хаам дӀахьажийна, баркалла!",supMail:"Язде тхуна: {x}",needMsg:"Хаам язбе.",
+coinsT:"Хьан деши ахча",coinsHow:"Муха даккха?",coinsR1:"+{w} хӀора нийса жоьпана",coinsR2:"+{w} шишша вовшахтохарна (1 гӀалат бен доцуш)",coinsR3:"−{l} хӀора гӀалатна (0-л кӀел ца йоьду)",coinsWhy:"Жоп дала хьалха дика ойла е!",coinsWhat:"Уьш хьан къахьегам гойту: дукха Ӏамийча, дукха хуьлу.",coinsBy:"Предметашца",close:"ДӀакъовла",
+lessonsDone:"Чекхъяьхна урокаш",starsT:"Седарчий",timeT:"Ӏамаран хан",coinsS:"Ахча",tries:"{n} хьажар",best:"уггар дика {p}%",mins:"{n} мин",noProg:"Доладелла дац.",
+paused:"Сецна",testT:"Тест",lesson:"Урок {n}",notStarted:"Доладелла дац",inProgress:"{p}%",start:"ДӀАДОЛО",challenge:"Доккха тест",chLocked:"Урокаш чекхъяха",newItem:"Керла",listen:"ЛадогӀа",cont:"Кхин дӀа",right:"Дика ду!",wrong:"Герга! Нийса жоп:",finished:"Урок чекхбаьлла!",chFinished:"Тест чекхбаьлла!",score:"{t}-х {s} нийса жоп",won:"+{c} ахча",lostc:"{c} ахча",great:"Дика ду, хьо чемпион ву!",good:"Дика ду! Юха а ловза 3 седа эца.",low:"Хало дац, юха а хьажа.",redo:"Юха",back:"Кхин дӀа",subjects:"Предметаш",
+proto:"Сервер яц: хьан болх хӀокху гӀирсехь Ӏалашбо.",net:"Интернет яц. Юха а хьажа.",expired:"Юха чу гӀо.",notPassed:"Урок чекхбаккха {p}% нийса жоп оьшу. Юха а ловза!",loading:"Схьайоьллу…",
+q_s2l:"«{x}» аз муьлха элпо ло?",q_l2n:"ХӀокху элпан цӀе хӀун ю?",q_l2s:"ХӀокху элпо муьлха аз ло?",q_say:"«{x}» муха олу?",q_mean:"ХӀокху дашо хӀун маьӀна ду?",q_count:"Мел ю кхузахь Ӏежаш?",q_calc:"Мел хуьлу?",q_match:"Шишша вовшахтоха",q_next:"{x} тӀаьхьа муьлха элп ду?",q_read:"Иза муха доьшу?",q_find:"«{x}» лаха",q_build:"Элпаш вовшахтоха «{x}» яздан",erase:"ДӀадаккха",rtl:"Ӏаьрбийн йоза аьтту агӀор доьшу ←",suStep:"{n}-гӀа гӀулч 4-х",suName:"Хьан цӀе хӀун ю?",suNameHint:"Хьан цӀе я цӀе тиллар.",suPw:"Пароль кхолла",suPwHint:"Лаххара а 4 элп я терахь. Цхьаьнгге а ма ала 🤫",suEmail:"Да-нанин e-mail",optional:"✋ Ца оьшу",suEmailHint:"Пароль дицлахь бен ца оьшу. ХӀара гӀулч дита мегар ду.",skip:"Сан яц → Дита",nextB:"Кхин дӀа →",reads:"доьшу",s_ce:"Нохчийн",lkTitle:"Нохчийн мотт дехарца бу",lkMsg:"Суна нохчийн мотт Ӏамо лаьа.",d_ma:"Хьайн тӀегӀа харжа, 5-ра 14 шо кхаччалц",
+part:"Проектехь дакъа лоцу",
+email:"E-mail (дика ду)",emailHint:"Пароль дицлахь, хьажорг схьаэца. Да-нанин e-mail а мегар ду.",badEmail:"E-mail нийса яздина ца хета.",
+fgTitle:"Пароль дицделла",fgText:"Хьан цӀе я e-mail язъе. Керла пароль харжа хьажорг дӀахьажор ю.",fgWho:"ЦӀе я e-mail",fgSend:"Хьажорг схьаэца",fgSent:"ДӀахьажийна! Аккаунтехь e-mail елахь, хьажорг схьайогӀур ю. «Спам» чу а хьажа.",fgNoMail:"Аккаунтехь e-mail яц? ГӀо деха, тхо гӀо дийр ду.",fgLocal:"Сервер йоцуш e-mail дӀахьажо йиш яц. ГӀо деха.",needWho:"ЦӀе я e-mail язъе.",
+rsTitle:"Керла пароль харжа",rsBad:"Хьажорг болх беш яц (1 сахьт бен ца хуьлу). Керланиг деха.",rsGo:"Ӏалашде",
+level:"{n}-гӀа тӀегӀа",age:"≈ {n} шо",pickLevel:"Хьайн тӀегӀа харжа!",
+gameT:"Хахкар",gameHelp:"Новкъарло еана: тӀехтекхархьама нийса жоп таӀа!",gameGo:"ДӀадолийла!",gameOver:"Хахкар чекхдели!",gameScore:"{n} новкъарло тӀехтекхна",gameBest:"Хьан рекорд: {n}",gameNew:"Керла рекорд!",gameAgain:"Юха",
+q_bigger:"Муьлха терахь ду уггар доккха?",q_after:"{x} тӀаьхьа муьлха терахь ду?",q_x:"x каро",q_fracOf:"Мел хуьлу {x}?"}};
+const LANGS=[['fr','FR','Français'],['ru','RU','Русский'],['ce','NOX','Нохчийн']];
+const ANIMALS=[['🐱',"Chat","Кошка","Цициг"],['🐯',"Tigre","Тигр","ЦӀоькъалом"],['🐺',"Loup","Волк","Борз"],['🦁',"Lion","Лев","Лом"],['🦊',"Renard","Лиса","ЦхьогӀал"],['🐰',"Lapin","Кролик","Пхьагал"],['🦅',"Aigle","Орёл","Аьрзу"],['🦥',"Paresseux","Ленивец","Ленивец"],['🐮',"Vache","Корова","Етт"],['🐐',"Chèvre","Коза","Газа"],['🐑',"Mouton","Овца","УьстагӀ"],['🐓',"Coq","Петух","БоргӀал"]];
+const animalName=a=>{const r=ANIMALS.find(x=>x[0]===a);return r?r[{fr:1,ru:2,ce:3}[ui()]]:''};
+const P=(k,x)=>({fr:T.fr[k].replace('{x}',x?x.fr:''),ru:T.ru[k].replace('{x}',x?x.ru:''),ce:T.ce[k].replace('{x}',x?(x.ce||x.ru):'')});
+// ================= CONTENU INTÉGRÉ (si le serveur ne répond pas) =================
+const LOCAL_CONTENT={"subjects":[{"id":"ar","title":{"fr":"Arabe","ru":"Арабский","ce":"Ӏаьрбийн мотт"},"lessons":[{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ا à ث","ru":"Буквы ا – ث","ce":"ا – ث элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"alif","g":"ا","gc":"ar","name":{"fr":"Alif","ru":"Алиф","ce":"Алиф"},"snd":{"fr":"a","ru":"а","ce":"а"},"tip":{"fr":"Un simple trait vertical. Il porte le son « â » long.","ru":"Простая вертикальная черта. Долгий звук «а».","ce":"Нийса сиз. Деха «а» аз."},"say":"ألف"},{"code":"ba","g":"ب","gc":"ar","name":{"fr":"Ba","ru":"Ба","ce":"Ба"},"snd":{"fr":"b","ru":"б","ce":"б"},"tip":{"fr":"Une barque avec un point en dessous.","ru":"Лодочка с одной точкой снизу.","ce":"Кема, лахахь цхьа тӀадам."},"say":"باء"},{"code":"ta","g":"ت","gc":"ar","name":{"fr":"Ta","ru":"Та","ce":"Та"},"snd":{"fr":"t","ru":"т","ce":"т"},"tip":{"fr":"La même barque avec deux points au-dessus.","ru":"Та же лодочка, две точки сверху.","ce":"Иза кема, лакхахь ши тӀадам."},"say":"تاء"},{"code":"tha","g":"ث","gc":"ar","name":{"fr":"Tha","ru":"Са","ce":"Са"},"snd":{"fr":"th (think)","ru":"межзубное с","ce":"th"},"tip":{"fr":"Trois points au-dessus. La langue entre les dents, comme « th » dans « think ».","ru":"Три точки сверху. Язык между зубами, как th в «think».","ce":"Лакхахь кхо тӀадам. Мотт цергашна юккъехь."},"say":"ثاء"}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ج à د","ru":"Буквы ج – د","ce":"ج – د элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"jim","g":"ج","gc":"ar","name":{"fr":"Jim","ru":"Джим","ce":"Джим"},"snd":{"fr":"dj","ru":"дж","ce":"дж"},"tip":{"fr":"Un crochet avec un point au milieu.","ru":"Крючок с точкой внутри.","ce":"Юккъехь тӀадам болу кӀег."},"say":"جيم"},{"code":"ha","g":"ح","gc":"ar","name":{"fr":"Ḥa","ru":"Ха","ce":"Ха"},"snd":{"fr":"h (gorge)","ru":"х (горловое)","ce":"хь"},"tip":{"fr":"Le même crochet sans point. Un « h » fort soufflé du fond de la gorge.","ru":"Тот же крючок без точки. Сильное «х» из горла.","ce":"ТӀадам боцуш. Нохчийн «хь» санна."},"say":"حاء"},{"code":"kha","g":"خ","gc":"ar","name":{"fr":"Kha","ru":"Хо","ce":"Хо"},"snd":{"fr":"kh","ru":"х","ce":"х"},"tip":{"fr":"Un point au-dessus. Un « kh » raclé, comme la jota espagnole.","ru":"Точка сверху. Звук как русское «х».","ce":"Лакхахь тӀадам. Нохчийн «х» санна."},"say":"خاء"},{"code":"dal","g":"د","gc":"ar","name":{"fr":"Dal","ru":"Даль","ce":"Даль"},"snd":{"fr":"d","ru":"д","ce":"д"},"tip":{"fr":"Un petit angle.","ru":"Маленький уголок.","ce":"Жима маьӀиг."},"say":"دال"}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ذ à س","ru":"Буквы ذ – س","ce":"ذ – س элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"dhal","g":"ذ","gc":"ar","name":{"fr":"Dhal","ru":"Заль","ce":"Заль"},"snd":{"fr":"dh (this)","ru":"межзубное з","ce":"dh"},"tip":{"fr":"Le même angle avec un point. Comme « th » dans « this ».","ru":"Тот же уголок с точкой. Как th в «this».","ce":"Иза маьӀиг, лакхахь тӀадам."},"say":"ذال"},{"code":"ra","g":"ر","gc":"ar","name":{"fr":"Ra","ru":"Ра","ce":"Ра"},"snd":{"fr":"r","ru":"р","ce":"р"},"tip":{"fr":"Une petite virgule qui descend. Un « r » roulé.","ru":"Запятая, уходящая вниз. Раскатистое «р».","ce":"Лахадоьду жима сиз. «Р» аз."},"say":"راء"},{"code":"zay","g":"ز","gc":"ar","name":{"fr":"Zay","ru":"Зайн","ce":"Зайн"},"snd":{"fr":"z","ru":"з","ce":"з"},"tip":{"fr":"La même virgule avec un point.","ru":"Та же запятая с точкой.","ce":"Иза сиз, лакхахь тӀадам."},"say":"زاي"},{"code":"sin","g":"س","gc":"ar","name":{"fr":"Sin","ru":"Син","ce":"Син"},"snd":{"fr":"s","ru":"с","ce":"с"},"tip":{"fr":"Trois petites dents.","ru":"Три маленьких зубчика.","ce":"Кхо жима церг."},"say":"سين"}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ش à ط","ru":"Буквы ش – ط","ce":"ش – ط элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"shin","g":"ش","gc":"ar","name":{"fr":"Shin","ru":"Шин","ce":"Шин"},"snd":{"fr":"ch","ru":"ш","ce":"ш"},"tip":{"fr":"Les trois dents avec trois points au-dessus.","ru":"Три зубчика и три точки сверху.","ce":"Кхо церг, лакхахь кхо тӀадам."},"say":"شين"},{"code":"sad","g":"ص","gc":"ar","name":{"fr":"Ṣad","ru":"Сад","ce":"Сад"},"snd":{"fr":"s (fort)","ru":"твёрдое с","ce":"с (чӀогӀа)"},"tip":{"fr":"Une boucle allongée. Un « s » prononcé avec la bouche bien ouverte.","ru":"Вытянутая петля. Твёрдое, «толстое» с.","ce":"ЧӀогӀа «с»."},"say":"صاد"},{"code":"dad","g":"ض","gc":"ar","name":{"fr":"Ḍad","ru":"Дад","ce":"Дад"},"snd":{"fr":"d (fort)","ru":"твёрдое д","ce":"д (чӀогӀа)"},"tip":{"fr":"La même boucle avec un point. Un « d » fort et grave.","ru":"Та же петля с точкой. Твёрдое, «толстое» д.","ce":"ЧӀогӀа «д»."},"say":"ضاد"},{"code":"tah","g":"ط","gc":"ar","name":{"fr":"Ṭa","ru":"Та (твёрдое)","ce":"Та (твёрдое)"},"snd":{"fr":"t (fort)","ru":"твёрдое т","ce":"т (чӀогӀа)"},"tip":{"fr":"Une boucle avec un bâton. Un « t » fort et grave.","ru":"Петля с палочкой. Твёрдое т.","ce":"ЧӀогӀа «т»."},"say":"طاء"}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ظ à ف","ru":"Буквы ظ – ف","ce":"ظ – ف элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"zah","g":"ظ","gc":"ar","name":{"fr":"Ẓa","ru":"За (твёрдое)","ce":"За (твёрдое)"},"snd":{"fr":"dh (fort)","ru":"твёрдое з","ce":"з (чӀогӀа)"},"tip":{"fr":"La même avec un point. Un « dh » fort.","ru":"То же с точкой. Твёрдое межзубное з.","ce":"ЧӀогӀа «з»."},"say":"ظاء"},{"code":"ayn","g":"ع","gc":"ar","name":{"fr":"ʿAyn","ru":"Айн","ce":"Айн"},"snd":{"fr":"ʿ (gorge serrée)","ru":"гортанный звук","ce":"Ӏ"},"tip":{"fr":"Un son qui serre le fond de la gorge.","ru":"Звук, сжимающий горло.","ce":"Нохчийн «Ӏ» санна!"},"say":"عين"},{"code":"ghayn","g":"غ","gc":"ar","name":{"fr":"Ghayn","ru":"Гайн","ce":"Гайн"},"snd":{"fr":"gh (r de gorge)","ru":"гортанное г","ce":"гӀ"},"tip":{"fr":"Le même avec un point. Comme le « r » français.","ru":"То же с точкой. Как французское «r».","ce":"Нохчийн «гӀ» санна!"},"say":"غين"},{"code":"fa","g":"ف","gc":"ar","name":{"fr":"Fa","ru":"Фа","ce":"Фа"},"snd":{"fr":"f","ru":"ф","ce":"ф"},"tip":{"fr":"Une petite boucle avec un point au-dessus.","ru":"Маленькая петля с точкой сверху.","ce":"Жима го, лакхахь цхьа тӀадам."},"say":"فاء"}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ق à م","ru":"Буквы ق – م","ce":"ق – م элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"qaf","g":"ق","gc":"ar","name":{"fr":"Qaf","ru":"Каф","ce":"Каф"},"snd":{"fr":"q (k profond)","ru":"глубокое к","ce":"кх"},"tip":{"fr":"Une boucle avec deux points. Un « k » très au fond de la gorge.","ru":"Петля с двумя точками. Глубокое «к» в горле.","ce":"Нохчийн «кх» санна!"},"say":"قاف"},{"code":"kaf","g":"ك","gc":"ar","name":{"fr":"Kaf","ru":"Каф","ce":"Каф"},"snd":{"fr":"k","ru":"к","ce":"к"},"tip":{"fr":"Une forme avec un petit trait dedans.","ru":"Форма с маленькой чёрточкой внутри.","ce":"Чохь жима сиз."},"say":"كاف"},{"code":"lam","g":"ل","gc":"ar","name":{"fr":"Lam","ru":"Лям","ce":"Лям"},"snd":{"fr":"l","ru":"л","ce":"л"},"tip":{"fr":"Un grand crochet vers le haut.","ru":"Высокий крючок.","ce":"Лекха кӀег."},"say":"لام"},{"code":"mim","g":"م","gc":"ar","name":{"fr":"Mim","ru":"Мим","ce":"Мим"},"snd":{"fr":"m","ru":"м","ce":"м"},"tip":{"fr":"Une petite boule avec une queue.","ru":"Маленький шарик с хвостиком.","ce":"Жима го, цӀога долуш."},"say":"ميم"}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ن à ي","ru":"Буквы ن – ي","ce":"ن – ي элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"nun","g":"ن","gc":"ar","name":{"fr":"Nun","ru":"Нун","ce":"Нун"},"snd":{"fr":"n","ru":"н","ce":"н"},"tip":{"fr":"Un bol avec un point au-dessus.","ru":"Чашечка с точкой сверху.","ce":"Кад, лакхахь тӀадам."},"say":"نون"},{"code":"haa","g":"ه","gc":"ar","name":{"fr":"Ha","ru":"Ха (лёгкое)","ce":"Ха (лёгкое)"},"snd":{"fr":"h (doux)","ru":"лёгкое х","ce":"хӀ"},"tip":{"fr":"Une petite boucle. Un « h » léger, comme un souffle.","ru":"Маленькая петля. Лёгкое придыхание.","ce":"Нохчийн «хӀ» санна."},"say":"هاء"},{"code":"waw","g":"و","gc":"ar","name":{"fr":"Waw","ru":"Вав","ce":"Вав"},"snd":{"fr":"w / ou","ru":"в / у","ce":"в / у"},"tip":{"fr":"Une petite tête avec une queue. Se lit « w » ou « ou ».","ru":"Головка с хвостиком. Читается «в» или «у».","ce":"«В» я «у»."},"say":"واو"},{"code":"ya","g":"ي","gc":"ar","name":{"fr":"Ya","ru":"Йа","ce":"Йа"},"snd":{"fr":"y / i","ru":"й / и","ce":"й / и"},"tip":{"fr":"Deux points en dessous. Se lit « y » ou « i ».","ru":"Две точки снизу. Читается «й» или «и».","ce":"Лахахь ши тӀадам. «Й» я «и»."},"say":"ياء"}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Tout l'alphabet, mélangé","ru":"Весь алфавит вперемешку","ce":"Массо абат, эдеш"},"quiz":{"n":12,"pass":70,"intro":false,"order":false,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"alif","g":"ا","gc":"ar","name":{"fr":"Alif","ru":"Алиф","ce":"Алиф"},"snd":{"fr":"a","ru":"а","ce":"а"},"tip":{"fr":"Un simple trait vertical. Il porte le son « â » long.","ru":"Простая вертикальная черта. Долгий звук «а».","ce":"Нийса сиз. Деха «а» аз."},"say":"ألف"},{"code":"ba","g":"ب","gc":"ar","name":{"fr":"Ba","ru":"Ба","ce":"Ба"},"snd":{"fr":"b","ru":"б","ce":"б"},"tip":{"fr":"Une barque avec un point en dessous.","ru":"Лодочка с одной точкой снизу.","ce":"Кема, лахахь цхьа тӀадам."},"say":"باء"},{"code":"ta","g":"ت","gc":"ar","name":{"fr":"Ta","ru":"Та","ce":"Та"},"snd":{"fr":"t","ru":"т","ce":"т"},"tip":{"fr":"La même barque avec deux points au-dessus.","ru":"Та же лодочка, две точки сверху.","ce":"Иза кема, лакхахь ши тӀадам."},"say":"تاء"},{"code":"tha","g":"ث","gc":"ar","name":{"fr":"Tha","ru":"Са","ce":"Са"},"snd":{"fr":"th (think)","ru":"межзубное с","ce":"th"},"tip":{"fr":"Trois points au-dessus. La langue entre les dents, comme « th » dans « think ».","ru":"Три точки сверху. Язык между зубами, как th в «think».","ce":"Лакхахь кхо тӀадам. Мотт цергашна юккъехь."},"say":"ثاء"},{"code":"jim","g":"ج","gc":"ar","name":{"fr":"Jim","ru":"Джим","ce":"Джим"},"snd":{"fr":"dj","ru":"дж","ce":"дж"},"tip":{"fr":"Un crochet avec un point au milieu.","ru":"Крючок с точкой внутри.","ce":"Юккъехь тӀадам болу кӀег."},"say":"جيم"},{"code":"ha","g":"ح","gc":"ar","name":{"fr":"Ḥa","ru":"Ха","ce":"Ха"},"snd":{"fr":"h (gorge)","ru":"х (горловое)","ce":"хь"},"tip":{"fr":"Le même crochet sans point. Un « h » fort soufflé du fond de la gorge.","ru":"Тот же крючок без точки. Сильное «х» из горла.","ce":"ТӀадам боцуш. Нохчийн «хь» санна."},"say":"حاء"},{"code":"kha","g":"خ","gc":"ar","name":{"fr":"Kha","ru":"Хо","ce":"Хо"},"snd":{"fr":"kh","ru":"х","ce":"х"},"tip":{"fr":"Un point au-dessus. Un « kh » raclé, comme la jota espagnole.","ru":"Точка сверху. Звук как русское «х».","ce":"Лакхахь тӀадам. Нохчийн «х» санна."},"say":"خاء"},{"code":"dal","g":"د","gc":"ar","name":{"fr":"Dal","ru":"Даль","ce":"Даль"},"snd":{"fr":"d","ru":"д","ce":"д"},"tip":{"fr":"Un petit angle.","ru":"Маленький уголок.","ce":"Жима маьӀиг."},"say":"دال"},{"code":"dhal","g":"ذ","gc":"ar","name":{"fr":"Dhal","ru":"Заль","ce":"Заль"},"snd":{"fr":"dh (this)","ru":"межзубное з","ce":"dh"},"tip":{"fr":"Le même angle avec un point. Comme « th » dans « this ».","ru":"Тот же уголок с точкой. Как th в «this».","ce":"Иза маьӀиг, лакхахь тӀадам."},"say":"ذال"},{"code":"ra","g":"ر","gc":"ar","name":{"fr":"Ra","ru":"Ра","ce":"Ра"},"snd":{"fr":"r","ru":"р","ce":"р"},"tip":{"fr":"Une petite virgule qui descend. Un « r » roulé.","ru":"Запятая, уходящая вниз. Раскатистое «р».","ce":"Лахадоьду жима сиз. «Р» аз."},"say":"راء"},{"code":"zay","g":"ز","gc":"ar","name":{"fr":"Zay","ru":"Зайн","ce":"Зайн"},"snd":{"fr":"z","ru":"з","ce":"з"},"tip":{"fr":"La même virgule avec un point.","ru":"Та же запятая с точкой.","ce":"Иза сиз, лакхахь тӀадам."},"say":"زاي"},{"code":"sin","g":"س","gc":"ar","name":{"fr":"Sin","ru":"Син","ce":"Син"},"snd":{"fr":"s","ru":"с","ce":"с"},"tip":{"fr":"Trois petites dents.","ru":"Три маленьких зубчика.","ce":"Кхо жима церг."},"say":"سين"},{"code":"shin","g":"ش","gc":"ar","name":{"fr":"Shin","ru":"Шин","ce":"Шин"},"snd":{"fr":"ch","ru":"ш","ce":"ш"},"tip":{"fr":"Les trois dents avec trois points au-dessus.","ru":"Три зубчика и три точки сверху.","ce":"Кхо церг, лакхахь кхо тӀадам."},"say":"شين"},{"code":"sad","g":"ص","gc":"ar","name":{"fr":"Ṣad","ru":"Сад","ce":"Сад"},"snd":{"fr":"s (fort)","ru":"твёрдое с","ce":"с (чӀогӀа)"},"tip":{"fr":"Une boucle allongée. Un « s » prononcé avec la bouche bien ouverte.","ru":"Вытянутая петля. Твёрдое, «толстое» с.","ce":"ЧӀогӀа «с»."},"say":"صاد"},{"code":"dad","g":"ض","gc":"ar","name":{"fr":"Ḍad","ru":"Дад","ce":"Дад"},"snd":{"fr":"d (fort)","ru":"твёрдое д","ce":"д (чӀогӀа)"},"tip":{"fr":"La même boucle avec un point. Un « d » fort et grave.","ru":"Та же петля с точкой. Твёрдое, «толстое» д.","ce":"ЧӀогӀа «д»."},"say":"ضاد"},{"code":"tah","g":"ط","gc":"ar","name":{"fr":"Ṭa","ru":"Та (твёрдое)","ce":"Та (твёрдое)"},"snd":{"fr":"t (fort)","ru":"твёрдое т","ce":"т (чӀогӀа)"},"tip":{"fr":"Une boucle avec un bâton. Un « t » fort et grave.","ru":"Петля с палочкой. Твёрдое т.","ce":"ЧӀогӀа «т»."},"say":"طاء"},{"code":"zah","g":"ظ","gc":"ar","name":{"fr":"Ẓa","ru":"За (твёрдое)","ce":"За (твёрдое)"},"snd":{"fr":"dh (fort)","ru":"твёрдое з","ce":"з (чӀогӀа)"},"tip":{"fr":"La même avec un point. Un « dh » fort.","ru":"То же с точкой. Твёрдое межзубное з.","ce":"ЧӀогӀа «з»."},"say":"ظاء"},{"code":"ayn","g":"ع","gc":"ar","name":{"fr":"ʿAyn","ru":"Айн","ce":"Айн"},"snd":{"fr":"ʿ (gorge serrée)","ru":"гортанный звук","ce":"Ӏ"},"tip":{"fr":"Un son qui serre le fond de la gorge.","ru":"Звук, сжимающий горло.","ce":"Нохчийн «Ӏ» санна!"},"say":"عين"},{"code":"ghayn","g":"غ","gc":"ar","name":{"fr":"Ghayn","ru":"Гайн","ce":"Гайн"},"snd":{"fr":"gh (r de gorge)","ru":"гортанное г","ce":"гӀ"},"tip":{"fr":"Le même avec un point. Comme le « r » français.","ru":"То же с точкой. Как французское «r».","ce":"Нохчийн «гӀ» санна!"},"say":"غين"},{"code":"fa","g":"ف","gc":"ar","name":{"fr":"Fa","ru":"Фа","ce":"Фа"},"snd":{"fr":"f","ru":"ф","ce":"ф"},"tip":{"fr":"Une petite boucle avec un point au-dessus.","ru":"Маленькая петля с точкой сверху.","ce":"Жима го, лакхахь цхьа тӀадам."},"say":"فاء"},{"code":"qaf","g":"ق","gc":"ar","name":{"fr":"Qaf","ru":"Каф","ce":"Каф"},"snd":{"fr":"q (k profond)","ru":"глубокое к","ce":"кх"},"tip":{"fr":"Une boucle avec deux points. Un « k » très au fond de la gorge.","ru":"Петля с двумя точками. Глубокое «к» в горле.","ce":"Нохчийн «кх» санна!"},"say":"قاف"},{"code":"kaf","g":"ك","gc":"ar","name":{"fr":"Kaf","ru":"Каф","ce":"Каф"},"snd":{"fr":"k","ru":"к","ce":"к"},"tip":{"fr":"Une forme avec un petit trait dedans.","ru":"Форма с маленькой чёрточкой внутри.","ce":"Чохь жима сиз."},"say":"كاف"},{"code":"lam","g":"ل","gc":"ar","name":{"fr":"Lam","ru":"Лям","ce":"Лям"},"snd":{"fr":"l","ru":"л","ce":"л"},"tip":{"fr":"Un grand crochet vers le haut.","ru":"Высокий крючок.","ce":"Лекха кӀег."},"say":"لام"},{"code":"mim","g":"م","gc":"ar","name":{"fr":"Mim","ru":"Мим","ce":"Мим"},"snd":{"fr":"m","ru":"м","ce":"м"},"tip":{"fr":"Une petite boule avec une queue.","ru":"Маленький шарик с хвостиком.","ce":"Жима го, цӀога долуш."},"say":"ميم"},{"code":"nun","g":"ن","gc":"ar","name":{"fr":"Nun","ru":"Нун","ce":"Нун"},"snd":{"fr":"n","ru":"н","ce":"н"},"tip":{"fr":"Un bol avec un point au-dessus.","ru":"Чашечка с точкой сверху.","ce":"Кад, лакхахь тӀадам."},"say":"نون"},{"code":"haa","g":"ه","gc":"ar","name":{"fr":"Ha","ru":"Ха (лёгкое)","ce":"Ха (лёгкое)"},"snd":{"fr":"h (doux)","ru":"лёгкое х","ce":"хӀ"},"tip":{"fr":"Une petite boucle. Un « h » léger, comme un souffle.","ru":"Маленькая петля. Лёгкое придыхание.","ce":"Нохчийн «хӀ» санна."},"say":"هاء"},{"code":"waw","g":"و","gc":"ar","name":{"fr":"Waw","ru":"Вав","ce":"Вав"},"snd":{"fr":"w / ou","ru":"в / у","ce":"в / у"},"tip":{"fr":"Une petite tête avec une queue. Se lit « w » ou « ou ».","ru":"Головка с хвостиком. Читается «в» или «у».","ce":"«В» я «у»."},"say":"واو"},{"code":"ya","g":"ي","gc":"ar","name":{"fr":"Ya","ru":"Йа","ce":"Йа"},"snd":{"fr":"y / i","ru":"й / и","ce":"й / и"},"tip":{"fr":"Deux points en dessous. Se lit « y » ou « i ».","ru":"Две точки снизу. Читается «й» или «и».","ce":"Лахахь ши тӀадам. «Й» я «и»."},"say":"ياء"}],"published":1},{"stage":2,"stage_title":{"fr":"Leçon 2 · Lire","ru":"Урок 2 · Чтение","ce":"2-гӀа урок · Дешар"},"title":{"fr":"Lire 2 lettres : avec ا","ru":"Читаем 2 буквы: с ا","ce":"2 элп: ا-ца"},"quiz":{"n":10,"pass":60,"read":true,"build":true,"s2l":true,"l2n":false,"match":true},"items":[{"code":"r_ba","g":"با","gc":"ar","name":{"fr":"ba","ru":"ба","ce":"ба"},"snd":{"fr":"ba","ru":"ба","ce":"ба"},"tip":{"fr":"","ru":"","ce":""},"parts":["ب","ا"],"say":"با"},{"code":"r_ta","g":"تا","gc":"ar","name":{"fr":"ta","ru":"та","ce":"та"},"snd":{"fr":"ta","ru":"та","ce":"та"},"tip":{"fr":"","ru":"","ce":""},"parts":["ت","ا"],"say":"تا"},{"code":"r_tha","g":"ثا","gc":"ar","name":{"fr":"tha","ru":"са","ce":"са"},"snd":{"fr":"tha","ru":"са","ce":"са"},"tip":{"fr":"","ru":"","ce":""},"parts":["ث","ا"],"say":"ثا"},{"code":"r_sa","g":"سا","gc":"ar","name":{"fr":"sa","ru":"са","ce":"са"},"snd":{"fr":"sa","ru":"са","ce":"са"},"tip":{"fr":"","ru":"","ce":""},"parts":["س","ا"],"say":"سا"},{"code":"r_la","g":"لا","gc":"ar","name":{"fr":"la","ru":"ла","ce":"ла"},"snd":{"fr":"la","ru":"ла","ce":"ла"},"tip":{"fr":"","ru":"","ce":""},"parts":["ل","ا"],"say":"لا"},{"code":"r_ma","g":"ما","gc":"ar","name":{"fr":"ma","ru":"ма","ce":"ма"},"snd":{"fr":"ma","ru":"ма","ce":"ма"},"tip":{"fr":"","ru":"","ce":""},"parts":["م","ا"],"say":"ما"},{"code":"r_na","g":"نا","gc":"ar","name":{"fr":"na","ru":"на","ce":"на"},"snd":{"fr":"na","ru":"на","ce":"на"},"tip":{"fr":"","ru":"","ce":""},"parts":["ن","ا"],"say":"نا"},{"code":"r_ya","g":"يا","gc":"ar","name":{"fr":"ya","ru":"я","ce":"я"},"snd":{"fr":"ya","ru":"я","ce":"я"},"tip":{"fr":"","ru":"","ce":""},"parts":["ي","ا"],"say":"يا"}],"published":1},{"stage":2,"stage_title":{"fr":"Leçon 2 · Lire","ru":"Урок 2 · Чтение","ce":"2-гӀа урок · Дешар"},"title":{"fr":"Lire 2 lettres : avec و et ي","ru":"Читаем 2 буквы: с و и ي","ce":"2 элп: و а, ي а"},"quiz":{"n":10,"pass":60,"read":true,"build":true,"s2l":true,"l2n":false,"match":true},"items":[{"code":"r_bu","g":"بو","gc":"ar","name":{"fr":"bou","ru":"бу","ce":"бу"},"snd":{"fr":"bou","ru":"бу","ce":"бу"},"tip":{"fr":"","ru":"","ce":""},"parts":["ب","و"],"say":"بو"},{"code":"r_bi","g":"بي","gc":"ar","name":{"fr":"bi","ru":"би","ce":"би"},"snd":{"fr":"bi","ru":"би","ce":"би"},"tip":{"fr":"","ru":"","ce":""},"parts":["ب","ي"],"say":"بي"},{"code":"r_tu","g":"تو","gc":"ar","name":{"fr":"tou","ru":"ту","ce":"ту"},"snd":{"fr":"tou","ru":"ту","ce":"ту"},"tip":{"fr":"","ru":"","ce":""},"parts":["ت","و"],"say":"تو"},{"code":"r_ti","g":"تي","gc":"ar","name":{"fr":"ti","ru":"ти","ce":"ти"},"snd":{"fr":"ti","ru":"ти","ce":"ти"},"tip":{"fr":"","ru":"","ce":""},"parts":["ت","ي"],"say":"تي"},{"code":"r_mu","g":"مو","gc":"ar","name":{"fr":"mou","ru":"му","ce":"му"},"snd":{"fr":"mou","ru":"му","ce":"му"},"tip":{"fr":"","ru":"","ce":""},"parts":["م","و"],"say":"مو"},{"code":"r_mi","g":"مي","gc":"ar","name":{"fr":"mi","ru":"ми","ce":"ми"},"snd":{"fr":"mi","ru":"ми","ce":"ми"},"tip":{"fr":"","ru":"","ce":""},"parts":["م","ي"],"say":"مي"},{"code":"r_nu","g":"نو","gc":"ar","name":{"fr":"nou","ru":"ну","ce":"ну"},"snd":{"fr":"nou","ru":"ну","ce":"ну"},"tip":{"fr":"","ru":"","ce":""},"parts":["ن","و"],"say":"نو"},{"code":"r_ni","g":"ني","gc":"ar","name":{"fr":"ni","ru":"ни","ce":"ни"},"snd":{"fr":"ni","ru":"ни","ce":"ни"},"tip":{"fr":"","ru":"","ce":""},"parts":["ن","ي"],"say":"ني"}],"published":1},{"stage":2,"stage_title":{"fr":"Leçon 2 · Lire","ru":"Урок 2 · Чтение","ce":"2-гӀа урок · Дешар"},"title":{"fr":"Lire 3 lettres : premiers mots","ru":"Читаем 3 буквы: первые слова","ce":"3 элп: хьалхара дешнаш"},"quiz":{"n":10,"pass":60,"read":true,"build":true,"s2l":true,"l2n":false,"match":true},"items":[{"code":"w_bab","g":"باب","gc":"ar","name":{"fr":"bâb","ru":"баб","ce":"баб"},"snd":{"fr":"bâb","ru":"баб","ce":"баб"},"tip":{"fr":"« porte »","ru":"«дверь»","ce":"«неӀ»"},"parts":["ب","ا","ب"],"say":"باب"},{"code":"w_nar","g":"نار","gc":"ar","name":{"fr":"nâr","ru":"нар","ce":"нар"},"snd":{"fr":"nâr","ru":"нар","ce":"нар"},"tip":{"fr":"« feu »","ru":"«огонь»","ce":"«цӀе»"},"parts":["ن","ا","ر"],"say":"نار"},{"code":"w_mal","g":"مال","gc":"ar","name":{"fr":"mâl","ru":"маль","ce":"маль"},"snd":{"fr":"mâl","ru":"маль","ce":"маль"},"tip":{"fr":"« argent, biens »","ru":"«имущество»","ce":"«бахам»"},"parts":["م","ا","ل"],"say":"مال"},{"code":"w_dar","g":"دار","gc":"ar","name":{"fr":"dâr","ru":"дар","ce":"дар"},"snd":{"fr":"dâr","ru":"дар","ce":"дар"},"tip":{"fr":"« maison »","ru":"«дом»","ce":"«цӀа»"},"parts":["د","ا","ر"],"say":"دار"},{"code":"w_nur","g":"نور","gc":"ar","name":{"fr":"noûr","ru":"нур","ce":"нур"},"snd":{"fr":"noûr","ru":"нур","ce":"нур"},"tip":{"fr":"« lumière »","ru":"«свет»","ce":"«серло»"},"parts":["ن","و","ر"],"say":"نور"},{"code":"w_din","g":"دين","gc":"ar","name":{"fr":"dîn","ru":"дин","ce":"дин"},"snd":{"fr":"dîn","ru":"дин","ce":"дин"},"tip":{"fr":"« religion »","ru":"«религия»","ce":"«дин»"},"parts":["د","ي","ن"],"say":"دين"},{"code":"w_fil","g":"فيل","gc":"ar","name":{"fr":"fîl","ru":"филь","ce":"филь"},"snd":{"fr":"fîl","ru":"филь","ce":"филь"},"tip":{"fr":"« éléphant »","ru":"«слон»","ce":"«пийл»"},"parts":["ف","ي","ل"],"say":"فيل"},{"code":"w_suq","g":"سوق","gc":"ar","name":{"fr":"soûq","ru":"сук","ce":"сук"},"snd":{"fr":"soûq","ru":"сук","ce":"сук"},"tip":{"fr":"« marché »","ru":"«рынок»","ce":"«базар»"},"parts":["س","و","ق"],"say":"سوق"}],"published":1}]},{"id":"ce","title":{"fr":"Noxchi","ru":"Нохчийн мотт","ce":"Нохчийн мотт"},"lessons":[{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres А à ГӀ","ru":"Буквы А – ГӀ","ce":"А – ГӀ элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_a","g":"А а","gc":"cy","name":{"fr":"А","ru":"А","ce":"А"},"snd":{"fr":"a","ru":"а","ce":"а"},"tip":{"fr":"Comme le « a » français.","ru":"Как русское «а».","ce":"Как русское «а»."}},{"code":"ce_ae","g":"Аь аь","gc":"cy","name":{"fr":"Аь","ru":"Аь","ce":"Аь"},"snd":{"fr":"ä (entre a et è)","ru":"ä (между а и э)","ce":"аь"},"tip":{"fr":"Un « a » ouvert, comme dans l'anglais « cat ».","ru":"Открытое «а», как в английском «cat».","ce":"Открытое «а», как в английском «cat»."}},{"code":"ce_b","g":"Б б","gc":"cy","name":{"fr":"Б","ru":"Б","ce":"Б"},"snd":{"fr":"b","ru":"б","ce":"б"},"tip":{"fr":"Son « b ».","ru":"Звук «б».","ce":"«б» аз."}},{"code":"ce_v","g":"В в","gc":"cy","name":{"fr":"В","ru":"В","ce":"В"},"snd":{"fr":"v","ru":"в","ce":"в"},"tip":{"fr":"Son « v ».","ru":"Звук «в».","ce":"«в» аз."}},{"code":"ce_g","g":"Г г","gc":"cy","name":{"fr":"Г","ru":"Г","ce":"Г"},"snd":{"fr":"g","ru":"г","ce":"г"},"tip":{"fr":"Toujours dur, comme dans « gâteau ».","ru":"Как русское «г».","ce":"Как русское «г»."}},{"code":"ce_gh","g":"ГӀ гӏ","gc":"cy","name":{"fr":"ГӀ","ru":"ГӀ","ce":"ГӀ"},"snd":{"fr":"r de gorge (غ)","ru":"горловое г (غ)","ce":"гӏ"},"tip":{"fr":"Comme le « r » français ou le غ arabe.","ru":"Как французское «r» или арабская غ.","ce":"Как французское «r» или арабская غ."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres Д à Й","ru":"Буквы Д – Й","ce":"Д – Й элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_d","g":"Д д","gc":"cy","name":{"fr":"Д","ru":"Д","ce":"Д"},"snd":{"fr":"d","ru":"д","ce":"д"},"tip":{"fr":"Son « d ».","ru":"Звук «д».","ce":"«д» аз."}},{"code":"ce_e","g":"Е е","gc":"cy","name":{"fr":"Е","ru":"Е","ce":"Е"},"snd":{"fr":"é / yé","ru":"е","ce":"е"},"tip":{"fr":"Se lit « é », ou « yé » en début de mot.","ru":"Как «е» или «э».","ce":"Как «е» или «э»."}},{"code":"ce_zh","g":"Ж ж","gc":"cy","name":{"fr":"Ж","ru":"Ж","ce":"Ж"},"snd":{"fr":"j","ru":"ж","ce":"ж"},"tip":{"fr":"Son « j ».","ru":"Звук «ж».","ce":"«ж» аз."}},{"code":"ce_z","g":"З з","gc":"cy","name":{"fr":"З","ru":"З","ce":"З"},"snd":{"fr":"z","ru":"з","ce":"з"},"tip":{"fr":"Son « z ».","ru":"Звук «з».","ce":"«з» аз."}},{"code":"ce_i","g":"И и","gc":"cy","name":{"fr":"И","ru":"И","ce":"И"},"snd":{"fr":"i","ru":"и","ce":"и"},"tip":{"fr":"Son « i ».","ru":"Звук «и».","ce":"«и» аз."}},{"code":"ce_y","g":"Й й","gc":"cy","name":{"fr":"Й","ru":"Й","ce":"Й"},"snd":{"fr":"y","ru":"й","ce":"й"},"tip":{"fr":"Comme « y » dans « yaourt ».","ru":"Как русское «й».","ce":"Как русское «й»."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres К à М","ru":"Буквы К – М","ce":"К – М элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_k","g":"К к","gc":"cy","name":{"fr":"К","ru":"К","ce":"К"},"snd":{"fr":"k","ru":"к","ce":"к"},"tip":{"fr":"Son « k ».","ru":"Звук «к».","ce":"«к» аз."}},{"code":"ce_kkh","g":"Кх кх","gc":"cy","name":{"fr":"Кх","ru":"Кх","ce":"Кх"},"snd":{"fr":"k profond (ق)","ru":"глубокое к (ق)","ce":"кх"},"tip":{"fr":"Un « k » tout au fond de la gorge, comme le ق arabe.","ru":"Глубокое «к» в горле, как арабская ق.","ce":"Глубокое «к» в горле, как арабская ق."}},{"code":"ce_qh","g":"Къ къ","gc":"cy","name":{"fr":"Къ","ru":"Къ","ce":"Къ"},"snd":{"fr":"q éjectif","ru":"къ (смычное)","ce":"къ"},"tip":{"fr":"Un « k » de gorge avec un petit coup sec.","ru":"Глубокое «к» с резким толчком.","ce":"Глубокое «к» с резким толчком."}},{"code":"ce_kh_","g":"КӀ кӏ","gc":"cy","name":{"fr":"КӀ","ru":"КӀ","ce":"КӀ"},"snd":{"fr":"k sec","ru":"кӀ (смычное)","ce":"кӏ"},"tip":{"fr":"Un « k » très sec, en bloquant l'air.","ru":"Резкое «к» с задержкой воздуха.","ce":"Резкое «к» с задержкой воздуха."}},{"code":"ce_l","g":"Л л","gc":"cy","name":{"fr":"Л","ru":"Л","ce":"Л"},"snd":{"fr":"l","ru":"л","ce":"л"},"tip":{"fr":"Son « l ».","ru":"Звук «л».","ce":"«л» аз."}},{"code":"ce_m","g":"М м","gc":"cy","name":{"fr":"М","ru":"М","ce":"М"},"snd":{"fr":"m","ru":"м","ce":"м"},"tip":{"fr":"Son « m ».","ru":"Звук «м».","ce":"«м» аз."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres Н à Р","ru":"Буквы Н – Р","ce":"Н – Р элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_n","g":"Н н","gc":"cy","name":{"fr":"Н","ru":"Н","ce":"Н"},"snd":{"fr":"n","ru":"н","ce":"н"},"tip":{"fr":"Son « n ».","ru":"Звук «н».","ce":"«н» аз."}},{"code":"ce_o","g":"О о","gc":"cy","name":{"fr":"О","ru":"О","ce":"О"},"snd":{"fr":"o","ru":"о","ce":"о"},"tip":{"fr":"Son « o ».","ru":"Звук «о».","ce":"«о» аз."}},{"code":"ce_oe","g":"Оь оь","gc":"cy","name":{"fr":"Оь","ru":"Оь","ce":"Оь"},"snd":{"fr":"eu (ö)","ru":"ö (как в «Гёте»)","ce":"оь"},"tip":{"fr":"Comme « eu » dans « feu ».","ru":"Как немецкое «ö».","ce":"Как немецкое «ö»."}},{"code":"ce_p","g":"П п","gc":"cy","name":{"fr":"П","ru":"П","ce":"П"},"snd":{"fr":"p","ru":"п","ce":"п"},"tip":{"fr":"Son « p ».","ru":"Звук «п».","ce":"«п» аз."}},{"code":"ce_ph_","g":"ПӀ пӏ","gc":"cy","name":{"fr":"ПӀ","ru":"ПӀ","ce":"ПӀ"},"snd":{"fr":"p sec","ru":"пӀ (смычное)","ce":"пӏ"},"tip":{"fr":"Un « p » très sec, en bloquant l'air.","ru":"Резкое «п» с задержкой воздуха.","ce":"Резкое «п» с задержкой воздуха."}},{"code":"ce_r","g":"Р р","gc":"cy","name":{"fr":"Р","ru":"Р","ce":"Р"},"snd":{"fr":"r roulé","ru":"р","ce":"р"},"tip":{"fr":"Un « r » roulé, comme en russe.","ru":"Как русское «р».","ce":"Как русское «р»."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres С à Ф","ru":"Буквы С – Ф","ce":"С – Ф элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_s","g":"С с","gc":"cy","name":{"fr":"С","ru":"С","ce":"С"},"snd":{"fr":"s","ru":"с","ce":"с"},"tip":{"fr":"Son « s ».","ru":"Звук «с».","ce":"«с» аз."}},{"code":"ce_t","g":"Т т","gc":"cy","name":{"fr":"Т","ru":"Т","ce":"Т"},"snd":{"fr":"t","ru":"т","ce":"т"},"tip":{"fr":"Son « t ».","ru":"Звук «т».","ce":"«т» аз."}},{"code":"ce_th_","g":"ТӀ тӏ","gc":"cy","name":{"fr":"ТӀ","ru":"ТӀ","ce":"ТӀ"},"snd":{"fr":"t sec","ru":"тӀ (смычное)","ce":"тӏ"},"tip":{"fr":"Un « t » très sec, en bloquant l'air.","ru":"Резкое «т» с задержкой воздуха.","ce":"Резкое «т» с задержкой воздуха."}},{"code":"ce_u","g":"У у","gc":"cy","name":{"fr":"У","ru":"У","ce":"У"},"snd":{"fr":"ou","ru":"у","ce":"у"},"tip":{"fr":"Comme « ou » dans « loup ».","ru":"Как русское «у».","ce":"Как русское «у»."}},{"code":"ce_ue","g":"Уь уь","gc":"cy","name":{"fr":"Уь","ru":"Уь","ce":"Уь"},"snd":{"fr":"u (ü)","ru":"ü (как в «Мюнхен»)","ce":"уь"},"tip":{"fr":"Comme le « u » français.","ru":"Как немецкое «ü».","ce":"Как немецкое «ü»."}},{"code":"ce_f","g":"Ф ф","gc":"cy","name":{"fr":"Ф","ru":"Ф","ce":"Ф"},"snd":{"fr":"f","ru":"ф","ce":"ф"},"tip":{"fr":"Son « f ».","ru":"Звук «ф».","ce":"«ф» аз."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres Х à Ч","ru":"Буквы Х – Ч","ce":"Х – Ч элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_kh","g":"Х х","gc":"cy","name":{"fr":"Х","ru":"Х","ce":"Х"},"snd":{"fr":"kh (خ)","ru":"х","ce":"х"},"tip":{"fr":"Comme le خ arabe ou le « х » russe.","ru":"Как русское «х».","ce":"Как русское «х»."}},{"code":"ce_hh","g":"Хь хь","gc":"cy","name":{"fr":"Хь","ru":"Хь","ce":"Хь"},"snd":{"fr":"h fort (ح)","ru":"сильное х (ح)","ce":"хь"},"tip":{"fr":"Un « h » fort soufflé de la gorge, comme le ح arabe.","ru":"Сильное «х» из горла, как арабская ح.","ce":"Сильное «х» из горла, как арабская ح."}},{"code":"ce_h","g":"ХӀ хӏ","gc":"cy","name":{"fr":"ХӀ","ru":"ХӀ","ce":"ХӀ"},"snd":{"fr":"h doux (ه)","ru":"лёгкое х (ه)","ce":"хӏ"},"tip":{"fr":"Un « h » léger, comme le ه arabe.","ru":"Лёгкое придыхание, как арабская ه.","ce":"Лёгкое придыхание, как арабская ه."}},{"code":"ce_ts","g":"Ц ц","gc":"cy","name":{"fr":"Ц","ru":"Ц","ce":"Ц"},"snd":{"fr":"ts","ru":"ц","ce":"ц"},"tip":{"fr":"Son « ts ».","ru":"Звук «ц».","ce":"«ц» аз."}},{"code":"ce_tsh_","g":"ЦӀ цӏ","gc":"cy","name":{"fr":"ЦӀ","ru":"ЦӀ","ce":"ЦӀ"},"snd":{"fr":"ts sec","ru":"цӀ (смычное)","ce":"цӏ"},"tip":{"fr":"Un « ts » très sec.","ru":"Резкое «ц».","ce":"Резкое «ц»."}},{"code":"ce_ch","g":"Ч ч","gc":"cy","name":{"fr":"Ч","ru":"Ч","ce":"Ч"},"snd":{"fr":"tch","ru":"ч","ce":"ч"},"tip":{"fr":"Son « tch ».","ru":"Звук «ч».","ce":"«ч» аз."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres ЧӀ à Ь","ru":"Буквы ЧӀ – Ь","ce":"ЧӀ – Ь элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_chh_","g":"ЧӀ чӏ","gc":"cy","name":{"fr":"ЧӀ","ru":"ЧӀ","ce":"ЧӀ"},"snd":{"fr":"tch sec","ru":"чӀ (смычное)","ce":"чӏ"},"tip":{"fr":"Un « tch » très sec.","ru":"Резкое «ч».","ce":"Резкое «ч»."}},{"code":"ce_sh","g":"Ш ш","gc":"cy","name":{"fr":"Ш","ru":"Ш","ce":"Ш"},"snd":{"fr":"ch","ru":"ш","ce":"ш"},"tip":{"fr":"Comme « ch » dans « chat ».","ru":"Как русское «ш».","ce":"Как русское «ш»."}},{"code":"ce_shch","g":"Щ щ","gc":"cy","name":{"fr":"Щ","ru":"Щ","ce":"Щ"},"snd":{"fr":"chtch","ru":"щ","ce":"щ"},"tip":{"fr":"Surtout dans les mots venus du russe.","ru":"В основном в русских словах.","ce":"В основном в русских словах."}},{"code":"ce_hard","g":"Ъ ъ","gc":"cy","name":{"fr":"Ъ","ru":"Ъ","ce":"Ъ"},"snd":{"fr":"coup de gorge (ء)","ru":"твёрдый знак (ء)","ce":"ъ"},"tip":{"fr":"Une petite pause dans la gorge.","ru":"Короткая остановка в горле.","ce":"Короткая остановка в горле."}},{"code":"ce_yy","g":"Ы ы","gc":"cy","name":{"fr":"Ы","ru":"Ы","ce":"Ы"},"snd":{"fr":"y (russe)","ru":"ы","ce":"ы"},"tip":{"fr":"Surtout dans les mots venus du russe.","ru":"В основном в русских словах.","ce":"В основном в русских словах."}},{"code":"ce_soft","g":"Ь ь","gc":"cy","name":{"fr":"Ь","ru":"Ь","ce":"Ь"},"snd":{"fr":"signe mou","ru":"мягкий знак","ce":"ь"},"tip":{"fr":"Ne se prononce pas seul : il change la lettre d'avant.","ru":"Не читается отдельно.","ce":"Не читается отдельно."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Lettres Э à Ӏ","ru":"Буквы Э – Ӏ","ce":"Э – Ӏ элпаш"},"quiz":{"n":10,"pass":60,"order":true,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_eh","g":"Э э","gc":"cy","name":{"fr":"Э","ru":"Э","ce":"Э"},"snd":{"fr":"è","ru":"э","ce":"э"},"tip":{"fr":"Comme « è » dans « père ».","ru":"Как русское «э».","ce":"Как русское «э»."}},{"code":"ce_yu","g":"Ю ю","gc":"cy","name":{"fr":"Ю","ru":"Ю","ce":"Ю"},"snd":{"fr":"you","ru":"ю","ce":"ю"},"tip":{"fr":"Son « you ».","ru":"Звук «ю».","ce":"«ю» аз."}},{"code":"ce_yue","g":"Юь юь","gc":"cy","name":{"fr":"Юь","ru":"Юь","ce":"Юь"},"snd":{"fr":"yu (ü)","ru":"юь","ce":"юь"},"tip":{"fr":"Un « y » suivi d'un « u » français.","ru":"«й» + «ü».","ce":"«й» + «ü»."}},{"code":"ce_ya","g":"Я я","gc":"cy","name":{"fr":"Я","ru":"Я","ce":"Я"},"snd":{"fr":"ya","ru":"я","ce":"я"},"tip":{"fr":"Son « ya ».","ru":"Звук «я».","ce":"«я» аз."}},{"code":"ce_yae","g":"Яь яь","gc":"cy","name":{"fr":"Яь","ru":"Яь","ce":"Яь"},"snd":{"fr":"yä","ru":"яь","ce":"яь"},"tip":{"fr":"Un « y » suivi d'un « a » ouvert.","ru":"«й» + открытое «а».","ce":"«й» + открытое «а»."}},{"code":"ce_palochka","g":"Ӏ","gc":"cy","name":{"fr":"Ӏ","ru":"Ӏ","ce":"Ӏ"},"snd":{"fr":"gorge serrée (ع)","ru":"гортанный (ع)","ce":"ӏ"},"tip":{"fr":"Un bâton : on serre le fond de la gorge, comme le ع arabe.","ru":"Палочка: гортанный звук, как арабская ع.","ce":"Палочка: гортанный звук, как арабская ع."}}],"published":1},{"stage":1,"stage_title":{"fr":"Leçon 1 · L'alphabet","ru":"Урок 1 · Алфавит","ce":"1-гӀа урок · Абат"},"title":{"fr":"Tout l'alphabet, mélangé","ru":"Весь алфавит вперемешку","ce":"Массо абат, эдеш"},"quiz":{"n":12,"pass":70,"intro":false,"order":false,"next":true,"s2l":true,"l2n":true,"match":true},"items":[{"code":"ce_a","g":"А а","gc":"cy","name":{"fr":"А","ru":"А","ce":"А"},"snd":{"fr":"a","ru":"а","ce":"а"},"tip":{"fr":"Comme le « a » français.","ru":"Как русское «а».","ce":"Как русское «а»."}},{"code":"ce_ae","g":"Аь аь","gc":"cy","name":{"fr":"Аь","ru":"Аь","ce":"Аь"},"snd":{"fr":"ä (entre a et è)","ru":"ä (между а и э)","ce":"аь"},"tip":{"fr":"Un « a » ouvert, comme dans l'anglais « cat ».","ru":"Открытое «а», как в английском «cat».","ce":"Открытое «а», как в английском «cat»."}},{"code":"ce_b","g":"Б б","gc":"cy","name":{"fr":"Б","ru":"Б","ce":"Б"},"snd":{"fr":"b","ru":"б","ce":"б"},"tip":{"fr":"Son « b ».","ru":"Звук «б».","ce":"«б» аз."}},{"code":"ce_v","g":"В в","gc":"cy","name":{"fr":"В","ru":"В","ce":"В"},"snd":{"fr":"v","ru":"в","ce":"в"},"tip":{"fr":"Son « v ».","ru":"Звук «в».","ce":"«в» аз."}},{"code":"ce_g","g":"Г г","gc":"cy","name":{"fr":"Г","ru":"Г","ce":"Г"},"snd":{"fr":"g","ru":"г","ce":"г"},"tip":{"fr":"Toujours dur, comme dans « gâteau ».","ru":"Как русское «г».","ce":"Как русское «г»."}},{"code":"ce_gh","g":"ГӀ гӏ","gc":"cy","name":{"fr":"ГӀ","ru":"ГӀ","ce":"ГӀ"},"snd":{"fr":"r de gorge (غ)","ru":"горловое г (غ)","ce":"гӏ"},"tip":{"fr":"Comme le « r » français ou le غ arabe.","ru":"Как французское «r» или арабская غ.","ce":"Как французское «r» или арабская غ."}},{"code":"ce_d","g":"Д д","gc":"cy","name":{"fr":"Д","ru":"Д","ce":"Д"},"snd":{"fr":"d","ru":"д","ce":"д"},"tip":{"fr":"Son « d ».","ru":"Звук «д».","ce":"«д» аз."}},{"code":"ce_e","g":"Е е","gc":"cy","name":{"fr":"Е","ru":"Е","ce":"Е"},"snd":{"fr":"é / yé","ru":"е","ce":"е"},"tip":{"fr":"Se lit « é », ou « yé » en début de mot.","ru":"Как «е» или «э».","ce":"Как «е» или «э»."}},{"code":"ce_zh","g":"Ж ж","gc":"cy","name":{"fr":"Ж","ru":"Ж","ce":"Ж"},"snd":{"fr":"j","ru":"ж","ce":"ж"},"tip":{"fr":"Son « j ».","ru":"Звук «ж».","ce":"«ж» аз."}},{"code":"ce_z","g":"З з","gc":"cy","name":{"fr":"З","ru":"З","ce":"З"},"snd":{"fr":"z","ru":"з","ce":"з"},"tip":{"fr":"Son « z ».","ru":"Звук «з».","ce":"«з» аз."}},{"code":"ce_i","g":"И и","gc":"cy","name":{"fr":"И","ru":"И","ce":"И"},"snd":{"fr":"i","ru":"и","ce":"и"},"tip":{"fr":"Son « i ».","ru":"Звук «и».","ce":"«и» аз."}},{"code":"ce_y","g":"Й й","gc":"cy","name":{"fr":"Й","ru":"Й","ce":"Й"},"snd":{"fr":"y","ru":"й","ce":"й"},"tip":{"fr":"Comme « y » dans « yaourt ».","ru":"Как русское «й».","ce":"Как русское «й»."}},{"code":"ce_k","g":"К к","gc":"cy","name":{"fr":"К","ru":"К","ce":"К"},"snd":{"fr":"k","ru":"к","ce":"к"},"tip":{"fr":"Son « k ».","ru":"Звук «к».","ce":"«к» аз."}},{"code":"ce_kkh","g":"Кх кх","gc":"cy","name":{"fr":"Кх","ru":"Кх","ce":"Кх"},"snd":{"fr":"k profond (ق)","ru":"глубокое к (ق)","ce":"кх"},"tip":{"fr":"Un « k » tout au fond de la gorge, comme le ق arabe.","ru":"Глубокое «к» в горле, как арабская ق.","ce":"Глубокое «к» в горле, как арабская ق."}},{"code":"ce_qh","g":"Къ къ","gc":"cy","name":{"fr":"Къ","ru":"Къ","ce":"Къ"},"snd":{"fr":"q éjectif","ru":"къ (смычное)","ce":"къ"},"tip":{"fr":"Un « k » de gorge avec un petit coup sec.","ru":"Глубокое «к» с резким толчком.","ce":"Глубокое «к» с резким толчком."}},{"code":"ce_kh_","g":"КӀ кӏ","gc":"cy","name":{"fr":"КӀ","ru":"КӀ","ce":"КӀ"},"snd":{"fr":"k sec","ru":"кӀ (смычное)","ce":"кӏ"},"tip":{"fr":"Un « k » très sec, en bloquant l'air.","ru":"Резкое «к» с задержкой воздуха.","ce":"Резкое «к» с задержкой воздуха."}},{"code":"ce_l","g":"Л л","gc":"cy","name":{"fr":"Л","ru":"Л","ce":"Л"},"snd":{"fr":"l","ru":"л","ce":"л"},"tip":{"fr":"Son « l ».","ru":"Звук «л».","ce":"«л» аз."}},{"code":"ce_m","g":"М м","gc":"cy","name":{"fr":"М","ru":"М","ce":"М"},"snd":{"fr":"m","ru":"м","ce":"м"},"tip":{"fr":"Son « m ».","ru":"Звук «м».","ce":"«м» аз."}},{"code":"ce_n","g":"Н н","gc":"cy","name":{"fr":"Н","ru":"Н","ce":"Н"},"snd":{"fr":"n","ru":"н","ce":"н"},"tip":{"fr":"Son « n ».","ru":"Звук «н».","ce":"«н» аз."}},{"code":"ce_o","g":"О о","gc":"cy","name":{"fr":"О","ru":"О","ce":"О"},"snd":{"fr":"o","ru":"о","ce":"о"},"tip":{"fr":"Son « o ».","ru":"Звук «о».","ce":"«о» аз."}},{"code":"ce_oe","g":"Оь оь","gc":"cy","name":{"fr":"Оь","ru":"Оь","ce":"Оь"},"snd":{"fr":"eu (ö)","ru":"ö (как в «Гёте»)","ce":"оь"},"tip":{"fr":"Comme « eu » dans « feu ».","ru":"Как немецкое «ö».","ce":"Как немецкое «ö»."}},{"code":"ce_p","g":"П п","gc":"cy","name":{"fr":"П","ru":"П","ce":"П"},"snd":{"fr":"p","ru":"п","ce":"п"},"tip":{"fr":"Son « p ».","ru":"Звук «п».","ce":"«п» аз."}},{"code":"ce_ph_","g":"ПӀ пӏ","gc":"cy","name":{"fr":"ПӀ","ru":"ПӀ","ce":"ПӀ"},"snd":{"fr":"p sec","ru":"пӀ (смычное)","ce":"пӏ"},"tip":{"fr":"Un « p » très sec, en bloquant l'air.","ru":"Резкое «п» с задержкой воздуха.","ce":"Резкое «п» с задержкой воздуха."}},{"code":"ce_r","g":"Р р","gc":"cy","name":{"fr":"Р","ru":"Р","ce":"Р"},"snd":{"fr":"r roulé","ru":"р","ce":"р"},"tip":{"fr":"Un « r » roulé, comme en russe.","ru":"Как русское «р».","ce":"Как русское «р»."}},{"code":"ce_s","g":"С с","gc":"cy","name":{"fr":"С","ru":"С","ce":"С"},"snd":{"fr":"s","ru":"с","ce":"с"},"tip":{"fr":"Son « s ».","ru":"Звук «с».","ce":"«с» аз."}},{"code":"ce_t","g":"Т т","gc":"cy","name":{"fr":"Т","ru":"Т","ce":"Т"},"snd":{"fr":"t","ru":"т","ce":"т"},"tip":{"fr":"Son « t ».","ru":"Звук «т».","ce":"«т» аз."}},{"code":"ce_th_","g":"ТӀ тӏ","gc":"cy","name":{"fr":"ТӀ","ru":"ТӀ","ce":"ТӀ"},"snd":{"fr":"t sec","ru":"тӀ (смычное)","ce":"тӏ"},"tip":{"fr":"Un « t » très sec, en bloquant l'air.","ru":"Резкое «т» с задержкой воздуха.","ce":"Резкое «т» с задержкой воздуха."}},{"code":"ce_u","g":"У у","gc":"cy","name":{"fr":"У","ru":"У","ce":"У"},"snd":{"fr":"ou","ru":"у","ce":"у"},"tip":{"fr":"Comme « ou » dans « loup ».","ru":"Как русское «у».","ce":"Как русское «у»."}},{"code":"ce_ue","g":"Уь уь","gc":"cy","name":{"fr":"Уь","ru":"Уь","ce":"Уь"},"snd":{"fr":"u (ü)","ru":"ü (как в «Мюнхен»)","ce":"уь"},"tip":{"fr":"Comme le « u » français.","ru":"Как немецкое «ü».","ce":"Как немецкое «ü»."}},{"code":"ce_f","g":"Ф ф","gc":"cy","name":{"fr":"Ф","ru":"Ф","ce":"Ф"},"snd":{"fr":"f","ru":"ф","ce":"ф"},"tip":{"fr":"Son « f ».","ru":"Звук «ф».","ce":"«ф» аз."}},{"code":"ce_kh","g":"Х х","gc":"cy","name":{"fr":"Х","ru":"Х","ce":"Х"},"snd":{"fr":"kh (خ)","ru":"х","ce":"х"},"tip":{"fr":"Comme le خ arabe ou le « х » russe.","ru":"Как русское «х».","ce":"Как русское «х»."}},{"code":"ce_hh","g":"Хь хь","gc":"cy","name":{"fr":"Хь","ru":"Хь","ce":"Хь"},"snd":{"fr":"h fort (ح)","ru":"сильное х (ح)","ce":"хь"},"tip":{"fr":"Un « h » fort soufflé de la gorge, comme le ح arabe.","ru":"Сильное «х» из горла, как арабская ح.","ce":"Сильное «х» из горла, как арабская ح."}},{"code":"ce_h","g":"ХӀ хӏ","gc":"cy","name":{"fr":"ХӀ","ru":"ХӀ","ce":"ХӀ"},"snd":{"fr":"h doux (ه)","ru":"лёгкое х (ه)","ce":"хӏ"},"tip":{"fr":"Un « h » léger, comme le ه arabe.","ru":"Лёгкое придыхание, как арабская ه.","ce":"Лёгкое придыхание, как арабская ه."}},{"code":"ce_ts","g":"Ц ц","gc":"cy","name":{"fr":"Ц","ru":"Ц","ce":"Ц"},"snd":{"fr":"ts","ru":"ц","ce":"ц"},"tip":{"fr":"Son « ts ».","ru":"Звук «ц».","ce":"«ц» аз."}},{"code":"ce_tsh_","g":"ЦӀ цӏ","gc":"cy","name":{"fr":"ЦӀ","ru":"ЦӀ","ce":"ЦӀ"},"snd":{"fr":"ts sec","ru":"цӀ (смычное)","ce":"цӏ"},"tip":{"fr":"Un « ts » très sec.","ru":"Резкое «ц».","ce":"Резкое «ц»."}},{"code":"ce_ch","g":"Ч ч","gc":"cy","name":{"fr":"Ч","ru":"Ч","ce":"Ч"},"snd":{"fr":"tch","ru":"ч","ce":"ч"},"tip":{"fr":"Son « tch ».","ru":"Звук «ч».","ce":"«ч» аз."}},{"code":"ce_chh_","g":"ЧӀ чӏ","gc":"cy","name":{"fr":"ЧӀ","ru":"ЧӀ","ce":"ЧӀ"},"snd":{"fr":"tch sec","ru":"чӀ (смычное)","ce":"чӏ"},"tip":{"fr":"Un « tch » très sec.","ru":"Резкое «ч».","ce":"Резкое «ч»."}},{"code":"ce_sh","g":"Ш ш","gc":"cy","name":{"fr":"Ш","ru":"Ш","ce":"Ш"},"snd":{"fr":"ch","ru":"ш","ce":"ш"},"tip":{"fr":"Comme « ch » dans « chat ».","ru":"Как русское «ш».","ce":"Как русское «ш»."}},{"code":"ce_shch","g":"Щ щ","gc":"cy","name":{"fr":"Щ","ru":"Щ","ce":"Щ"},"snd":{"fr":"chtch","ru":"щ","ce":"щ"},"tip":{"fr":"Surtout dans les mots venus du russe.","ru":"В основном в русских словах.","ce":"В основном в русских словах."}},{"code":"ce_hard","g":"Ъ ъ","gc":"cy","name":{"fr":"Ъ","ru":"Ъ","ce":"Ъ"},"snd":{"fr":"coup de gorge (ء)","ru":"твёрдый знак (ء)","ce":"ъ"},"tip":{"fr":"Une petite pause dans la gorge.","ru":"Короткая остановка в горле.","ce":"Короткая остановка в горле."}},{"code":"ce_yy","g":"Ы ы","gc":"cy","name":{"fr":"Ы","ru":"Ы","ce":"Ы"},"snd":{"fr":"y (russe)","ru":"ы","ce":"ы"},"tip":{"fr":"Surtout dans les mots venus du russe.","ru":"В основном в русских словах.","ce":"В основном в русских словах."}},{"code":"ce_soft","g":"Ь ь","gc":"cy","name":{"fr":"Ь","ru":"Ь","ce":"Ь"},"snd":{"fr":"signe mou","ru":"мягкий знак","ce":"ь"},"tip":{"fr":"Ne se prononce pas seul : il change la lettre d'avant.","ru":"Не читается отдельно.","ce":"Не читается отдельно."}},{"code":"ce_eh","g":"Э э","gc":"cy","name":{"fr":"Э","ru":"Э","ce":"Э"},"snd":{"fr":"è","ru":"э","ce":"э"},"tip":{"fr":"Comme « è » dans « père ».","ru":"Как русское «э».","ce":"Как русское «э»."}},{"code":"ce_yu","g":"Ю ю","gc":"cy","name":{"fr":"Ю","ru":"Ю","ce":"Ю"},"snd":{"fr":"you","ru":"ю","ce":"ю"},"tip":{"fr":"Son « you ».","ru":"Звук «ю».","ce":"«ю» аз."}},{"code":"ce_yue","g":"Юь юь","gc":"cy","name":{"fr":"Юь","ru":"Юь","ce":"Юь"},"snd":{"fr":"yu (ü)","ru":"юь","ce":"юь"},"tip":{"fr":"Un « y » suivi d'un « u » français.","ru":"«й» + «ü».","ce":"«й» + «ü»."}},{"code":"ce_ya","g":"Я я","gc":"cy","name":{"fr":"Я","ru":"Я","ce":"Я"},"snd":{"fr":"ya","ru":"я","ce":"я"},"tip":{"fr":"Son « ya ».","ru":"Звук «я».","ce":"«я» аз."}},{"code":"ce_yae","g":"Яь яь","gc":"cy","name":{"fr":"Яь","ru":"Яь","ce":"Яь"},"snd":{"fr":"yä","ru":"яь","ce":"яь"},"tip":{"fr":"Un « y » suivi d'un « a » ouvert.","ru":"«й» + открытое «а».","ce":"«й» + открытое «а»."}},{"code":"ce_palochka","g":"Ӏ","gc":"cy","name":{"fr":"Ӏ","ru":"Ӏ","ce":"Ӏ"},"snd":{"fr":"gorge serrée (ع)","ru":"гортанный (ع)","ce":"ӏ"},"tip":{"fr":"Un bâton : on serre le fond de la gorge, comme le ع arabe.","ru":"Палочка: гортанный звук, как арабская ع.","ce":"Палочка: гортанный звук, как арабская ع."}}],"published":1},{"stage":2,"stage_title":{"fr":"Leçon 2 · Lire","ru":"Урок 2 · Чтение","ce":"2-гӀа урок · Дешар"},"title":{"fr":"Lire 2 lettres","ru":"Читаем 2 буквы","ce":"2 элп деша"},"quiz":{"n":10,"pass":60,"read":true,"build":true,"s2l":true,"l2n":false,"match":true},"items":[{"code":"c_ma","g":"ма","gc":"cy","name":{"fr":"ma","ru":"ма","ce":"ма"},"snd":{"fr":"ma","ru":"ма","ce":"ма"},"tip":{"fr":"","ru":"","ce":""},"parts":["м","а"]},{"code":"c_na","g":"на","gc":"cy","name":{"fr":"na","ru":"на","ce":"на"},"snd":{"fr":"na","ru":"на","ce":"на"},"tip":{"fr":"","ru":"","ce":""},"parts":["н","а"]},{"code":"c_da","g":"да","gc":"cy","name":{"fr":"da","ru":"да","ce":"да"},"snd":{"fr":"da","ru":"да","ce":"да"},"tip":{"fr":"« papa »","ru":"«папа»","ce":"«да»"},"parts":["д","а"]},{"code":"c_ba","g":"ба","gc":"cy","name":{"fr":"ba","ru":"ба","ce":"ба"},"snd":{"fr":"ba","ru":"ба","ce":"ба"},"tip":{"fr":"","ru":"","ce":""},"parts":["б","а"]},{"code":"c_la","g":"ла","gc":"cy","name":{"fr":"la","ru":"ла","ce":"ла"},"snd":{"fr":"la","ru":"ла","ce":"ла"},"tip":{"fr":"","ru":"","ce":""},"parts":["л","а"]},{"code":"c_hi","g":"хи","gc":"cy","name":{"fr":"khi","ru":"хи","ce":"хи"},"snd":{"fr":"khi","ru":"хи","ce":"хи"},"tip":{"fr":"« eau »","ru":"«вода»","ce":"«хи»"},"parts":["х","и"]}],"published":1},{"stage":2,"stage_title":{"fr":"Leçon 2 · Lire","ru":"Урок 2 · Чтение","ce":"2-гӀа урок · Дешар"},"title":{"fr":"Lire 3 lettres : premiers mots","ru":"Читаем 3 буквы: первые слова","ce":"3 элп: хьалхара дешнаш"},"quiz":{"n":10,"pass":60,"read":true,"build":true,"s2l":true,"l2n":false,"match":true},"items":[{"code":"c_ber","g":"бер","gc":"cy","name":{"fr":"ber","ru":"бер","ce":"бер"},"snd":{"fr":"ber","ru":"бер","ce":"бер"},"tip":{"fr":"« enfant »","ru":"«ребёнок»","ce":"«бер»"},"parts":["б","е","р"]},{"code":"c_dog","g":"дог","gc":"cy","name":{"fr":"dog","ru":"дог","ce":"дог"},"snd":{"fr":"dog","ru":"дог","ce":"дог"},"tip":{"fr":"« cœur »","ru":"«сердце»","ce":"«дог»"},"parts":["д","о","г"]},{"code":"c_kor","g":"кор","gc":"cy","name":{"fr":"kor","ru":"кор","ce":"кор"},"snd":{"fr":"kor","ru":"кор","ce":"кор"},"tip":{"fr":"« fenêtre »","ru":"«окно»","ce":"«кор»"},"parts":["к","о","р"]},{"code":"c_bos","g":"бос","gc":"cy","name":{"fr":"bos","ru":"бос","ce":"бос"},"snd":{"fr":"bos","ru":"бос","ce":"бос"},"tip":{"fr":"« couleur »","ru":"«цвет»","ce":"«бос»"},"parts":["б","о","с"]},{"code":"c_mokh","g":"мох","gc":"cy","name":{"fr":"mokh","ru":"мох","ce":"мох"},"snd":{"fr":"mokh","ru":"мох","ce":"мох"},"tip":{"fr":"« vent »","ru":"«ветер»","ce":"«мох»"},"parts":["м","о","х"]}],"published":1},{"stage":3,"stage_title":{"fr":"Leçon 3 · Premiers mots","ru":"Урок 3 · Первые слова","ce":"3-гӀа урок · Хьалхара дешнаш"},"title":{"fr":"Compter de 1 à 5","ru":"Счёт от 1 до 5","ce":"1-нера 5-ге кхаччалц"},"quiz":{"n":10,"pass":60},"items":[{"code":"n1","g":"цхьаъ","gc":"cy","name":{"fr":"1","ru":"1","ce":"1"},"tip":{"fr":"« un »","ru":"«один»","ce":"1"},"sub":"🍎"},{"code":"n2","g":"шиъ","gc":"cy","name":{"fr":"2","ru":"2","ce":"2"},"tip":{"fr":"« deux »","ru":"«два»","ce":"2"},"sub":"🍎🍎"},{"code":"n3","g":"кхоъ","gc":"cy","name":{"fr":"3","ru":"3","ce":"3"},"tip":{"fr":"« trois »","ru":"«три»","ce":"3"},"sub":"🍎🍎🍎"},{"code":"n4","g":"диъ","gc":"cy","name":{"fr":"4","ru":"4","ce":"4"},"tip":{"fr":"« quatre »","ru":"«четыре»","ce":"4"},"sub":"🍎🍎🍎🍎"},{"code":"n5","g":"пхиъ","gc":"cy","name":{"fr":"5","ru":"5","ce":"5"},"tip":{"fr":"« cinq »","ru":"«пять»","ce":"5"},"sub":"🍎🍎🍎🍎🍎"}],"published":1},{"stage":3,"stage_title":{"fr":"Leçon 3 · Premiers mots","ru":"Урок 3 · Первые слова","ce":"3-гӀа урок · Хьалхара дешнаш"},"title":{"fr":"La famille","ru":"Семья","ce":"Доьзал"},"quiz":{"n":10,"pass":60},"items":[{"code":"nana","g":"нана","gc":"cy","name":{"fr":"maman","ru":"мама","ce":"нана"},"tip":{"fr":"Нана veut dire « maman ».","ru":"Нана значит «мама».","ce":"Нана"},"sub":"👩"},{"code":"da","g":"да","gc":"cy","name":{"fr":"papa","ru":"папа","ce":"да"},"tip":{"fr":"Да veut dire « papa ».","ru":"Да значит «папа».","ce":"Да"},"sub":"👨"},{"code":"vasha","g":"ваша","gc":"cy","name":{"fr":"frère","ru":"брат","ce":"ваша"},"tip":{"fr":"Ваша veut dire « frère ».","ru":"Ваша значит «брат».","ce":"Ваша"},"sub":"👦"},{"code":"yisha","g":"йиша","gc":"cy","name":{"fr":"sœur","ru":"сестра","ce":"йиша"},"tip":{"fr":"Йиша veut dire « sœur ».","ru":"Йиша значит «сестра».","ce":"Йиша"},"sub":"👧"}],"published":1}]},{"id":"ma","title":{"fr":"Maths","ru":"Математика","ce":"Математика"},"lessons":[{"title":{"fr":"Les nombres de 0 à 10","ru":"Числа от 0 до 10","ce":"0-ра 10-ге кхаччалц терахьаш"},"quiz":{"n":10,"pass":60,"gen":"n10","level":5,"match":true},"items":[{"code":"ma_n3","g":"3","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"Compte avec ton doigt : 1, 2, 3. Il y a 3 pommes.","ru":"Считай пальцем: 1, 2, 3. Здесь 3 яблока.","ce":"ПӀелгаца лара: 1, 2, 3. Кхузахь 3 Ӏежа ю."},"sub":"🍎🍎🍎"},{"code":"ma_n7","g":"7","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"5 et encore 2, ça fait 7. Le 7 vient après le 6.","ru":"5 и ещё 2 — это 7. Число 7 идёт после 6.","ce":"5 и ещё 2 — это 7. Число 7 идёт после 6."},"sub":"🍎🍎🍎🍎🍎 🍎🍎"}],"published":1},{"title":{"fr":"Additions de 0 à 9","ru":"Сложение от 0 до 9","ce":"ТӀетохар 0-ра 9-ге"},"quiz":{"n":10,"pass":60,"gen":"add9","level":6,"match":true},"items":[{"code":"ma_a1","g":"4 + 3 = 7","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"Additionner, c'est mettre ensemble : 4 et encore 3, ça fait 7.","ru":"Складывать — значит соединять: 4 и ещё 3 будет 7.","ce":"Складывать — значит соединять: 4 и ещё 3 будет 7."},"sub":"●●●● + ●●●"}],"published":1},{"title":{"fr":"Soustractions jusqu'à 10","ru":"Вычитание до 10","ce":"10-ге кхаччалц тӀерадаккхар"},"quiz":{"n":10,"pass":60,"gen":"sub10","level":6,"match":true},"items":[{"code":"ma_s1","g":"7 − 2 = 5","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"Soustraire, c'est enlever : j'ai 7 billes, j'en donne 2, il m'en reste 5.","ru":"Вычитать — значит убирать: было 7 шариков, отдал 2, осталось 5.","ce":"Вычитать — значит убирать: было 7 шариков, отдал 2, осталось 5."},"sub":"●●●●●○○"}],"published":1},{"title":{"fr":"Les nombres jusqu'à 100","ru":"Числа до 100","ce":"100-ге кхаччалц терахьаш"},"quiz":{"n":10,"pass":60,"gen":"n100","level":7,"match":true},"items":[{"code":"ma_t1","g":"43 = 40 + 3","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"43, c'est 4 dizaines et 3 unités.","ru":"43 — это 4 десятка и 3 единицы.","ce":"43 — это 4 десятка и 3 единицы."},"sub":""}],"published":1},{"title":{"fr":"Additions et soustractions jusqu'à 100","ru":"Сложение и вычитание до 100","ce":"100-ге кхаччалц тӀетохар, тӀерадаккхар"},"quiz":{"n":10,"pass":60,"gen":"as100","level":8,"match":true},"items":[{"code":"ma_b1","g":"27 + 15 = 42","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"D'abord les dizaines : 20 + 10 = 30. Puis les unités : 7 + 5 = 12. Enfin 30 + 12 = 42.","ru":"Сначала десятки: 20 + 10 = 30. Потом единицы: 7 + 5 = 12. Итого 30 + 12 = 42.","ce":"Сначала десятки: 20 + 10 = 30. Потом единицы: 7 + 5 = 12. Итого 30 + 12 = 42."},"sub":""}],"published":1},{"title":{"fr":"Tables de multiplication","ru":"Таблица умножения","ce":"Эцаран таблица"},"quiz":{"n":10,"pass":60,"gen":"mul","level":9,"match":true},"items":[{"code":"ma_m1","g":"3 × 4 = 12","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"3 × 4, c'est 3 fois le nombre 4 : 4 + 4 + 4 = 12.","ru":"3 × 4 — это 3 раза по 4: 4 + 4 + 4 = 12.","ce":"3 × 4 — это 3 раза по 4: 4 + 4 + 4 = 12."},"sub":"●●●● ●●●● ●●●●"}],"published":1},{"title":{"fr":"Divisions","ru":"Деление","ce":"Декъар"},"quiz":{"n":10,"pass":60,"gen":"div","level":10,"match":true},"items":[{"code":"ma_d1","g":"12 ÷ 3 = 4","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"On partage 12 bonbons entre 3 amis : chacun en reçoit 4.","ru":"Делим 12 конфет на 3 друзей: каждому по 4.","ce":"Делим 12 конфет на 3 друзей: каждому по 4."},"sub":""}],"published":1},{"title":{"fr":"Fractions","ru":"Дроби","ce":"Дробаш"},"quiz":{"n":10,"pass":60,"gen":"frac","level":10,"match":true},"items":[{"code":"ma_f1","g":"1/2 × 8 = 4","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"La moitié (1/2) de 8, c'est 4. Le quart (1/4) de 8, c'est 2.","ru":"Половина (1/2) от 8 — это 4. Четверть (1/4) от 8 — это 2.","ce":"Половина (1/2) от 8 — это 4. Четверть (1/4) от 8 — это 2."},"sub":""}],"published":1},{"title":{"fr":"Nombres à virgule","ru":"Десятичные дроби","ce":"Десятичный дробаш"},"quiz":{"n":10,"pass":60,"gen":"dec","level":11,"match":true},"items":[{"code":"ma_c1","g":"0,5 + 0,25 = 0,75","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"On aligne les virgules : 0,50 + 0,25 = 0,75.","ru":"Выравниваем запятые: 0,50 + 0,25 = 0,75.","ce":"Выравниваем запятые: 0,50 + 0,25 = 0,75."},"sub":""}],"published":1},{"title":{"fr":"Nombres négatifs","ru":"Отрицательные числа","ce":"Отрицательни терахьаш"},"quiz":{"n":10,"pass":60,"gen":"neg","level":12,"match":true},"items":[{"code":"ma_g1","g":"−3 + 5 = 2","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"Sur une ligne de nombres, pars de −3 et avance de 5 pas : tu arrives à 2.","ru":"На числовой прямой: от −3 шагни на 5 вправо — получится 2.","ce":"На числовой прямой: от −3 шагни на 5 вправо — получится 2."},"sub":""}],"published":1},{"title":{"fr":"Priorités de calcul","ru":"Порядок действий","ce":"Хьесапан рогӀалла"},"quiz":{"n":10,"pass":60,"gen":"prio","level":12,"match":true},"items":[{"code":"ma_p1","g":"2 + 3 × 4 = 14","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"On fait d'abord × et ÷, ensuite + et −. Les parenthèses passent avant tout.","ru":"Сначала × и ÷, потом + и −. Скобки — самые первые.","ce":"Сначала × и ÷, потом + и −. Скобки — самые первые."},"sub":""}],"published":1},{"title":{"fr":"Équations","ru":"Уравнения","ce":"Уравнениш"},"quiz":{"n":10,"pass":60,"gen":"eq","level":13,"match":true},"items":[{"code":"ma_e1","g":"x + 5 = 12","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"Quel nombre plus 5 fait 12 ? On enlève 5 des deux côtés : x = 12 − 5 = 7.","ru":"Какое число плюс 5 даёт 12? Вычитаем 5 из обеих частей: x = 12 − 5 = 7.","ce":"Какое число плюс 5 даёт 12? Вычитаем 5 из обеих частей: x = 12 − 5 = 7."},"sub":"x = 7"}],"published":1},{"title":{"fr":"Puissances et racines","ru":"Степени и корни","ce":"Степенаш а, орамаш а"},"quiz":{"n":10,"pass":60,"gen":"pow","level":14,"match":true},"items":[{"code":"ma_w1","g":"5² = 25","gc":"num","name":{"fr":"Exemple","ru":"Пример","ce":"Масал"},"tip":{"fr":"5² (au carré), c'est 5 × 5 = 25. La racine carrée de 25 est 5.","ru":"5² (в квадрате) — это 5 × 5 = 25. Квадратный корень из 25 равен 5.","ce":"5² (в квадрате) — это 5 × 5 = 25. Квадратный корень из 25 равен 5."},"sub":"√25 = 5"}],"published":1}]}]};
+const LOCAL=LOCAL_CONTENT.subjects.map(s=>({id:s.id,title:s.title,lessons:s.lessons.map(l=>Object.assign({},l,{items:l.items.map(x=>Object.assign({},x,{id:x.code}))}))}));
+const LOOK={ar:{g:'ا',gc:'ar',tts:'ar-SA'},ce:{g:'Хь',gc:''},ma:{g:'1+2',gc:''}};
+let SUBJ=LOCAL,SETTINGS={};
 // ================= MOTEUR DE QUIZ =================
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const P=(k,x)=>({fr:T.fr[k].replace('{x}',x?x.fr:''),ru:T.ru[k].replace('{x}',x?x.ru:''),ce:T.ce[k].replace('{x}',x?x.ce:'')});
+const rep=(f,n)=>Array.from({length:n},f);
 const nums=(ans,lo,hi)=>{const s=new Set([ans]);let g=0;while(s.size<4&&g++<200)s.add(Math.max(lo,Math.min(hi,ans+rnd(-3,3))));return shuf([...s]).map(v=>({id:String(v),t:String(v),c:'num'}))};
-function itemQuiz(items,pool,mode){
- const qs=[];
- items.forEach(a=>{
-  const opts=shuf([a,...shuf(pool.filter(x=>x.id!==a.id)).slice(0,3)]);
-  if(mode==='letter'){
-   qs.push({p:P('q_s2l',a.snd),opts:opts.map(o=>({id:o.id,t:o.g,c:o.gc})),ans:a.id,fb:a});
-   qs.push({p:P(a.gc==='ar'?'q_l2n':'q_l2s'),big:{t:a.g,c:a.gc==='ar'?'ar':'num'},opts:opts.map(o=>({id:o.id,t:a.gc==='ar'?o.name:o.snd})),ans:a.id,fb:a});
-  }else{
-   qs.push({p:P('q_say',a.name),opts:opts.map(o=>({id:o.id,t:o.g,c:'cy'})),ans:a.id,fb:a});
-   qs.push({p:P('q_mean'),big:{t:a.g,c:'cy'},opts:opts.map(o=>({id:o.id,t:o.name})),ans:a.id,fb:a});
-  }
- });
- return shuf(qs);
-}
+const fbOf=a=>({g:a.g,name:a.name,snd:a.snd});
+const others=(a,pool,n)=>shuf(pool.filter(x=>x.id!==a.id&&x.g!==a.g)).slice(0,n||3);
 const matchQ=(items,right)=>({type:'match',p:P('q_match'),pairs:shuf(items).slice(0,4).map(a=>({id:a.id,a:{t:a.g,c:a.gc},b:right(a)}))});
 const countQ=()=>{const n=rnd(1,5);return{p:P('q_count'),big:{t:'🍎'.repeat(n),c:'emo'},opts:nums(n,1,6),ans:String(n)}};
-const addQ=()=>{const a=rnd(1,5),b=rnd(1,5);return{p:P('q_calc'),big:{t:`${a} + ${b}`,c:'eq',s:'●'.repeat(a)+' + '+'●'.repeat(b)},opts:nums(a+b,0,10),ans:String(a+b)}};
-const subQ=()=>{const a=rnd(2,9),b=rnd(1,a-1);return{p:P('q_calc'),big:{t:`${a} − ${b}`,c:'eq',s:'●'.repeat(a-b)+'○'.repeat(b)},opts:nums(a-b,0,10),ans:String(a-b)}};
-const rep=(f,n)=>Array.from({length:n},f);
+const addQ=()=>{const a=rnd(1,5),b=rnd(1,5);return{code:a+'+'+b,p:P('q_calc'),big:{t:`${a} + ${b}`,c:'eq',s:'●'.repeat(a)+' + '+'●'.repeat(b)},opts:nums(a+b,0,10),ans:String(a+b)}};
+const subQ=()=>{const a=rnd(2,9),b=rnd(1,a-1);return{code:a+'-'+b,p:P('q_calc'),big:{t:`${a} − ${b}`,c:'eq',s:'●'.repeat(a-b)+'○'.repeat(b)},opts:nums(a-b,0,10),ans:String(a-b)}};
 const opMatch=(list,op)=>({type:'match',p:P('q_match'),pairs:list.map(([a,b])=>({id:a+op+b,a:{t:`${a} ${op} ${b}`,c:'num'},b:{t:String(op==='+'?a+b:a-b),c:'num'}}))});
-const SUBJ=[
-{id:'ar',g:'ا',gc:'ar',tts:'ar-SA',lessons:[
- {title:tr("Les premières lettres","Первые буквы","Хьалхара элпаш"),items:AR[0]},
- {title:tr("Jim, Ḥa, Kha","Джим, Ха, Хо","Джим, Хьа, Ха"),items:AR[1]},
- {title:tr("Dal, Dhal, Ra, Zay","Даль, Заль, Ра, Зайн"),items:AR[2]},
- {title:tr("Sin, Shin, Sad, Dad","Син, Шин, Сад, Дад"),soon:1}],
- quiz:(i,L)=>[...itemQuiz(L.items,AR.slice(0,i+1).flat(),'letter'),matchQ(L.items,a=>({t:a.name}))]},
-{id:'ce',g:'Хь',gc:'',lessons:[
- {title:tr("Les lettres spéciales","Особые буквы","Леррина элпаш"),items:CE[0]},
- {title:tr("Compter de 1 à 5","Счёт от 1 до 5","1-нера 5-ге кхаччалц"),items:CE[1]},
- {title:tr("La famille","Семья","Доьзал"),items:CE[2]},
- {title:tr("Les couleurs","Цвета","Басарш"),soon:1}],
- quiz:(i,L)=>[...itemQuiz(L.items,L.items,i===0?'letter':'word'),matchQ(L.items,a=>i===0?{t:a.snd}:{t:a.sub,c:'emo'})]},
-{id:'ma',g:'1+2',gc:'',lessons:[
- {title:tr("Compter jusqu'à 5","Считаем до 5","5-ге кхаччалц лара"),items:MA[0]},
- {title:tr("Les additions","Сложение","ТӀетохар"),items:MA[1]},
- {title:tr("Les soustractions","Вычитание","ТӀерадаккхар"),items:MA[2]},
- {title:tr("Jusqu'à 20","До 20","20-ге кхаччалц"),soon:1}],
- quiz:i=>i===0?[...rep(countQ,6),matchQ(MA[0],a=>({t:a.sub,c:'emo'}))]:i===1?[...rep(addQ,7),opMatch([[1,1],[2,2],[1,3],[3,2]],'+')]:[...rep(subQ,7),opMatch([[3,1],[5,1],[4,3],[6,3]],'−')]}];
-const subjById=id=>SUBJ.find(s=>s.id===id);
+function customQ(c){
+ if(!c||!c.q||c.a==null)return null;
+ const w=(Array.isArray(c.w)?c.w:String(c.w||'').split(/[|,;]/)).map(x=>String(L(x)).trim()).filter(Boolean),a=String(L(c.a)).trim();
+ if(!w.length)return null;
+ return{p:typeof c.q==='string'?{fr:c.q,ru:c.q,ce:c.q}:c.q,opts:shuf([a,...w.slice(0,3)]).map(x=>({id:x,t:x})),ans:a,code:'perso'};
+}
+const cfgOf=Ls=>Object.assign({n:10,pass:0,s2l:true,l2n:true,match:true,custom:[]},{n:SETTINGS.n||10,pass:SETTINGS.pass||0},Ls.quiz||{});
+function kindOf(s,Ls){const it=Ls.items||[],c=Ls.quiz||{};
+ if(s.id==='ma'&&it.length&&!c.read){if(it.some(x=>/\+/.test(x.g)))return'add';if(it.some(x=>/[−-]/.test(x.g)))return'sub';if(it.every(x=>/^\d+$/.test(x.g)))return'count'}
+ if(c.read)return'read';return it.length&&it.every(x=>x.snd)?'letter':'word'}
+// cartes d'une leçon (un test reprend les cartes d'autres leçons)
+function itemsOf(s,i){
+ const Ls=s.lessons[i];
+ if(Ls.kind!=='test')return Ls.items||[];
+ let src=(Ls.sources||[]).map(id=>s.lessons.find(l=>String(l.lid)===String(id))).filter(Boolean);
+ if(!src.length)src=s.lessons.filter((l,j)=>j<i&&l.kind!=='test'&&(Ls.stage==null||l.stage===Ls.stage-1||l.stage===Ls.stage));
+ const seen=new Set();return src.flatMap(l=>l.items||[]).filter(x=>!seen.has(x.id)&&seen.add(x.id));
+}
+const introOf=(s,i)=>{const Ls=s.lessons[i];return Ls.kind==='test'||(Ls.quiz&&Ls.quiz.intro===false)?[]:(Ls.items||[])};
+// suite de l'alphabet (pour « quelle lettre vient après »)
+function alphaSeq(s){const seen=new Set();return s.lessons.filter(l=>l.quiz&&l.quiz.order&&l.kind!=='test').flatMap(l=>l.items||[]).filter(x=>!seen.has(x.id)&&seen.add(x.id))}
+// ================= MATHS : NIVEAUX (questions fabriquées par l'appli, quiz.gen) =================
+const fmt=x=>{const v=Math.round(x*100)/100;return (v<0?'−':'')+String(Math.abs(v)).replace('.',',')};
+const par=x=>x<0?'('+fmt(x)+')':fmt(x);
+const SUP={1:'¹',2:'²',3:'³',4:'⁴',5:'⁵',6:'⁶'};
+function wrongs(ans,o){o=o||{};const stp=o.step||1,ok=v=>v!==ans&&(o.neg||v>=0)&&isFinite(v);
+ const also=(o.also||[]).map(v=>Math.round(v*100)/100).filter(ok);
+ const near=shuf([1,-1,2,-2,3,-3].map(k=>Math.round((ans+k*stp)*100)/100).concat(Math.abs(ans)>=20&&stp===1?[ans+10,ans-10]:[])).filter(ok);
+ if(o.neg&&ans)near.unshift(-ans);
+ return [...new Set([...shuf(also).slice(0,2),...near])].slice(0,3)}
+const Q=(big,ans,o)=>({p:(o&&o.p)||P('q_calc'),big:{t:big,c:'eq',s:o&&o.s},ans,wrong:wrongs(ans,o),code:big});
+const GEN={
+ n10(){const k=rnd(0,2);
+  if(k===0){const n=rnd(0,10);return{p:P('q_count'),big:{t:n?'🍎'.repeat(n):'—',c:'emo'},ans:n,wrong:wrongs(n),code:'c'+n}}
+  if(k===1){const n=rnd(0,9),x={fr:n,ru:n,ce:n};return{p:P('q_after',x),big:{t:String(n),c:'num'},ans:n+1,wrong:wrongs(n+1,{also:[n-1,n+2]}),code:'a'+n}}
+  const a=shuf([...Array(11).keys()]).slice(0,3);return{p:P('q_bigger'),pick:a,ans:Math.max(...a),code:'b'+a.join('-')}},
+ add9(){const a=rnd(0,9),b=rnd(0,9);return Q(`${a} + ${b}`,a+b,{s:a+b&&a+b<=10?'●'.repeat(a)+' + '+'●'.repeat(b):''})},
+ sub10(){const a=rnd(1,10),b=rnd(0,a);return Q(`${a} − ${b}`,a-b,{s:'●'.repeat(a-b)+'○'.repeat(b)})},
+ n100(){const k=rnd(0,2),n=rnd(11,99);
+  if(k===0)return Q(`${n-n%10} + ${n%10}`,n,{also:[(n%10)*10+Math.floor(n/10)]});
+  if(k===1){const x={fr:n,ru:n,ce:n};return{p:P('q_after',x),big:{t:String(n),c:'num'},ans:n+1,wrong:wrongs(n+1,{also:[n+10,n-1]}),code:'a'+n}}
+  const a=new Set();while(a.size<3)a.add(rnd(10,99));return{p:P('q_bigger'),pick:[...a],ans:Math.max(...a),code:'b'+[...a].join('-')}},
+ as100(){if(rnd(0,1)){const a=rnd(10,80),b=rnd(5,99-a);return Q(`${a} + ${b}`,a+b,{also:[a+b-10,a+b+10]})}const a=rnd(20,99),b=rnd(5,a-5);return Q(`${a} − ${b}`,a-b,{also:[a-b+10,a-b-10]})},
+ mul(){const a=rnd(2,10),b=rnd(2,10);return Q(`${a} × ${b}`,a*b,{also:[a*(b+1),a*(b-1),a+b]})},
+ div(){const b=rnd(2,10),q=rnd(2,10);return Q(`${b*q} ÷ ${b}`,q,{also:[b*q-b]})},
+ frac(){const [n,d]=[[1,2],[1,3],[1,4],[3,4],[2,3],[1,5],[1,10]][rnd(0,6)],k=rnd(1,6),N=d*k,x={fr:`${n}/${d} de ${N}`,ru:`${n}/${d} от ${N}`,ce:`${n}/${d} от ${N}`};
+  return Q(`${n}/${d} × ${N}`,n*k,{p:P('q_fracOf',x),also:[k,N-n*k,N/2]})},
+ dec(){const V=[0.1,0.2,0.25,0.3,0.4,0.5,0.6,0.7,0.75,0.8,0.9,1.5,2.5],a=V[rnd(0,12)],b=V[rnd(0,12)];
+  if(rnd(0,1)||a<b)return Q(`${fmt(a)} + ${fmt(b)}`,a+b,{step:0.1,also:[a+b+1]});return Q(`${fmt(a)} − ${fmt(b)}`,a-b,{step:0.1})},
+ neg(){const a=rnd(-10,10),b=rnd(-10,10);if(rnd(0,1))return Q(`${fmt(a)} + ${par(b)}`,a+b,{neg:1,also:[a-b]});return Q(`${fmt(a)} − ${par(b)}`,a-b,{neg:1,also:[a+b]})},
+ prio(){const a=rnd(1,9),b=rnd(2,9),c=rnd(2,9),k=rnd(0,2);
+  if(k===0)return Q(`${a} + ${b} × ${c}`,a+b*c,{also:[(a+b)*c]});
+  if(k===1)return Q(`(${a} + ${b}) × ${c}`,(a+b)*c,{also:[a+b*c]});
+  return Q(`${b} × ${c} − ${a}`,b*c-a,{also:[b*(c-a)]})},
+ eq(){const x=rnd(1,12),k=rnd(0,3),a=rnd(2,9),b=rnd(1,20),p=P('q_x');
+  if(k===0)return Q(`x + ${a} = ${x+a}`,x,{p,also:[x+2*a]});
+  if(k===1)return Q(`x − ${a} = ${x}`,x+a,{p,also:[x-a]});
+  if(k===2)return Q(`${a}x = ${a*x}`,x,{p,also:[a*x-a]});
+  return Q(`${a}x + ${b} = ${a*x+b}`,x,{p,also:[a*x]})},
+ pow(){const k=rnd(0,3);
+  if(k===0){const n=rnd(2,12);return Q(`${n}²`,n*n,{also:[2*n]})}
+  if(k===1){const n=rnd(2,5);return Q(`${n}³`,n**3,{also:[3*n,n*n]})}
+  if(k===2){const n=rnd(2,12);return Q(`√${n*n}`,n,{also:[Math.floor(n*n/2)]})}
+  const e=rnd(1,6);return Q(`10${SUP[e]}`,10**e,{also:[10*e,10**(e+1)]})}};
+function genQ(g){const r=GEN[g]();
+ if(r.pick)return{p:r.p,opts:r.pick.map(v=>({id:String(v),t:String(v),c:'num'})),ans:String(r.ans),code:g+':'+r.code};
+ return{p:r.p,big:r.big,opts:shuf([r.ans,...r.wrong]).map(v=>({id:fmt(v),t:fmt(v),c:'num'})),ans:fmt(r.ans),code:g+':'+r.code}}
+function genMatch(g){const pairs=[],seen=new Set();let k=0;
+ while(pairs.length<4&&k++<80){const q=genQ(g);if(!q.big||q.big.c!=='eq'||seen.has(q.ans))continue;seen.add(q.ans);pairs.push({id:'g'+pairs.length,a:{t:q.big.t,c:'num'},b:{t:q.ans,c:'num'}})}
+ return pairs.length>=3?{type:'match',p:P('q_match'),pairs}:null}
+function genQuiz(s,i){
+ const Ls0=s.lessons[i],cfg0=cfgOf(Ls0);
+ if(cfg0.gen&&GEN[cfg0.gen]){const m=cfg0.match?genMatch(cfg0.gen):null,n=Math.max(1,(+cfg0.n||10)-(m?1:0)),qs=[],seen=new Set();let k=0;
+  while(qs.length<n&&k++<300){const q=genQ(cfg0.gen);if(seen.has(q.code))continue;seen.add(q.code);qs.push(q)}
+  if(m)qs.push(m);return qs}
+ return genQuizItems(s,i)}
+function genQuizItems(s,i){
+ const Ls=s.lessons[i],cfg=cfgOf(Ls),k=kindOf(s,Ls),items=itemsOf(s,i);
+ let qs=[],m=null;
+ if(k==='count'||k==='add'||k==='sub'){
+  qs=rep({count:countQ,add:addQ,sub:subQ}[k],k==='count'?6:7);
+  if(cfg.match)m=k==='count'?matchQ(items,a=>({t:a.sub||'🍎'.repeat(+a.g||1),c:'emo'})):opMatch(k==='add'?[[1,1],[2,2],[1,3],[3,2]]:[[3,1],[5,1],[4,3],[6,3]],k==='add'?'+':'−');
+ }else if(items.length>1){
+  const before=s.lessons.slice(0,i+1).filter(l=>kindOf(s,l)===k).flatMap(l=>l.items||[]);
+  const pool=before.length>=4?before:items;
+  items.forEach(a=>{
+   const opts=shuf([a,...others(a,pool)]),fb=fbOf(a),one=[];
+   if(k==='letter'){
+    if(cfg.s2l)one.push({p:P('q_s2l',a.snd),opts:opts.map(o=>({id:o.id,t:o.g,c:o.gc})),ans:a.id,fb});
+    if(cfg.l2n)one.push({p:P(a.gc==='ar'?'q_l2n':'q_l2s'),big:{t:a.g,c:a.gc==='ar'?'ar':'cy'},opts:opts.map(o=>({id:o.id,t:a.gc==='ar'?o.name:o.snd})),ans:a.id,fb});
+   }else if(k==='read'){
+    one.push({p:P('q_read'),big:{t:a.g,c:a.gc==='ar'?'ar':'cy'},opts:opts.map(o=>({id:o.id,t:o.snd})),ans:a.id,fb});
+    if(cfg.s2l)one.push({p:P('q_find',a.snd),opts:opts.map(o=>({id:o.id,t:o.g,c:a.gc==='ar'?'ar':'cy'})),ans:a.id,fb});
+    if(cfg.build&&a.parts&&a.parts.length>1){const extra=shuf([...new Set(pool.flatMap(x=>x.parts||[]))].filter(x=>!a.parts.includes(x))).slice(0,2);
+     one.push({type:'build',p:P('q_build',a.snd),parts:a.parts,tiles:shuf([...a.parts,...extra]),c:a.gc==='ar'?'ar':'cy',ans:a.parts.join(''),code:a.id,fb})}
+   }else{
+    if(cfg.s2l)one.push({p:P('q_say',a.name),opts:opts.map(o=>({id:o.id,t:o.g,c:'cy'})),ans:a.id,fb});
+    if(cfg.l2n)one.push({p:P('q_mean'),big:{t:a.g,c:'cy'},opts:opts.map(o=>({id:o.id,t:o.name})),ans:a.id,fb});
+   }
+   qs.push(...(cfg.order?one:shuf(one)));
+  });
+  if(cfg.next&&k==='letter'){const seq=alphaSeq(s);let nx=items.map(a=>[seq.findIndex(x=>x.id===a.id),a]).filter(([j])=>j>0).map(([j,a])=>({p:P('q_next',{fr:seq[j-1].g,ru:seq[j-1].g,ce:seq[j-1].g}),opts:shuf([a,...others(a,seq.slice(Math.max(0,j-4),j+5))]).map(o=>({id:o.id,t:o.g,c:o.gc})),ans:a.id,fb:fbOf(a)}));
+   nx=cfg.order?nx.slice(0,3):shuf(nx).slice(0,3);qs.push(...nx)}
+  if(cfg.match)m=matchQ(items,a=>k==='letter'?(a.gc==='ar'?{t:a.name}:{t:a.snd}):k==='read'?{t:a.snd}:(a.sub?{t:a.sub,c:'emo'}:{t:a.name}));
+ }
+ qs=qs.concat((cfg.custom||[]).map(customQ).filter(Boolean));
+ const n=Math.max(1,(+cfg.n||10)-(m?1:0));
+ if(cfg.order){if(qs.length>n){const keep=new Set(shuf(qs.map((_,j)=>j)).slice(0,n));qs=qs.filter((_,j)=>keep.has(j))}}
+ else qs=shuf(qs).slice(0,n);
+ if(m)qs.push(m);
+ return qs;
+}
 // ================= ÉTAT =================
 let db={users:{},current:null};
 try{const s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
-const nav=(navigator.language||'fr').slice(0,2);
-let st={view:'home',ui:nav==='ru'?'ru':nav==='ce'?'ce':'fr',err:'',av:AVATARS[0]};
+const nav=(()=>{const l=[].concat(navigator.languages||[],navigator.language||[]).map(x=>String(x).slice(0,2).toLowerCase());for(const x of l){if(x==='fr'||x==='ru'||x==='ce')return x}return 'fr'})();
+let st={view:'home',ui:nav,err:'',av:ANIMALS[0][0],sheet:null};
+try{const lu=localStorage.getItem('kmlearn_ui');if(lu)st.ui=lu}catch(e){}
 const U=()=>db.current&&db.users[db.current];
 const ui=()=>U()?U().ui:st.ui;
 const ex=()=>U()?U().expl:st.ui;
-const t=(k,v={})=>(T[ui()][k]||T.fr[k]).replace(/\{(\w)\}/g,(_,x)=>v[x]);
-const L=o=>o==null?'':typeof o==='string'?o:(o[ex()]||o.fr);
+const t=(k,v={})=>nb((T[ui()][k]||T.fr[k]).replace(/\{(\w)\}/g,(_,x)=>v[x]));
+const nb=x=>String(x).replace(/« /g,'«\u00a0').replace(/ »/g,'\u00a0»').replace(/ ([?!:])/g,'\u00a0$1');
+const L=o=>o==null?'':nb(typeof o==='string'?o:(o[ex()]||o.fr||''));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
 const app=$('#app');
+const look=s=>Object.assign({g:String(L(s.title)||'?').slice(0,2),gc:''},LOOK[s.id]||{});
+const sName=s=>T.fr['s_'+s.id]?t('s_'+s.id):L(s.title);
+const sDesc=s=>T.fr['d_'+s.id]?t('d_'+s.id):'';
+const visible=l=>!l.langs||!l.langs.length||l.langs.includes(ui());
+const lessonsOf=s=>s.lessons.map((l,i)=>[l,i]).filter(([l])=>visible(l));
+// ================= THÈME =================
+let theme=null;try{theme=localStorage.getItem(TKEY)}catch(e){}
+const isDark=()=>theme?theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme(){if(theme)document.documentElement.setAttribute('data-theme',theme);else document.documentElement.removeAttribute('data-theme')}
+applyTheme();
 // ================= SONS =================
-// Pour ajouter un son : mettre un fichier sons/<matière>/<id>.mp3 (ex. sons/ar/alif.mp3, sons/ce/nana.mp3).
-// S'il n'existe pas, l'appli utilise la voix du téléphone (arabe seulement).
+// Fichiers sons : sons/<matière>/<code>.mp3 (ex. sons/ar/alif.mp3). Sinon voix du téléphone (arabe).
 let actx;
 function tone(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),n=actx.currentTime;o.type='triangle';o.frequency.setValueAtTime(ok?660:220,n);if(ok)o.frequency.setValueAtTime(880,n+.09);g.gain.setValueAtTime(.15,n);g.gain.exponentialRampToValueAtTime(.001,n+.3);o.connect(g).connect(actx.destination);o.start(n);o.stop(n+.3)}catch(e){}}
 function speak(text,lang){try{if(!lang||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function play(sid,item){const S=subjById(sid),fb=()=>speak(item.say||item.g,S.tts);try{const a=new Audio('sons/'+sid+'/'+item.id+'.mp3');a.onerror=fb;a.play().catch(fb)}catch(e){fb()}}
+function play(sid,item){const S=look(subjById(sid)),fb=()=>speak(item.say||item.g,S.tts);try{const a=new Audio('sons/'+sid+'/'+item.id+'.mp3');a.onerror=fb;a.play().catch(fb)}catch(e){fb()}}
 // ================= PROGRESSION =================
-const pkey=(s,i)=>s+'-'+i;
-function status(k){const p=U()&&U().progress[k];if(!p)return{k:'ns'};if(p.done)return{k:'done',stars:p.stars||0};const pct=Math.round(p.step/p.total*100);return pct?{k:'ip',p:pct}:{k:'ns'}}
+const subjById=id=>SUBJ.find(s=>s.id===id);
+const lk=(s,i)=>i==='ch'?s.id+'-ch':(s.lessons[i]&&s.lessons[i].lid!=null?String(s.lessons[i].lid):s.id+'-'+i);
+const pkey=(sid,i)=>lk(subjById(sid),i);
+function status(k){const p=U()&&U().progress[k];if(!p||!p.total)return{k:'ns'};if(p.done)return{k:'done',stars:p.stars||0};const pct=Math.round(p.step/p.total*100);return pct?{k:'ip',p:pct}:{k:'ns'}}
 const starsOf=r=>r>=.9?3:r>=.7?2:r>=.4?1:0;
 const starSvg=on=>`<svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="${on?'var(--gold)':'var(--grey)'}" stroke="${on?'#c98f00':'none'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 const starRow=n=>`<div class="stars">${[1,2,3].map(k=>starSvg(k<=n)).join('')}</div>`;
-function subjPct(s){const ls=s.lessons.filter(l=>!l.soon);return Math.round(ls.reduce((a,_,i)=>{const x=status(pkey(s.id,i));return a+(x.k==='done'?100:x.k==='ip'?x.p:0)},0)/ls.length)}
+const playable=l=>l.status!=='paused'&&!l.soon;
+const isLocked=s=>online&&s.access==='code'&&!((U()&&U().unlocked)||[]).includes(s.id);
+function subjPct(s){const ls=lessonsOf(s).filter(([l])=>playable(l));if(!ls.length)return 0;return Math.round(ls.reduce((a,[,i])=>{const x=status(lk(s,i));return a+(x.k==='done'?100:x.k==='ip'?x.p:0)},0)/ls.length)}
+const lesLabel=(s,i)=>{const l=s.lessons[i];return l.kind==='test'?t('testT'):l.quiz&&l.quiz.gen?t('level',{n:numLabel(s,i)}):t('lesson',{n:numLabel(s,i)})};
+const numLabel=(s,i)=>{const l=s.lessons[i];if(l.stage==null)return String(lessonsOf(s).findIndex(([,j])=>j===i)+1);const same=lessonsOf(s).filter(([x])=>x.stage===l.stage);return l.stage+'.'+(same.findIndex(([,j])=>j===i)+1)};
 // ================= ÉCRANS =================
 const V={};
-const langSwitch=()=>`<div class="langs">${LANGS.map(([k,s])=>`<button class="${ui()===k?'sel':''}" data-ui="${k}">${s}</button>`).join('')}</div>`;
-const coins=()=>U()?`<span class="pill"><i class="coin"></i>${U().coins||0}</span>`:'';
-V.home=()=>{const u=U();return `<div class="bar pad"><div class="logo">kish<i>·</i>mish</div><div class="grow"></div>${u?coins()+`<button class="iconbtn" data-go="prefs" aria-label="${t('prefs')}">${u.av}</button>`:langSwitch()}</div>
- <div class="pad"><h1>${u?t('hello',{n:esc(u.name)})+'<br>':''}${t('what')}</h1>
- <div class="subjects">${SUBJ.map(s=>`<button class="subj s-${s.id}" data-subj="${s.id}"><span class="g ${s.gc}">${s.g}</span><span><div class="n">${t('s_'+s.id)}</div><div class="d">${t('d_'+s.id)}</div>${u?`<div class="mini"><b style="width:${subjPct(s)}%"></b></div>`:''}</span></button>`).join('')}</div></div>
- <div class="foot pad">${t('proto')}</div>`};
-V.account=()=>{const login=st.login,s=subjById(st.subj);return `<div class="s-${s.id} ob pad"><div class="bar"><button class="x" data-go="home" aria-label="back">←</button><div class="grow"></div>${langSwitch()}</div>
- <h1 style="font-size:28px">${login?t('have'):t('create')}</h1>
- <form id="acc" autocomplete="off">
- <label for="nm">${t('yourName')}</label><input id="nm" maxlength="24" value="${esc(st.nm||'')}">
- ${login?'':`<label>${t('animal')}</label><div class="avatars">${AVATARS.map(a=>`<button type="button" class="${st.av===a?'sel':''}" data-av="${a}">${a}</button>`).join('')}</div>`}
- <label for="pin">${t('pin')}</label><input id="pin" class="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" type="password">
- ${login?'':`<div class="hint">${t('pinHint')}</div>`}
+const langSwitch=()=>`<div class="langs" role="group" aria-label="${t('uiLang')}">${LANGS.map(([k,s])=>`<button class="${ui()===k?'sel':''}" data-ui="${k}">${s}</button>`).join('')}</div>`;
+const coins=()=>U()?`<button class="pill" data-sheet="coins" style="border:0"><i class="coin"></i>${U().coins||0}</button>`:'';
+const themeBtn=()=>`<button class="tbtn" data-act="theme" aria-label="${isDark()?t('light'):t('dark')}">${isDark()?'☀️':'🌙'}</button>`;
+const footLinks=()=>`<footer class="foot pad"><nav class="footlinks">${U()?`<button data-go="progress">📈 ${t('progress')}</button>`:''}<button data-go="support">✉️ ${t('support')}</button><a href="${esc(DONATE_URL)}" target="_blank" rel="noopener">🌱 ${t('part')}</a></nav>${online?'':`<p class="offline">${t('proto')}</p>`}</footer>`;
+V.home=()=>{const u=U();return `<div class="bar pad"><div class="logo">kish<i>·</i>mish</div><div class="grow"></div>${coins()}${themeBtn()}${u?`<button class="tbtn" data-go="profile" aria-label="${t('profile')}">${u.av}</button>`:`<button class="loginbtn" data-act="openLogin">${t('login')}</button>`}</div>
+ <div class="row2 pad">${langSwitch()}</div>
+ <div class="pad"><h1>${u?t('hello',{n:esc(u.name)}):t('hi')}<br>${t('what')}</h1>
+ ${SETTINGS.welcome&&L(SETTINGS.welcome)?`<p class="welcome">${esc(L(SETTINGS.welcome))}</p>`:u?'':`<p class="welcome">${t('keep')}</p>`}
+ <div class="subjects">${SUBJ.filter(s=>lessonsOf(s).length).map(s=>{const lk_=look(s),pz=s.status==='paused';return `<button class="subj s-${esc(s.id)} ${pz?'paused':''}" data-subj="${esc(s.id)}" ${pz?'disabled':''}><span class="g ${lk_.gc}">${esc(lk_.g)}</span><span><div class="n">${esc(sName(s))}</div><div class="d">${esc(sDesc(s))}</div>${pz?`<span class="tagp">⏸ ${t('paused')}</span>`:isLocked(s)?`<span class="tagp">🔒 ${t('locked')}</span>`:u?`<div class="mini"><b style="width:${subjPct(s)}%"></b></div>`:''}</span></button>`}).join('')}</div>
+ </div>
+ ${footLinks()}`};
+const pwField=(id,label,ac)=>`<label for="${id}">${label}</label><div class="pw"><input id="${id}" type="password" maxlength="64" autocomplete="${ac}"><button type="button" class="eye" data-eye="${id}" aria-label="${t('show')}">👁</button></div>`;
+const animalGrid=(sel,attr)=>`<div class="avatars a12">${ANIMALS.map(a=>`<button type="button" class="${sel===a[0]?'sel':''}" data-${attr}="${a[0]}" aria-label="${esc(animalName(a[0]))}">${a[0]}<small>${esc(animalName(a[0]))}</small></button>`).join('')}</div>`;
+V.account=()=>{const login=st.login;if(!login)return V.signup();return `<div class="ob pad"><div class="bar"><button class="x" data-go="home" aria-label="back">←</button><div class="grow"></div>${langSwitch()}</div>
+ <h1>${t('login')}</h1>
+ <form id="acc" autocomplete="off" novalidate>
+ <label for="nm"><span class="lbl-ico">👤</span>${t('name')}</label><input id="nm" class="big-in" maxlength="30" autocomplete="username" value="${esc(st.nm||'')}">
+ ${pwField('pw','<span class="lbl-ico">🔒</span>'+t('password'),'current-password')}
  <div class="err">${esc(st.err)}</div>
- <button class="cta" type="submit">${login?t('login'):t('go')}</button></form>
- <button class="link" data-act="toggleLogin">${login?t('newAcc'):t('have')}</button></div>`};
-V.map=()=>{const s=subjById(st.subj);let nextFound=false;
- const nodes=s.lessons.map((l,i)=>{
-  if(l.soon)return `<button class="node ns" disabled><span class="stone" style="opacity:.5">🔒</span><span class="lab">${t('lesson',{n:i+1})}<br>${esc(L(l.title))}</span><span class="chip">${t('soon')}</span></button>`;
-  const x=status(pkey(s.id,i));let cls=x.k,extra='';
-  if(x.k!=='done'&&!nextFound){nextFound=true;cls+=' next';extra=`<span class="start">${t('start')}</span>`}
-  const r=50,c=2*Math.PI*r;
-  const ring=x.k==='ip'?`<svg class="ringsvg" viewBox="0 0 110 110"><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--gold)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*x.p/100} ${c}" transform="rotate(-90 55 55)"/></svg>`:'';
-  const inner=x.k==='done'?'✓':i+1;
-  const chip=x.k==='done'?starRow(x.stars):x.k==='ip'?`<span class="chip ip">${t('inProgress',{p:x.p})}</span>`:`<span class="chip">${t('notStarted')}</span>`;
-  return `<button class="node ${cls}" data-les="${i}">${extra}<span class="stone ${cls.includes('next')?'bounce':''}">${ring}${inner}</span><span class="lab">${t('lesson',{n:i+1})}<br>${esc(L(l.title))}</span>${chip}</button>`});
- const allDone=s.lessons.every((l,i)=>l.soon||status(pkey(s.id,i)).k==='done');
- const cx=status(pkey(s.id,'ch'));
- nodes.push(`<button class="node ${allDone?cx.k:'ns'}" data-les="ch" ${allDone?'':'disabled'}><span class="stone" style="${allDone?'':'opacity:.5'}">🏆</span><span class="lab">${t('challenge')}</span>${!allDone?`<span class="chip">${t('chLocked')}</span>`:cx.k==='done'?starRow(cx.stars):''}</button>`);
- return `<div class="s-${s.id}" style="display:contents"><div class="maphead pad"><div class="bar"><button class="iconbtn" data-go="home" aria-label="${t('subjects')}">←</button><div class="grow"></div>${coins()}<button class="iconbtn" data-go="prefs" aria-label="${t('prefs')}">${U().av}</button></div>
- <h1>${t('s_'+s.id)}</h1><p>${t('d_'+s.id)}</p></div>
- <div class="path pad">${nodes.join('')}</div></div>`};
-function curLesson(){const s=subjById(st.subj);return st.les==='ch'?{items:[],ch:1}:s.lessons[st.les]}
+ <button class="cta" type="submit">${t('login')}</button></form>
+ <button class="link" data-go="forgot">${t('forgot')}</button>
+ <button class="btn2" data-act="toggleLogin">${t('newAcc')}</button></div>`};
+// Inscription en 4 petites étapes : animal, nom, mot de passe, e-mail (facultatif)
+V.signup=()=>{const su=st.su||(st.su={step:0,name:st.nm||'',pw:'',email:''}),k=su.step;
+ const head=`<div class="bar"><button class="x" data-act="suBack" aria-label="back">←</button><div class="grow"></div>${langSwitch()}</div>
+ <div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><div class="hint" style="margin:0">${t('suStep',{n:k+1})}</div>`;
+ let body;
+ if(k===0)body=`<div class="stepq">${t('animal')}</div>${animalGrid(st.av,'av').replace('avatars a12','avatars big12')}<div class="spacer"></div><button class="cta" data-act="suNext">${t('nextB')}</button>`;
+ else if(k===1)body=`<form id="su" novalidate><div class="stepemoji">${st.av}</div><div class="stepq">${t('suName')}</div><input id="sunm" class="big-in" maxlength="30" autocomplete="username" value="${esc(su.name)}"><div class="hint">${t('suNameHint')}</div><div class="err">${esc(st.err)}</div><button class="cta" type="submit">${t('nextB')}</button></form>`;
+ else if(k===2)body=`<form id="su" novalidate><div class="stepemoji">🔒</div><div class="stepq">${t('suPw')}</div><div class="pw"><input id="supw" class="big-in" type="password" maxlength="64" autocomplete="new-password" value="${esc(su.pw)}"><button type="button" class="eye" data-eye="supw" aria-label="${t('show')}">👁</button></div><div class="hint">${t('suPwHint')}</div><div class="err">${esc(st.err)}</div><button class="cta" type="submit">${t('nextB')}</button></form>`;
+ else body=`<form id="su" novalidate><div class="stepemoji">📧</div><div class="stepq">${t('suEmail')}</div><span class="optional">${t('optional')}</span><input id="suem" class="big-in" type="email" inputmode="email" maxlength="120" autocomplete="email" value="${esc(su.email)}"><div class="hint">${t('suEmailHint')}</div><div class="err">${esc(st.err)}</div><button class="cta" type="submit">${t('go')}</button></form><button class="skip" data-act="suSkip">${t('skip')}</button>`;
+ return `<div class="ob pad">${head}${body}${k===0?`<button class="link" data-act="toggleLogin">${t('have')}</button>`:''}</div>`};
+V.forgot=()=>`<div class="ob pad"><div class="bar"><button class="x" data-go="account" aria-label="back">←</button></div><h1>${t('fgTitle')}</h1><p>${t('fgText')}</p>
+ ${st.fgOk?`<div class="card okcard">📬 ${t('fgSent')}</div>`:`<form id="fg" autocomplete="off"><label for="fwho">${t('fgWho')}</label><input id="fwho" maxlength="120" value="${esc(st.nm||'')}"><div class="err">${esc(st.err)}</div><button class="cta" type="submit">${t('fgSend')}</button></form>`}
+ <p class="hint" style="margin-top:22px">${t('fgNoMail')}</p><button class="link" data-go="support">✉️ ${t('support')}</button></div>`;
+V.reset=()=>`<div class="ob pad"><div class="bar"><div class="logo">kish<i>·</i>mish</div></div><h1>${t('rsTitle')}</h1>
+ <form id="rs">${pwField('rpw',t('newPw'),'new-password')}<div class="hint">${t('pwHint')}</div><div class="err">${esc(st.err)}</div><button class="cta" type="submit">${t('rsGo')}</button></form>
+ ${st.rsBad?`<button class="link" data-go="forgot">${t('fgTitle')}</button>`:''}</div>`;
+V.map=()=>{const s=subjById(st.subj),isMa=s.id==='ma',lk_=look(s);let nextFound=false,lastStage=null;const out=[];
+ lessonsOf(s).forEach(([l,i])=>{
+  if(l.stage!=null&&l.stage!==lastStage){lastStage=l.stage;out.push(`<h2 class="stagehead">${esc(L(l.stage_title)||t('lesson',{n:l.stage}))}</h2>`)}
+  const nl=numLabel(s,i),lab=lesLabel(s,i),age=l.quiz&&l.quiz.level?' · '+t('age',{n:l.quiz.level}):'';
+  if(!playable(l)){out.push(`<button class="lcard paused" disabled><span class="lnum">⏸</span><span class="linfo"><small>${lab}</small><b>${esc(L(l.title))}</b><span class="lrow"><span class="chip">${t('paused')}</span></span></span></button>`);return}
+  const x=status(lk(s,i));let cls=x.k;
+  if(!isMa&&x.k!=='done'&&!nextFound){nextFound=true;cls+=' next'}
+  const right=x.k==='done'?starRow(x.stars):x.k==='ip'?`<span class="chip ip">${t('inProgress',{p:x.p})}</span>`:cls.includes('next')?`<span class="chip go">${t('start')} →</span>`:`<span class="chip">${t('notStarted')}</span>`;
+  const exm=isMa&&l.items&&l.items[0]?`<span class="lex">${esc(l.items[0].g)}</span>`:'';
+  out.push(`<button class="lcard ${cls}" data-les="${i}"><span class="lnum">${x.k==='done'?'✓':l.kind==='test'?'🎯':esc(nl)}</span><span class="linfo"><small>${lab}${age}</small><b>${esc(L(l.title))}</b>${exm}<span class="lrow"><span class="lbar"><i style="width:${x.k==='done'?100:x.k==='ip'?x.p:0}%"></i></span>${right}</span></span></button>`)});
+ if(!isMa){const allDone=lessonsOf(s).every(([l,i])=>!playable(l)||status(lk(s,i)).k==='done'),cx=status(lk(s,'ch'));
+  out.push(`<button class="lcard ch ${allDone?cx.k:'ns'}" data-les="ch" ${allDone?'':'disabled'}><span class="lnum">🏆</span><span class="linfo"><small>${t('testT')}</small><b>${t('challenge')}</b><span class="lrow">${!allDone?`<span class="chip">${t('chLocked')}</span>`:cx.k==='done'?starRow(cx.stars):`<span class="chip go">${t('start')} →</span>`}</span></span></button>`)}
+ return `<div class="s-${esc(s.id)}" style="display:contents"><header class="maphead pad"><div class="bar"><button class="iconbtn" data-go="home" aria-label="${t('subjects')}">←</button><div class="grow"></div>${coins()}<button class="iconbtn" data-go="profile" aria-label="${t('profile')}">${U().av}</button></div>
+ <div class="mh"><span class="mglyph ${lk_.gc}">${esc(lk_.g)}</span><div><h1>${esc(sName(s))}</h1><p>${esc(isMa?t('pickLevel'):sDesc(s))}</p></div></div>
+ <button class="gamebtn" data-act="game"><span class="gico">🏃</span><span><b>${t('gameT')}</b><small>${t('gameHelp')}</small></span></button></header>
+ <div class="lessons pad">${out.join('')}</div></div>`};
+function curLesson(){const s=subjById(st.subj);if(st.les==='ch')return{items:[],intro:[],ch:1};const l=s.lessons[st.les];return Object.assign({},l,{intro:introOf(s,st.les)})}
 V.lesson=()=>{
- const s=subjById(st.subj),les=curLesson(),p=U().progress[pkey(s.id,st.les)],nI=les.items.length;
+ const s=subjById(st.subj),les=curLesson(),p=U().progress[pkey(s.id,st.les)],nI=les.intro.length;
  const pct=Math.round(p.step/p.total*100);let body;
  if(p.step<nI){
-  const I=les.items[p.step];
+  const I=les.intro[p.step];
   body=`<div class="tag">${t('newItem')} · ${p.step+1}/${nI}</div>
-  <div class="big"><span class="gl ${I.gc}">${esc(I.g)}</span>${I.sub?`<span class="sub">${I.sub}</span>`:''}${s.id!=='ma'?`<button class="say" data-say="${p.step}">🔊 ${t('listen')}</button>`:''}</div>
-  <div class="lname">${esc(L(I.name))}${I.say?` <span class="ar" style="font-size:26px;color:var(--soft)">${I.say}</span>`:''}</div>
-  ${I.snd?`<div class="snd">« ${esc(L(I.snd))} »</div>`:''}
-  <p class="tip">${esc(L(I.tip))}</p>
-  ${s.id==='ar'&&p.step===0&&st.les===0?`<p class="tip" style="color:var(--soft);font-size:15px">${t('rtl')}</p>`:''}
+  <div class="big"><span class="gl ${I.gc}">${esc(I.g)}</span>${I.snd&&L(I.snd)?`<div class="sndbig"><small>${t('reads')}</small><b>${esc(L(I.snd))}</b></div>`:''}${I.sub?`<span class="sub">${esc(I.sub)}</span>`:''}${s.id!=='ma'?`<button class="say" data-say="${p.step}">🔊 ${t('listen')}</button>`:''}</div>
+  <div class="lname">${esc(L(I.name))}${I.say&&I.say!==I.g?` <span class="ar" style="font-size:26px;color:var(--soft)">${esc(I.say)}</span>`:''}</div>
+  ${L(I.tip)?`<p class="tip">${esc(L(I.tip))}</p>`:''}
+  ${s.id==='ar'&&p.step===0&&I.id==='alif'?`<p class="tip" style="color:var(--soft);font-size:15px">${t('rtl')}</p>`:''}
   <div class="spacer"></div><button class="cta" data-act="next">${t('cont')}</button>`;
  }else{
   const qi=p.step-nI,q=p.quiz[qi];
-  const head=`<div class="tag">${les.ch?t('challenge'):t('lesson',{n:st.les+1})} · ${qi+1}/${p.quiz.length}</div><div class="q">${esc(L(q.p))}</div>`;
-  const plus=`<span class="plus"><i class="coin"></i>+10</span>`;
+  const head=`<div class="tag">${les.ch?t('challenge'):lesLabel(s,st.les)} · ${qi+1}/${p.quiz.length}</div><div class="q">${esc(L(q.p))}</div>`;
+  const plus=`<span class="plus"><i class="coin"></i>+${WIN()}</span>`,minus=LOSE()?`<span class="plus minus"><i class="coin"></i>−${LOSE()}</span>`:'';
+  const fbTxt=q.fb?`${esc(q.fb.g)} = ${esc(L(q.fb.name))}${q.fb.snd&&L(q.fb.snd)!==L(q.fb.name)?' « '+esc(L(q.fb.snd))+' »':''}`:'';
   if(q.type==='match'){
    const m=st.m||(st.m={left:shuf(q.pairs.map(x=>x.id)),right:shuf(q.pairs.map(x=>x.id)),done:[],sel:null,miss:0,bad:null});
    const byId=id=>q.pairs.find(x=>x.id===id);
@@ -328,95 +597,369 @@ V.lesson=()=>{
    const fin=m.done.length===q.pairs.length,good=m.miss<=1;
    body=head+`<div class="match"><div class="col">${m.left.map(id=>cell('l',id)).join('')}</div><div class="col">${m.right.map(id=>cell('r',id)).join('')}</div></div>
    <div class="spacer"></div>${fin?`<div class="fbbar ${good?'ok':'ko'}"><b>${good?t('right')+plus:'👍'}</b><button class="cta ${good?'ok':'ko'}" data-act="next">${t('cont')}</button></div>`:''}`;
+  }else if(q.type==='build'){
+   const b=st.b||(st.b={picked:[],done:false,ok:false});
+   const word=b.picked.map(j=>q.tiles[j]).join('');
+   const fb=b.done?`<div class="fbbar ${b.ok?'ok':'ko'}"><b>${b.ok?t('right')+plus:t('wrong')}</b>${b.ok?'':`<span class="${q.c}" style="font-size:28px">${esc(q.ans)}</span> ${fbTxt?'· '+fbTxt:''}${minus}`}<button class="cta ${b.ok?'ok':'ko'}" data-act="next">${t('cont')}</button></div>`:'';
+   body=head+`<div class="slot ${q.c}">${esc(word)||'&nbsp;'}</div>
+   <div class="tiles">${q.tiles.map((x,j)=>`<button class="tile ${q.c}" data-tile="${j}" ${b.done||b.picked.includes(j)?'disabled':''}>${esc(x)}</button>`).join('')}</div>
+   ${b.done?'':`<button class="link" data-act="erase" style="align-self:center">${t('erase')}</button>`}
+   <div class="spacer"></div>${fb}`;
   }else{
    const ans=st.ans,ok=ans===q.ans;
    const opts=q.opts.map(o=>{let c='opt '+(o.c||'');if(ans){if(o.id===q.ans)c+=' right';else if(o.id===ans)c+=' wrong';else c+=' gone'}return `<button class="${c}" data-opt="${esc(o.id)}" ${ans?'disabled':''}>${esc(L(o.t))}</button>`}).join('');
    const right=q.opts.find(o=>o.id===q.ans);
-   const fbTxt=q.fb?`${esc(q.fb.g)} = ${esc(L(q.fb.name))}${q.fb.snd?' « '+esc(L(q.fb.snd))+' »':''}`:esc(L(right.t));
-   const fb=ans?`<div class="fbbar ${ok?'ok':'ko'}"><b>${ok?t('right')+plus:t('wrong')}</b>${ok?'':fbTxt}<button class="cta ${ok?'ok':'ko'}" data-act="next">${t('cont')}</button></div>`:'';
+   const fb=ans?`<div class="fbbar ${ok?'ok':'ko'}"><b>${ok?t('right')+plus:t('wrong')}</b>${ok?'':(fbTxt||esc(L(right.t)))+minus}<button class="cta ${ok?'ok':'ko'}" data-act="next">${t('cont')}</button></div>`:'';
    body=head+(q.big?`<div class="qbig ${q.big.c}">${esc(q.big.t)}${q.big.s?`<small>${q.big.s}</small>`:''}</div>`:'')+`<div class="opts">${opts}</div><div class="spacer"></div>${fb}`;
   }
  }
- return `<div class="s-${s.id}" style="display:contents"><div class="bar pad"><button class="x" data-go="map" aria-label="close">×</button><div class="track"><b style="width:${pct}%"></b></div>${coins()}</div>
+ return `<div class="s-${esc(s.id)}" style="display:contents"><div class="bar pad"><button class="x" data-go="map" aria-label="close">×</button><div class="track"><b style="width:${pct}%"></b></div>${coins()}</div>
  <div class="stage pad">${body}</div></div>`};
 V.result=()=>{
  const s=subjById(st.subj),les=curLesson(),p=U().progress[pkey(s.id,st.les)];
- const n=p.quiz.length,sc=p.last,stars=starsOf(sc/n);
- const msg=stars===3?t('great'):stars>=1?t('good'):t('low');
+ const n=p.qn||p.quiz.length,sc=p.last,passed=p.passed!==false,stars=passed?starsOf(sc/n):0;
+ const msg=!passed?t('notPassed',{p:passOf(les)}):stars===3?t('great'):stars>=1?t('good'):t('low');
  const conf=stars?`<div class="confetti">${Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#f5b400','#12925f','#e8590c','#6741d9','#e64980'][i%5]};animation-delay:${(i%10)*.12}s"></i>`).join('')}</div>`:'';
- return `<div class="s-${s.id} res pad stage">${conf}
- <h1>${les.ch?t('chFinished'):t('finished')}</h1>
+ return `<div class="s-${esc(s.id)} res pad stage">${conf}
+ <h1>${les.ch||les.kind==='test'?t('chFinished'):t('finished')}</h1>
  <div class="bigstars">${[1,2,3].map(k=>starSvg(k<=stars)).join('')}</div>
  <div class="score">${t('score',{s:sc,t:n})}</div>
- <div class="won"><i class="coin"></i>${t('won',{c:sc*10})}</div>
+ ${(()=>{const e=p.earned==null?sc*WIN():p.earned;return `<div class="won${e<0?' neg':''}"><i class="coin"></i>${e<0?t('lostc',{c:'−'+(-e)}):t('won',{c:e})}</div>`})()}
  <p style="color:var(--soft)">${msg}</p>
  <div class="spacer"></div>
  <button class="cta" data-go="map">${t('back')}</button>
  <button class="link" data-les="${st.les}" data-redo="1">${t('redo')}</button></div>`};
-V.prefs=()=>{const u=U();return `<div class="bar pad"><button class="x" data-go="${st.back||'home'}" aria-label="back">←</button><b style="font-size:22px">${t('prefs')}</b></div>
- <div class="stage pad">
- <label>${t('uiLang')}</label><div class="seg">${LANGS.map(([k,,n])=>`<button class="${u.ui===k?'sel':''}" data-pui="${k}">${n}</button>`).join('')}</div>
- <label>${t('explLang')}</label><div class="seg">${LANGS.map(([k,,n])=>`<button class="${u.expl===k?'sel':''}" data-pex="${k}">${n}</button>`).join('')}</div>
- <label>${t('animal')}</label><div class="avatars">${AVATARS.map(a=>`<button class="${u.av===a?'sel':''}" data-pav="${a}">${a}</button>`).join('')}</div>
- <div class="spacer"></div>
- <button class="cta" data-go="${st.back||'home'}">OK</button>
- <button class="link" style="color:var(--ink)" data-act="logout">${t('switchAcc')} (${esc(u.name)})</button></div>`};
-function render(){document.documentElement.lang=ui();app.innerHTML=V[st.view]();if(!st.keep)window.scrollTo(0,0);st.keep=false}
+const backBar=(title,to)=>`<div class="bar pad"><button class="x" data-go="${to||'home'}" aria-label="back">←</button><b style="font-size:22px">${title}</b></div>`;
+V.profile=()=>{const u=U();return backBar(t('profile'),st.back||'home')+`<div class="stage pad">
+ <div class="card" style="display:flex;align-items:center;gap:14px"><span style="font-size:52px">${u.av}</span><div><b style="font-size:22px">${esc(u.name)}</b><br><button class="pill" data-sheet="coins" style="border:0;margin-top:6px"><i class="coin"></i>${u.coins||0}</button></div></div>
+ <div class="card"><h3>${t('myInfo')}</h3><form id="pf" novalidate><label for="pnm" style="margin-top:0">${t('name')}</label><input id="pnm" maxlength="30" value="${esc(u.name)}"><label for="pem">${t('email')}</label><input id="pem" type="email" maxlength="120" inputmode="email" value="${esc(u.email||'')}"><div class="hint">${t('emailHint')}</div><div class="err">${st.pfErr?esc(st.pfErr):''}</div><div class="ok-msg">${st.pfOk?t('saved'):''}</div><button class="cta" type="submit" style="margin-top:4px">${t('save')}</button></form></div>
+ <div class="card"><h3>${t('animal')}</h3>${animalGrid(u.av,'pav')}</div>
+ <div class="card"><h3>${t('langs')}</h3><label style="margin-top:0">${t('uiLang')}</label><div class="seg">${LANGS.map(([k,s,n])=>`<button class="${u.ui===k?'sel':''}" data-pui="${k}">${n}</button>`).join('')}</div>
+ <label>${t('explLang')}</label><div class="seg">${LANGS.map(([k,s,n])=>`<button class="${u.expl===k?'sel':''}" data-pex="${k}">${n}</button>`).join('')}</div></div>
+ <div class="card"><h3>${t('changePw')}</h3><form id="cp">${pwField('opw',t('oldPw'),'current-password')}${pwField('npw',t('newPw'),'new-password')}<div class="err">${st.cpErr?esc(st.cpErr):''}</div><div class="ok-msg">${st.cpOk?t('saved'):''}</div><button class="cta" type="submit" style="margin-top:4px">${t('save')}</button></form></div>
+ <button class="btn2" data-act="theme">${isDark()?'☀️ '+t('light'):'🌙 '+t('dark')}</button>
+ <button class="btn2" data-go="progress">📈 ${t('progress')}</button>
+ <button class="link" style="color:var(--bad);align-self:center" data-act="logout">${t('logout')}</button></div>${footLinks()}`};
+V.progress=()=>{const u=U();let done=0,stars=0,time=0;
+ const blocks=SUBJ.filter(s=>lessonsOf(s).length&&!isLocked(s)).map(s=>{
+  const rows=lessonsOf(s).map(([l,i])=>{const p=u.progress[lk(s,i)]||{},x=status(lk(s,i));if(x.k==='done'){done++;stars+=x.stars}time+=p.time||0;
+   const chip=x.k==='done'?starRow(x.stars):x.k==='ip'?`<span class="chip ip">${t('inProgress',{p:x.p})}</span>`:`<span class="chip">${playable(l)?t('notStarted'):t('paused')}</span>`;
+   const meta=[p.tries?t('tries',{n:p.tries}):'',p.best!=null&&p.tries?t('best',{p:p.best}):'',p.time?t('mins',{n:Math.max(1,Math.round(p.time/60))}):''].filter(Boolean).join(' · ');
+   return `<div class="prow"><span class="nm">${lesLabel(s,i)} · ${esc(L(l.title))}</span>${chip}${meta?`<span class="meta">${meta}</span>`:''}</div>`}).join('');
+  const pc=subjPct(s),cb=(u.cb||{})[s.id]||0;
+  return `<div class="psub s-${esc(s.id)}"><div class="row" style="justify-content:space-between"><h3>${esc(sName(s))}</h3><b>${pc} %</b></div><div class="pbar"><b style="width:${pc}%"></b></div><div class="hint" style="margin:0 0 6px"><i class="coin" style="width:14px;height:14px;vertical-align:-2px"></i> ${cb}</div>${rows}</div>`}).join('');
+ return backBar(t('progress'),st.back||'home')+`<div class="stage pad"><div class="stats">
+ <div class="stat"><b>${done}</b><span>${t('lessonsDone')}</span></div><div class="stat"><b>${stars} ★</b><span>${t('starsT')}</span></div>
+ <div class="stat"><b>${u.coins||0}</b><span>${t('coinsS')}</span></div><div class="stat"><b>${t('mins',{n:Math.round(time/60)})}</b><span>${t('timeT')}</span></div></div>${blocks}</div>`};
+V.unlock=()=>{const u=U(),s=subjById(st.subj);return backBar('🔒 '+esc(sName(s)),'home')+`<div class="stage pad s-${esc(s.id)}"><h1 style="font-size:26px;margin-top:4px">${t('lkTitle')}</h1><p>${t('lkText')}</p>
+ <div class="card"><form id="lkr"><label for="lct" style="margin-top:0">${t('contact')}</label><input id="lct" maxlength="120" inputmode="email"><div class="err">${st.lkrErr?esc(st.lkrErr):''}</div><div class="ok-msg">${st.lkrOk?t('lkSent'):''}</div><button class="cta" type="submit">${t('lkAsk')}</button></form>
+ ${SUPPORT_EMAIL?`<p class="hint">${t('orMail')} <a href="mailto:${esc(SUPPORT_EMAIL)}">${esc(SUPPORT_EMAIL)}</a></p>`:''}</div>
+ <div class="card"><h3>${t('lkHave')}</h3><form id="lkc"><label for="lcode" style="margin-top:0">${t('lkCode')}</label><input id="lcode" maxlength="40" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.08em"><div class="err">${st.lkcErr?esc(st.lkcErr):''}</div><button class="cta" type="submit">${t('lkGo')}</button></form></div></div>`};
+V.support=()=>{const u=U();return backBar(t('support'),st.back||'home')+`<div class="stage pad"><p style="margin-top:4px">${t('supText')}</p>
+ ${online?`<form id="sp"><label for="snm">${t('name')}</label><input id="snm" maxlength="30" value="${esc(u?u.name:(st.nm||''))}"><label for="sct">${t('contact')}</label><input id="sct" maxlength="120"><label for="smsg">${t('message')}</label><textarea id="smsg" maxlength="2000"></textarea><div class="err">${st.spErr?esc(st.spErr):''}</div><div class="ok-msg">${st.spOk?t('sent'):''}</div><button class="cta" type="submit">${t('send')}</button></form>`
+ :''}${SUPPORT_EMAIL?`<p class="card">${t('supMail',{x:`<a href="mailto:${esc(SUPPORT_EMAIL)}">${esc(SUPPORT_EMAIL)}</a>`})}</p>`:''}</div>`};
+const sheets={coins:()=>{const u=U(),cb=u.cb||{};return `<h2>${t('coinsT')}</h2><div class="bigcoin"><i class="coin"></i>${u.coins||0}</div>
+ <div class="card"><h3>${t('coinsHow')}</h3><div class="kv"><span>✅ ${t('coinsR1',{w:WIN()})}</span></div><div class="kv"><span>🧩 ${t('coinsR2',{w:WIN()})}</span></div><div class="kv"><span>❌ ${t('coinsR3',{l:LOSE()})}</span></div></div><p><b>${t('coinsWhy')}</b></p>
+ <p>${t('coinsWhat')}</p>
+ ${Object.keys(cb).length?`<div class="card"><h3>${t('coinsBy')}</h3>${SUBJ.filter(s=>cb[s.id]).map(s=>`<div class="kv"><span>${esc(sName(s))}</span><b><i class="coin" style="width:14px;height:14px;vertical-align:-2px"></i> ${cb[s.id]}</b></div>`).join('')}</div>`:''}
+ <button class="cta" data-act="closeSheet">${t('close')}</button>`}};
+function render(){document.documentElement.lang=ui();let h=V[st.view]();if(st.sheet&&U()&&sheets[st.sheet])h+=`<div class="ov" data-ov="1"><div class="sheet" role="dialog" aria-modal="true">${sheets[st.sheet]()}</div></div>`;lastRender=Date.now();app.innerHTML=h;if(!st.keep)window.scrollTo(0,0);st.keep=false;if(st.view==='game')gameDraw()}
+// ================= MINI-JEU : LA COURSE =================
+// Le coureur (l'animal de l'élève) avance ; pour sauter l'obstacle, il faut toucher la bonne réponse.
+const BKEY='kmlearn_best';let G=null;
+function gamePool(s){const ls=lessonsOf(s).filter(([l])=>playable(l)&&l.kind!=='test'),started=ls.filter(([,i])=>status(lk(s,i)).k!=='ns');return (started.length?started:ls.slice(0,1)).map(([,i])=>i)}
+function gameQ(s){for(let k=0;k<6;k++){const idx=G.pool[rnd(0,G.pool.length-1)],Ls=s.lessons[idx];let q;
+  if(Ls.quiz&&Ls.quiz.gen&&GEN[Ls.quiz.gen])q=genQ(Ls.quiz.gen);else{const qs=genQuiz(s,idx).filter(x=>!x.type&&x.opts&&x.opts.length>=2);q=qs[rnd(0,qs.length-1)]}
+  if(!q)continue;const right=q.opts.find(o=>o.id===q.ans);if(!right)continue;
+  return Object.assign({},q,{opts:shuf([right,...shuf(q.opts.filter(o=>o.id!==q.ans)).slice(0,2)])})}return null}
+const bestOf=sid=>{try{return (JSON.parse(localStorage.getItem(BKEY))||{})[sid]||0}catch(e){return 0}};
+function setBest(sid,v){try{const b=JSON.parse(localStorage.getItem(BKEY))||{};b[sid]=v;localStorage.setItem(BKEY,JSON.stringify(b))}catch(e){}}
+function gameStart(go){const s=subjById(st.subj);G={pool:gamePool(s),hearts:3,score:0,speed:.19,ob:null,last:0,t:0,over:false,pause:!go};
+ if(!G.pool.length){st.view='map';return render()}gameNewOb();st.view='game';render();requestAnimationFrame(gameLoop)}
+function gameNewOb(){G.ob={x:1.1,q:gameQ(subjById(st.subj)),ans:null,ok:false,done:false,kind:['🪨','🪵','📦','🧺'][rnd(0,3)]};gameDraw()}
+const RX=.14;
+function gameLoop(ts){if(!G||st.view!=='game')return;
+ const dt=G.last?Math.min(.05,(ts-G.last)/1000):0;G.last=ts;
+ if(!G.over&&!G.pause){const o=G.ob;o.x-=G.speed*dt;G.t+=G.speed*dt;
+  if(!o.done&&o.x<=RX+.13){o.done=true;
+   if(o.ok){gameFx('jump');G.score++;G.speed=Math.min(.42,G.speed*1.07);tone(true)}
+   else{G.hearts--;gameFx('hurt');tone(false);gameDraw()}}
+  if(o.x<-.12){if(G.hearts<=0)return gameEnd();gameNewOb()}
+  const ob=$('#gobst');if(ob)ob.style.left=(o.x*100)+'%';
+  const gr=$('#gground');if(gr)gr.style.backgroundPosition=(-G.t*600)+'px 0';
+ }
+ requestAnimationFrame(gameLoop)}
+function gameFx(c){const r=$('#grun');if(!r)return;r.classList.remove('jump','hurt');void r.offsetWidth;r.classList.add(c)}
+function gameAnswer(id){const o=G&&G.ob;if(!o||o.ans||o.done||G.pause||G.over)return;o.ans=id;o.ok=id===o.q.ans;if(!o.ok)tone(false);gameDraw()}
+function gameEnd(){G.over=true;const b=bestOf(st.subj);G.rec=G.score>b;if(G.rec)setBest(st.subj,G.score);G.best=Math.max(b,G.score);
+ send('event',{type:'game_done',subject:st.subj,score:G.score});gameDraw()}
+function gameDraw(){if(!G||st.view!=='game')return;const o=G.ob,q=o&&o.q;
+ const h=$('#ghearts');if(h)h.textContent='❤️'.repeat(Math.max(0,G.hearts))+'🤍'.repeat(3-Math.max(0,G.hearts));
+ const sc=$('#gscore');if(sc)sc.textContent=G.score;
+ const ob=$('#gobst');if(ob&&o){ob.textContent=o.kind;ob.style.left=(o.x*100)+'%'}
+ const box=$('#gq');if(!box)return;
+ if(G.pause){box.innerHTML=`<div class="card ghelp"><b>🏃 ${t('gameT')}</b><p>${t('gameHelp')}</p><button class="cta" data-act="gGo">${t('gameGo')}</button></div>`;return}
+ if(G.over){box.innerHTML=`<div class="card gend"><h2>${t('gameOver')}</h2><p class="gbig2">${t('gameScore',{n:G.score})}</p><p>${G.rec&&G.score?'🏅 '+t('gameNew'):t('gameBest',{n:G.best})}</p><button class="cta" data-act="gAgain">${t('gameAgain')}</button><button class="link" data-go="map">${t('back')}</button></div>`;return}
+ if(!q){box.innerHTML='';return}
+ const reveal=o.ans||o.done;
+ box.innerHTML=`<div class="gq">${esc(L(q.p))}</div>${q.big?`<div class="qbig gbig ${q.big.c}">${esc(q.big.t)}</div>`:''}<div class="gopts">${q.opts.map(x=>{let c='opt '+(x.c||'');if(reveal){if(x.id===q.ans)c+=' right';else if(x.id===o.ans)c+=' wrong';else c+=' gone'}return `<button class="${c}" data-gopt="${esc(x.id)}" ${reveal?'disabled':''}>${esc(L(x.t))}</button>`}).join('')}</div>`}
+V.game=()=>{const s=subjById(st.subj);return `<div class="s-${esc(s.id)}" style="display:contents"><div class="bar pad"><button class="x" data-go="map" aria-label="close">×</button><b class="gtitle">${t('gameT')}</b><div class="grow"></div><span class="hearts" id="ghearts"></span><span class="pill"><span aria-hidden="true">🏁</span><b id="gscore">0</b></span></div>
+ <div class="stage pad"><div class="gtrack"><span class="gsun"></span><span class="ghill h1"></span><span class="ghill h2"></span><div class="gground" id="gground"></div><div class="runner" id="grun"><span>${U().av}</span></div><div class="obst" id="gobst"></div></div><div id="gq"></div></div></div>`};
+// ================= DÉROULEMENT D'UNE LEÇON =================
+const passOf=les=>les&&les.quiz&&les.quiz.pass!=null?+les.quiz.pass:(les&&!les.ch&&SETTINGS.pass)||0;
 function startLesson(li,redo){
  const s=subjById(st.subj),u=U(),k=pkey(s.id,li);let p=u.progress[k];
- const les=li==='ch'?null:s.lessons[li];
- if(!p||redo||p.step>=p.total){
-  const quiz=li==='ch'?shuf(s.lessons.flatMap((l,i)=>l.soon?[]:s.quiz(i,l).filter(q=>q.type!=='match'))).slice(0,10):s.quiz(li,les);
-  p=Object.assign(p||{},{step:0,quiz,total:(les?les.items.length:0)+quiz.length,correct:0});
+ const les=li==='ch'?null:s.lessons[li],nI=li==='ch'?0:introOf(s,li).length;
+ const mk=()=>li==='ch'?shuf(lessonsOf(s).filter(([l])=>playable(l)).flatMap(([,i])=>genQuiz(s,i).filter(q=>q.type!=='match'&&q.type!=='build'))).slice(0,10):genQuiz(s,li);
+ if(!p||redo||!p.total||p.step>=p.total||!p.quiz&&p.step===0){
+  const quiz=mk();
+  p=Object.assign(p||{},{step:0,quiz,qn:quiz.length,total:nI+quiz.length,correct:0,misses:[],t0:Date.now(),c0:u.coins||0});
+  delete p.passed;delete p.earned;
   u.progress[k]=p;save();
+  if(les)send('event',{type:'lesson_start',subject:s.id,lesson_id:les.lid});
+ }else if(!p.quiz){ // reprise sur un autre appareil : on refait les questions
+  const quiz=mk();p.quiz=quiz;p.qn=quiz.length;p.total=nI+quiz.length;p.step=Math.min(p.step,p.total-1);p.correct=Math.min(p.correct||0,p.step);p.misses=p.misses||[];p.t0=Date.now();p.c0=u.coins||0;save();
  }
- st.les=li;st.ans=null;st.m=null;st.view='lesson';render();
+ st.les=li;st.ans=null;st.m=null;st.b=null;st.view='lesson';render();
 }
-const curQ=()=>{const p=U().progress[pkey(st.subj,st.les)];return [p,p.quiz[p.step-curLesson().items.length]]};
-function award(p){p.correct++;U().coins=(U().coins||0)+10}
+const curQ=()=>{const p=U().progress[pkey(st.subj,st.les)];return [p,p.quiz[p.step-curLesson().intro.length]]};
+const WIN=()=>SETTINGS.win!=null?+SETTINGS.win:10,LOSE=()=>SETTINGS.lose!=null?+SETTINGS.lose:5;
+function award(p){p.correct++;const u=U(),w=WIN();u.coins=(u.coins||0)+w;u.cb=u.cb||{};u.cb[st.subj]=(u.cb[st.subj]||0)+w}
+function penalty(){const u=U(),l=LOSE();if(!l)return;u.coins=Math.max(0,(u.coins||0)-l);u.cb=u.cb||{};u.cb[st.subj]=Math.max(0,(u.cb[st.subj]||0)-l)}
+function syncProgress(s,li,p){
+ const les=li==='ch'?null:s.lessons[li];if(!les||les.lid==null)return;
+ send('progress',{lesson_id:les.lid,data:{step:p.step,total:p.total,correct:p.correct,done:!!p.done,last:p.last,stars:p.stars||0,qn:p.qn,best:p.best,tries:p.tries||0,time:p.time||0},done:!!p.done,score:p.last!=null&&p.qn?Math.round(100*p.last/p.qn):0});
+}
 function next(){
- const p=U().progress[pkey(st.subj,st.les)];
- p.step++;st.ans=null;st.m=null;
- if(p.step>=p.total){p.done=true;p.last=p.correct;p.stars=Math.max(p.stars||0,starsOf(p.correct/p.quiz.length));st.view='result'}
- save();render();
+ const s=subjById(st.subj),les=curLesson(),p=U().progress[pkey(st.subj,st.les)];
+ p.step++;st.ans=null;st.m=null;st.b=null;
+ if(p.step>=p.total){
+  const n=p.qn||p.quiz.length,pct=Math.round(100*p.correct/n),dur=Math.round((Date.now()-(p.t0||Date.now()))/1000);
+  p.passed=pct>=passOf(les);p.last=p.correct;p.earned=(U().coins||0)-(p.c0||0);p.tries=(p.tries||0)+1;p.best=Math.max(p.best||0,pct);p.time=(p.time||0)+Math.min(dur,7200);
+  if(p.passed){p.done=true;p.stars=Math.max(p.stars||0,starsOf(p.correct/n))}
+  send('event',{type:les.ch||les.kind==='test'?'challenge_done':'lesson_done',subject:s.id,lesson_id:les.ch?null:les.lid,score:pct,duration:dur,misses:(p.misses||[]).slice(0,40)});
+  send('profile',profileBody());
+  st.view='result';
+ }
+ save();syncProgress(s,st.les,p);render();
 }
-app.addEventListener('click',ev=>{
+// ================= SERVEUR (api/api.php) =================
+// Si le serveur répond : cours, comptes et progression viennent du serveur. Sinon : mode local (cet appareil seulement).
+const API='api/api.php',CKEY='kmlearn_courses',QKEY='kmlearn_queue';
+let online=false,flushing=false,queue=[];
+try{queue=JSON.parse(localStorage.getItem(QKEY))||[]}catch(e){}
+const saveQ=()=>{try{localStorage.setItem(QKEY,JSON.stringify(queue.slice(-300)))}catch(e){}};
+async function api(a,body,ms,extra){
+ const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),ms||8000);
+ try{const r=await fetch(API+'?a='+a+(extra||''),body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal,cache:'no-store'}:{signal:ctl.signal,cache:'no-store'});
+  let j=null;try{j=await r.json()}catch(e){}
+  return{status:r.status,ok:r.ok,j:j||{}}}
+ finally{clearTimeout(tm)}
+}
+const installed=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const profileBody=()=>{const u=U();return u?{ui:u.ui,expl:u.expl,avatar:u.av,coins:u.coins||0,installed:installed()}:{}};
+function send(a,body){if(!online||!U()||!U().token)return;queue.push({a,body});saveQ();flush()}
+async function flush(){
+ if(flushing||!online)return;flushing=true;
+ try{while(queue.length&&U()&&U().token){
+  let r;try{r=await api(queue[0].a,Object.assign({},queue[0].body,{token:U().token}))}catch(e){break}
+  if(r.status===401){expire();break}
+  if(r.status>=500)break;
+  queue.shift();saveQ();
+ }}finally{flushing=false}
+}
+function expire(){delete db.users['@'];if(db.current==='@')db.current=null;queue=[];saveQ();save();st.login=true;st.err=t('expired');st.view='account';render()}
+function setSession(j){
+ const old=db.users['@']||{},u=j.user||{};
+ const prog={};Object.entries(j.progress||{}).forEach(([k,v])=>{const loc=old.progress&&old.progress[k];prog[k]=loc&&loc.quiz&&loc.step>=(v.step||0)?loc:Object.assign({},v)});
+ if(old.progress)Object.keys(old.progress).filter(k=>/-ch$/.test(k)).forEach(k=>prog[k]=old.progress[k]);
+ db.users['@']={token:j.token||old.token,uid:u.id,name:u.name,av:u.avatar||ANIMALS[0][0],ui:u.ui||st.ui,expl:u.expl||u.ui||st.ui,coins:u.coins||0,email:u.email||'',cb:old.cb||{},unlocked:u.unlocked||old.unlocked||[],progress:prog};
+ db.current='@';save();
+}
+function useCourses(j){
+ SETTINGS=j.settings||{};
+ const list=(j.subjects||[]).map(s=>({id:s.id,title:s.title,status:s.status,access:s.access,
+  lessons:(s.lessons||[]).filter(l=>l.status!=='draft').map(l=>Object.assign({},l,{lid:l.id,items:(l.items||[]).map(x=>Object.assign({},x,{id:x.code}))})).filter(l=>l.items.length||l.kind==='test')})).filter(s=>s.lessons.length);
+ if(list.length)SUBJ=list;
+}
+async function loadCourses(){
+ let res=null;try{res=await api('courses',null,5000,'&lang='+ui())}catch(e){}
+ if(res&&res.ok&&Array.isArray(res.j.subjects)){online=true;try{localStorage.setItem(CKEY,JSON.stringify(res.j))}catch(e){}useCourses(res.j);return true}
+ return false;
+}
+async function boot(){
+ try{const rt=new URLSearchParams(location.search).get('reset');if(rt){st.rtok=rt;st.view='reset'}}catch(e){}
+ let cached=null;try{cached=JSON.parse(localStorage.getItem(CKEY))}catch(e){}
+ const got=await loadCourses();
+ if(!got&&cached&&db.users['@']){online=true;useCourses(cached)} // hors ligne : derniers cours connus
+ if(online&&U()&&!U().token)db.current=null; // un profil local ne sert pas en mode serveur
+ if(online&&U()&&U().token&&got){
+  try{const r=await api('me',{token:U().token});if(r.status===401){expire();return}if(r.ok)setSession(Object.assign({token:U().token},r.j))}catch(e){}
+  send('profile',profileBody());
+ }
+ flush();render();
+}
+addEventListener('online',()=>flush());
+// ================= ACTIONS =================
+const recCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s.slice(0,4)+'-'+s.slice(4)};
+async function setLang(k){
+ try{localStorage.setItem('kmlearn_ui',k)}catch(e){}
+ if(U()){U().ui=k;U().expl=k;save();send('profile',profileBody())}else st.ui=k;
+ if(online)await loadCourses();
+ render();
+}
+let lastTap={k:null,t:0},lastRender=0;
+const n2=b=>Date.now()-lastRender<250&&b.dataset.act==='next';
+app.addEventListener('pointerdown',ev=>{const b=ev.target.closest&&ev.target.closest('button');if(b&&!b.disabled)b.classList.add('tap')});
+addEventListener('pointerup',()=>setTimeout(()=>document.querySelectorAll('button.tap').forEach(x=>x.classList.remove('tap')),120));
+app.addEventListener('click',async ev=>{
+ if(ev.target.dataset&&ev.target.dataset.ov){st.sheet=null;return render()}
  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.ui){if(U()){U().ui=d.ui;U().expl=d.ui;save()}else st.ui=d.ui;st.nm=$('#nm')?$('#nm').value:st.nm;return render()}
- if(d.subj){st.subj=d.subj;st.err='';st.view=U()?'map':'account';return render()}
- if(d.go){if(d.go==='prefs')st.back=st.view;st.err='';st.view=d.go;return render()}
+ // un enfant tape souvent deux fois : on ignore le 2e appui sur le même bouton
+ {const n=Date.now();if(b===lastTap.k&&n-lastTap.t<500&&!d.eye)return;lastTap={k:b,t:n}}
+ // après un appui, l'écran change : le bouton suivant arrive avec un petit délai pour éviter l'appui en double
+ if(d.act==='next'&&n2(b))return;
+ if(d.eye){const i=$('#'+d.eye);if(i)i.type=i.type==='password'?'text':'password';return}
+ if(d.ui){st.nm=$('#nm')?$('#nm').value:st.nm;st.em=$('#em')?$('#em').value:st.em;st.keep=true;return setLang(d.ui)}
+ if(d.sheet){st.sheet=d.sheet;st.keep=true;return render()}
+ if(d.act==='closeSheet'){st.sheet=null;st.keep=true;return render()}
+ if(d.act==='theme'){theme=isDark()?'light':'dark';try{localStorage.setItem(TKEY,theme)}catch(e){}applyTheme();st.keep=true;return render()}
+ if(d.act==='openLogin'){st.su=null;st.login=true;st.err='';st.view='account';return render()}
+ if(d.subj){st.subj=d.subj;st.err='';if(!U()){st.login=false;st.su=null;st.view='account'}else st.view=isLocked(subjById(d.subj))?'unlock':'map';return render()}
+ if(d.go){if(['profile','progress','support'].includes(d.go)&&!['profile','progress','support'].includes(st.view))st.back=st.view==='lesson'||st.view==='result'?'map':st.view;
+  if(d.go==='forgot')st.nm=$('#nm')?$('#nm').value:st.nm;
+  st.err='';st.pfOk=st.cpOk=st.spOk=st.lkrOk=st.fgOk=st.rsBad=false;st.pfErr=st.cpErr=st.spErr=st.lkrErr=st.lkcErr='';st.sheet=null;st.view=d.go;return render()}
  if(d.les!==undefined)return startLesson(d.les==='ch'?'ch':+d.les,!!d.redo);
- if(d.say!==undefined)return play(st.subj,curLesson().items[+d.say]);
- if(d.av){st.av=d.av;st.nm=$('#nm').value;return render()}
- if(d.opt&&!st.ans){const [p,q]=curQ();st.ans=d.opt;const ok=d.opt===q.ans;if(ok)award(p);tone(ok);save();st.keep=true;return render()}
+ if(d.say!==undefined)return play(st.subj,curLesson().intro[+d.say]);
+ if(d.av){st.av=d.av;document.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('sel',x.dataset.av===d.av));return}
+ if(d.opt&&!st.ans){const [p,q]=curQ();st.ans=d.opt;const ok=d.opt===q.ans;if(ok)award(p);else{penalty();const o=q.opts.find(x=>x.id===d.opt);(p.misses=p.misses||[]).push({code:String(q.code||q.ans),answer:String(L(o&&o.t))})}tone(ok);save();st.keep=true;return render()}
+ if(d.tile!==undefined){const [p,q]=curQ(),bb=st.b||(st.b={picked:[],done:false,ok:false});if(bb.done)return;bb.picked.push(+d.tile);
+  if(bb.picked.length===q.parts.length){bb.done=true;const w=bb.picked.map(j=>q.tiles[j]).join('');bb.ok=w===q.ans;if(bb.ok)award(p);else{penalty();(p.misses=p.misses||[]).push({code:String(q.code),answer:w})}tone(bb.ok);save()}
+  st.keep=true;return render()}
+ if(d.act==='erase'){if(st.b)st.b.picked=[];st.keep=true;return render()}
  if(d.m){
   const [p,q]=curQ(),m=st.m,i=d.m.indexOf(':'),side=d.m.slice(0,i),id=d.m.slice(i+1);m.bad=null;
   if(!m.sel||m.sel[0]===side)m.sel=[side,id];
-  else{if(m.sel[1]===id){m.done.push(id);tone(true)}else{m.miss++;m.bad=side==='l'?{l:id,r:m.sel[1]}:{l:m.sel[1],r:id};tone(false)}m.sel=null;
+  else{if(m.sel[1]===id){m.done.push(id);tone(true)}else{m.miss++;m.bad=side==='l'?{l:id,r:m.sel[1]}:{l:m.sel[1],r:id};const pr=q.pairs.find(x=>x.id===m.bad.r);(p.misses=p.misses||[]).push({code:String(m.bad.l),answer:String(L(pr&&pr.b.t))});tone(false)}m.sel=null;
    if(m.done.length===q.pairs.length&&m.miss<=1){award(p);save()}}
   st.keep=true;return render();
  }
  if(d.act==='next')return next();
- if(d.act==='toggleLogin'){st.login=!st.login;st.err='';return render()}
- if(d.act==='logout'){st.ui=U().ui;db.current=null;save();st.view='home';return render()}
- if(d.pui){U().ui=d.pui;save();return render()}
- if(d.pex){U().expl=d.pex;save();return render()}
- if(d.pav){U().av=d.pav;save();return render()}
+ if(d.act==='game'||d.act==='gAgain')return gameStart(d.act==='gAgain');
+ if(d.act==='gGo'){if(G){G.pause=false;G.last=0}return gameDraw()}
+ if(d.gopt!==undefined)return gameAnswer(d.gopt);
+ if(d.act==='toggleLogin'){st.login=!st.login;st.err='';st.su=null;return render()}
+ if(d.act==='suNext'){st.su.step=1;st.err='';return render()}
+ if(d.act==='suBack'){st.err='';if(!st.su||st.su.step===0){st.su=null;st.view='home';return render()}st.su.step--;return render()}
+ if(d.act==='suSkip'){st.su.email='';const e=$('#suem');if(e)e.value='';return doRegister(b,m=>{st.err=m;const x=$('.err');if(x)x.textContent=m})}
+ if(d.act==='recDone'){st.rec=null;st.view=st.subj?'map':'home';return render()}
+ if(d.act==='newRec'){
+  if(!online){U().rec=recCode();save();st.keep=true;return render()}
+  try{const r=await api('recovery',{token:U().token});if(r.status===401)return expire();if(r.ok&&r.j.recovery){st.rec=r.j.recovery;st.view='recovery';st.subj=st.subj||null;return render()}}catch(e){}
+  st.cpErr=t('net');st.keep=true;return render();
+ }
+ if(d.act==='logout'){st.ui=U().ui;if(db.current==='@'){delete db.users['@'];queue=[];saveQ()}db.current=null;save();st.view='home';return render()}
+ if(d.pui){st.keep=true;return setLang(d.pui)}
+ if(d.pex){U().expl=d.pex;save();send('profile',profileBody());st.keep=true;return render()}
+ if(d.pav){U().av=d.pav;save();send('profile',profileBody());st.keep=true;return render()}
 });
-app.addEventListener('submit',ev=>{
- ev.preventDefault();
- const name=$('#nm').value.trim(),pin=$('#pin').value.trim(),k=name.toLowerCase();st.nm=name;
- if(!name){st.err=t('needName');return render()}
- if(!/^\d{4}$/.test(pin)){st.err=t('needPin');return render()}
- const ex_=db.users[k];
- if(st.login){if(!ex_){st.err=t('noUser');return render()}if(ex_.pin!==pin){st.err=t('badPin');return render()}}
- else{if(ex_){st.err=t('taken');st.login=true;return render()}db.users[k]={name,pin,av:st.av,ui:st.ui,expl:st.ui,coins:0,progress:{},created:Date.now()}}
- db.current=k;save();st.err='';st.view=st.subj?'map':'home';render();
+async function doRegister(btn,ferr){
+ const su=st.su,name=su.name,pw=su.pw,email=su.email||'',k=name.toLowerCase();
+ if(btn){btn.disabled=true;btn.classList.add('busy')}
+ const toName=m=>{su.step=1;st.err=m;return render()};
+ if(online){
+  try{const r=await api('register',{name,password:pw,pin:pw,email,avatar:st.av,ui:st.ui,expl:st.ui});
+   if(r.ok&&r.j.token){setSession(r.j);st.err='';st.su=null;send('profile',profileBody());st.view=st.subj?(isLocked(subjById(st.subj))?'unlock':'map'):'home';return render()}
+   if(r.status===409)return toName(t('taken'));
+   if(r.j.error&&/mail/i.test(r.j.error))return ferr(r.j.error);
+   return ferr(r.j.error||t('net'))}catch(e){return ferr(t('net'))}
+ }
+ if(db.users[k]||k==='@')return toName(t('taken'));
+ db.users[k]={name,pin:pw,email,av:st.av,ui:st.ui,expl:st.ui,coins:0,cb:{},progress:{},created:Date.now()};
+ db.current=k;st.su=null;save();st.err='';st.view=st.subj?'map':'home';return render();
+}
+app.addEventListener('submit',async ev=>{
+ ev.preventDefault();const f=ev.target.id,btn=ev.target.querySelector('button[type=submit]');
+ const lock=()=>{if(btn){btn.disabled=true;btn.classList.add('busy')}};
+ const ferr=m=>{st.err=m;const e=ev.target.querySelector('.err');if(e)e.textContent=m;if(btn){btn.disabled=false;btn.classList.remove('busy')}};
+ if(f==='su'){const su=st.su;
+  if(su.step===1){const n=$('#sunm').value.trim();su.name=n;st.nm=n;if(!n)return ferr(t('needName'));const k=n.toLowerCase();if(!online&&(db.users[k]||k==='@'))return ferr(t('taken'));su.step=2;st.err='';return render()}
+  if(su.step===2){const p=$('#supw').value;su.pw=p;if(p.length<4)return ferr(t('needPw'));su.step=3;st.err='';return render()}
+  const e=$('#suem').value.trim();su.email=e;if(e&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e))return ferr(t('badEmail'));
+  return doRegister(btn,ferr)}
+ if(f==='acc'){
+  const name=$('#nm').value.trim(),pw=$('#pw').value,k=name.toLowerCase();st.nm=name;
+  if(!name)return ferr(t('needName'))
+  if(pw.length<4)return ferr(t('needPw'))
+  const email=!st.login&&$('#em')?$('#em').value.trim():'';st.em=email;
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return ferr(t('badEmail'))
+  if(online){lock();
+   try{const r=await api(st.login?'login':'register',st.login?{name,password:pw,pin:pw}:{name,password:pw,pin:pw,email,avatar:st.av,ui:st.ui,expl:st.ui});
+    if(r.ok&&r.j.token){setSession(r.j);st.err='';if(!st.login)send('profile',profileBody());st.view=st.subj?(isLocked(subjById(st.subj))?'unlock':'map'):'home';return render()}
+    if(r.status===409){st.err=t('taken');if(!st.login){st.login=true;return render()}return ferr(t('taken'))}return ferr(r.status===401?t('badPw'):(r.j.error||t('net')));
+   }catch(e){return ferr(t('net'))}
+  }
+  const ex_=db.users[k];
+  if(st.login){if(!ex_||k==='@')return ferr(t('noUser'));if(ex_.pin!==pw)return ferr(t('badPw'));db.current=k;save();st.err='';st.view=st.subj?'map':'home';return render()}
+  if(ex_||k==='@'){st.err=t('taken');st.login=true;return render()}
+  db.users[k]={name,pin:pw,email,av:st.av,ui:st.ui,expl:st.ui,coins:0,cb:{},progress:{},created:Date.now()};
+  db.current=k;save();st.err='';st.view=st.subj?'map':'home';return render();
+ }
+ if(f==='fg'){
+  const who=$('#fwho').value.trim();st.nm=who;
+  if(!who)return ferr(t('needWho'))
+  if(!online)return ferr(t('fgLocal'))
+  lock();try{const r=await api('forgot',{name_or_email:who,lang:ui()});if(r.ok){st.fgOk=true;st.err='';return render()}return ferr(r.j.error||t('net'))}catch(e){return ferr(t('net'))}
+ }
+ if(f==='rs'){
+  const pw=$('#rpw').value;if(pw.length<4)return ferr(t('needPw'))
+  lock();try{const r=await api('reset',{reset_token:st.rtok,password:pw});
+   if(r.ok&&r.j.token){setSession(r.j);st.err='';st.rtok=null;try{history.replaceState(null,'',location.pathname)}catch(e){}st.view='home';return render()}
+   st.rsBad=true;return ferr(r.status>=500?t('net'):t('rsBad'))}catch(e){return ferr(t('net'))}
+ }
+ if(f==='pf'){
+  const name=$('#pnm').value.trim(),email=$('#pem').value.trim(),u=U();st.pfOk=false;st.pfErr='';
+  if(!name){st.pfErr=t('needName');st.keep=true;return render()}
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){st.pfErr=t('badEmail');st.keep=true;return render()}
+  const body={};if(name!==u.name)body.name=name;if(email!==(u.email||''))body.email=email;
+  if(!Object.keys(body).length){st.pfOk=true;st.keep=true;return render()}
+  if(online){lock();try{const r=await api('account',Object.assign({token:u.token},body));if(r.status===409)st.pfErr=t('taken');else if(r.status===401&&!r.j.error)return expire();else if(r.ok){const nu=r.j.user||{};u.name=nu.name||name;u.email=nu.email!=null?nu.email:email;save();st.pfOk=true}else st.pfErr=r.j.error||t('net')}catch(e){st.pfErr=t('net')}st.keep=true;return render()}
+  const k=name.toLowerCase();if(k!==db.current&&db.users[k]){st.pfErr=t('taken');st.keep=true;return render()}
+  u.email=email;if(body.name){delete db.users[db.current];u.name=name;db.users[k]=u;db.current=k}save();st.pfOk=true;st.keep=true;return render();
+ }
+ if(f==='cp'){
+  const o=$('#opw').value,n=$('#npw').value,u=U();st.cpOk=false;st.cpErr='';
+  if(n.length<4){st.cpErr=t('needPw');st.keep=true;return render()}
+  if(online){lock();try{const r=await api('account',{token:u.token,password_old:o,password:n});if(r.ok){st.cpOk=true}else st.cpErr=r.j.error||(r.status===401?t('badPw'):t('net'))}catch(e){st.cpErr=t('net')}st.keep=true;return render()}
+  if(u.pin!==o){st.cpErr=t('badPw');st.keep=true;return render()}
+  u.pin=n;save();st.cpOk=true;st.keep=true;return render();
+ }
+ if(f==='lkr'){
+  const contact=$('#lct').value.trim(),u=U();st.lkrOk=false;st.lkrErr='';
+  if(!contact){st.lkrErr=t('lkNeed');st.keep=true;return render()}
+  lock();try{const r=await api('support',{token:u.token,name:u.name,contact,kind:'access',subject:st.subj,message:T.fr.lkMsg+' ('+st.subj+')'});if(r.status===401&&u.token&&!r.j.error)return expire();if(r.ok)st.lkrOk=true;else st.lkrErr=r.j.error||t('net')}catch(e){st.lkrErr=t('net')}
+  st.keep=true;return render();
+ }
+ if(f==='lkc'){
+  const code=$('#lcode').value.trim(),u=U();st.lkcErr='';
+  if(!code){st.lkcErr=t('lkBad');st.keep=true;return render()}
+  lock();try{const r=await api('unlock',{token:u.token,subject:st.subj,code});if(r.status===401&&!r.j.error)return expire();
+   if(r.ok){u.unlocked=r.j.unlocked||[...(u.unlocked||[]),st.subj];save();st.view='map';return render()}st.lkcErr=r.status===400||r.status===401?t('lkBad'):(r.j.error||t('net'))}catch(e){st.lkcErr=t('net')}
+  st.keep=true;return render();
+ }
+ if(f==='sp'){
+  const name=$('#snm').value.trim(),contact=$('#sct').value.trim(),message=$('#smsg').value.trim();st.spOk=false;st.spErr='';
+  if(!message){st.spErr=t('needMsg');st.keep=true;return render()}
+  lock();try{const r=await api('support',Object.assign({name,contact,message},U()&&U().token?{token:U().token}:{}));if(r.ok)st.spOk=true;else st.spErr=r.j.error||t('net')}catch(e){st.spErr=t('net')}
+  st.keep=true;return render();
+ }
 });
-render();
+app.innerHTML=`<div class="bar pad"><div class="logo">kish<i>·</i>mish</div></div><p class="pad" style="color:var(--soft)">${t('loading')}</p>`;
+boot();
 }
 </script>
-
+ 
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
 </body>
 </html>
+ 
